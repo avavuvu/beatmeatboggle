@@ -49,7 +49,7 @@ FPS = VIDEO["fps"]
 plt.rcParams.update({"figure.facecolor": T["surface"], "axes.facecolor": T["surface"], "savefig.facecolor": T["surface"], "text.color": T["foreground"]})
 
 game = json.loads((DATA / f"replay_{args.date}.json").read_text())[args.who]
-rates = json.loads((DATA / "play_word_rates.json").read_text())[args.date]
+# rates = json.loads((DATA / "play_word_rates.json").read_text())[args.date]
 letters, size = game["letters"], game["size"]
 words, paths, scores = game["words"][: args.words], game["paths"][: args.words], game["scores"][: args.words]
 seed = game["seedWord"]
@@ -78,6 +78,7 @@ def popups(i: int):
     return out
 
 def is_rare(w: str) -> bool:
+    return False
     return rates.get(w, 0) < RARE_BELOW
 
 def word_colour(w: str) -> str:

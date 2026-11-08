@@ -126,6 +126,7 @@ class GameManager {
                     words: this.foundWords,
                     dateKey: this.session.dateKey,
                     fairFight: this.session.match.fairFight,
+                    hardMode: this.session.hardMode,
                     playerId: this.session.playerId,
                     challengedBy: this.session.challengedBy,
                 }),
@@ -141,6 +142,11 @@ class GameManager {
         } catch {
             this.averageGameScore = 0
         }
+    }
+
+    enableHardMode = () => {
+        if (this.foundWords.length > 0) return
+        this.session.hardMode = true
     }
 
     get isPlayingGame() {
@@ -205,6 +211,7 @@ class GameManager {
             word,
             foundWords: this.foundWords,
             totalPossibleWords: this.session.totalPossibleWords,
+            hardMode: this.session.hardMode,
         })
 
         if (problem) {
@@ -293,6 +300,7 @@ class GameManager {
             secondsLeft: this.secondsLeft,
             gameOver: this.gameState === "gameOver",
             average: this.#averageGameScore,
+            hardMode: this.session.hardMode,
         })
     }
 

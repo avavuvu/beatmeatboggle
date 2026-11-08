@@ -22,6 +22,7 @@ export default async function logPlayerWords(req: Request, context: Context) {
                     dateKey: body.dateKey,
                     words: body.words,
                     fairFight: body.fairFight,
+                    hardMode: body.hardMode,
                     playerId: body.playerId,
                     challengedBy: body.challengedBy,
                 },

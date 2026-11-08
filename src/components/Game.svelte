@@ -18,6 +18,13 @@
     import { backspace } from "./icons/backspace.svelte"
     import { submit } from "./icons/submit.svelte"
     import Challenge from "./Challenge.svelte"
+    import HardModeOffer from "./HardModeOffer.svelte"
+    import {
+        acceptHardModeOffer,
+        dismissHardModeOffer,
+        fetchHardModeOffer,
+    } from "$lib/hardModeOffer"
+    import type { RecentRecord } from "$lib/constants"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import definitionManager from "$lib/DefinitionManager.svelte"
     import { findPath, wordToTiles } from "$lib/boardPath"
@@ -53,6 +60,9 @@
     const game = new GameManager(session)
 
     const inputController = new InputController(game)
+
+    let hardModeOffer = $state<RecentRecord | null>(null)
+    let showHardModeOffer = $state(false)
 
     let selectedWord = $state<string | null>(null)
 
@@ -111,6 +121,7 @@
 
     const attemptAutoResume = () => {
         if (game.gameState === "gameOver" || game.gameState === "paused") return
+        if (showHardModeOffer) return
 
         startOrResumeTimer()
     }
@@ -123,7 +134,40 @@
         }
     }
 
+    const showOfferIfNotStarted = (record: RecentRecord | null) => {
+        if (!record) return
+        if (game.gameState !== "loading" && game.gameState !== "backgrounded")
+            return
+        if (game.secondsLeft !== session.board.time) return
+
+        clearTimeout(introTimer)
+        introTimer = undefined
+        if (game.gameState === "loading") {
+            hasStartedOnce = false
+            game.gameState = "backgrounded"
+        }
+
+        hardModeOffer = record
+        showHardModeOffer = true
+    }
+
+    const answerHardModeOffer = (enable: boolean) => {
+        if (enable) {
+            acceptHardModeOffer()
+            game.enableHardMode()
+        } else {
+            dismissHardModeOffer(session.dateKey)
+        }
+
+        showHardModeOffer = false
+        if (!document.hidden) {
+            attemptAutoResume()
+        }
+    }
+
     const toggleTimer = () => {
+        if (showHardModeOffer) return
+
         if (game.gameState === "playing") {
             game.pause()
         } else if (game.isPaused) {
@@ -136,6 +180,8 @@
         if (game.gameState !== "gameOver") {
             game.gameState = "backgrounded"
         }
+
+        fetchHardModeOffer(session).then(showOfferIfNotStarted)
 
         document.addEventListener("visibilitychange", handleVisibilityChange)
 
@@ -227,6 +273,14 @@
                 <Logo />
             </a>
         </h1>
+        {#if showHardModeOffer && hardModeOffer}
+            <div class="offer edge">
+                <HardModeOffer
+                    record={hardModeOffer}
+                    onanswer={answerHardModeOffer}
+                />
+            </div>
+        {/if}
         {#if game.gameState === "gameOver"}
             <div class="reveal">
                 <Reveal {game} bind:selectedWord />
@@ -304,7 +358,8 @@
         overflow: hidden;
     }
     .challenge,
-    .definition {
+    .definition,
+    .offer {
         grid-area: 1 / 2 / 5 / 6;
         z-index: 10;
     }
@@ -391,7 +446,8 @@
         .timer {
             grid-area: timer;
         }
-        .board {
+        .board,
+        .offer {
             grid-area: board;
         }
         .gutter {

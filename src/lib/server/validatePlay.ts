@@ -1,5 +1,6 @@
 import type { PlayMode } from "../../../db/schema"
 import { isValidDateKey } from "../dates"
+import { minWordLength } from "../checkWord"
 
 const ID = /^[0-9a-f]{12}$/
 
@@ -16,6 +17,7 @@ export type PlaySubmission = {
     dateKey: unknown
     words: unknown
     fairFight: unknown
+    hardMode?: unknown
     playerId: unknown
     challengedBy: unknown
 }
@@ -24,6 +26,7 @@ export type ValidPlay = {
     dateKey: string
     words: string[]
     fairFight: boolean
+    hardMode: boolean
     playerId: string | null
     challengedBy: string | null
     mode: PlayMode
@@ -54,17 +57,23 @@ export const validatePlay = (
     )
         throw new PlayError("Invalid challengedBy", 400)
 
+    const hardMode = body.hardMode === true
+    const minLength = minWordLength(hardMode)
     const valid = new Set(boardWords)
     return {
         dateKey,
         words: [
             ...new Set(
                 body.words.filter(
-                    (w): w is string => typeof w === "string" && valid.has(w)
+                    (w): w is string =>
+                        typeof w === "string" &&
+                        w.length >= minLength &&
+                        valid.has(w)
                 )
             ),
         ],
         fairFight: fairFight === true,
+        hardMode,
         playerId: typeof playerId === "string" ? playerId : null,
         challengedBy: typeof challengedBy === "string" ? challengedBy : null,
         mode: challengedBy

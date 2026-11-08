@@ -22,6 +22,17 @@ describe("validatePlay", () => {
         expect(play.mode).toBe("daily")
     })
 
+    it("drops three letter words in hard mode", () => {
+        const play = validatePlay(
+            { ...ok, words: ["tea", "team", "steam"], hardMode: true },
+            today,
+            board
+        )
+        expect(play.words).toEqual(["team", "steam"])
+        expect(play.hardMode).toBe(true)
+        expect(validatePlay(ok, today, board).hardMode).toBe(false)
+    })
+
     it("classifies archive and challenge plays", () => {
         expect(
             validatePlay({ ...ok, dateKey: "2026-10-01" }, today, board).mode

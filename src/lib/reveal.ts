@@ -1,5 +1,6 @@
 import type { GameSession } from "./gameSession"
 import { scoreOpponent, scorePlayer } from "./scoring"
+import { minWordLength } from "./checkWord"
 
 export const reveal = ({
     session,
@@ -8,7 +9,8 @@ export const reveal = ({
     session: GameSession
     foundWords: string[]
 }) => {
-    const { match, opponentName, totalPossibleWords } = session
+    const { match, opponentName, totalPossibleWords, hardMode } = session
+    const minLength = minWordLength(hardMode)
     const hasOpponent = match.opponentWords !== null
     const opponentWords = match.opponentWords ?? []
     const foundByYou = new Set(foundWords)
@@ -25,7 +27,10 @@ export const reveal = ({
         playerWords: foundWords.toSorted(),
         missedWords: totalPossibleWords
             .filter(
-                (word) => !foundByYou.has(word) && !foundByOpponent.has(word)
+                (word) =>
+                    word.length >= minLength &&
+                    !foundByYou.has(word) &&
+                    !foundByOpponent.has(word)
             )
             .toSorted(),
         foundByYou,

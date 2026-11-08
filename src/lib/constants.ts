@@ -35,3 +35,11 @@ export const description =
 export const title = "Beat Me at Boggle"
 
 export const siteUrl = "https://beatmeatboggle.com"
+
+export const HARD_MODE_OFFER = {
+    window: 7,
+    minAttempts: 5,
+    minWinRate: 0.55,
+} as const
+
+export type RecentRecord = { wins: number; attempts: number }

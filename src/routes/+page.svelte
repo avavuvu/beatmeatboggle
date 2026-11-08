@@ -57,7 +57,7 @@
             class="flex gap-2 md:gap-6 flex-wrap justify-between sm:justify-start"
         >
             <li>
-                <a class="underline new" href="/stats"> stats </a>
+                <a class="underline" href="/stats"> stats </a>
             </li>
             <li>
                 <a class="underline" href="/settings"> settings </a>
@@ -99,7 +99,7 @@
 </div>
 
 <style>
-    .new {
+    /*.new {
         position: relative;
     }
 
@@ -110,7 +110,7 @@
         left: 50%;
         transform: translateX(-50%);
         bottom: -10px;
-    }
+    }*/
 
     h1 span,
     main,

@@ -152,6 +152,23 @@ for (let n = 0; n < 40; n++) {
 }
 writeCsv(dataPath("retention_learning.csv"), learningRows)
 
+const MILESTONE_GAMES = 40
+const veterans = [...byPlayer.values()].filter((list) => list.length >= MILESTONE_GAMES && list[0].date >= KNOWN_NEW_FROM)
+const firstWin = veterans.map((list) => list.findIndex((p) => p.beatAva) + 1)
+const firstReliable = veterans.map((list) => {
+    const i = list.findIndex((_, k) => list.slice(Math.max(0, k - 4), k + 1).filter((p) => p.beatAva).length >= 3)
+    return i + 1
+})
+const reached = (firsts: number[], n: number) => round(share(firsts.map((f) => f > 0 && f <= n)), 4)
+const milestoneRows = Array.from({ length: MILESTONE_GAMES }, (_, n) => ({
+    game: n + 1,
+    players: veterans.length,
+    beatOnce: reached(firstWin, n + 1),
+    beatReliably: reached(firstReliable, n + 1),
+    beatThisGame: round(share(veterans.map((list) => list[n].beatAva)), 4),
+}))
+writeCsv(dataPath("retention_milestones.csv"), milestoneRows)
+
 const streaks: number[] = []
 for (const dates of playedOn.values()) {
     const sorted = [...dates].sort()

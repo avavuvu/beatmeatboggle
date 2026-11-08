@@ -36,6 +36,7 @@ export const playerWords = pgTable("player_words", {
     words: jsonb("words").$type<string[]>().notNull(),
     score: integer("score").notNull().default(-1),
     fairFight: boolean("fair_fight").notNull().default(false),
+    hardMode: boolean("hard_mode").notNull().default(false),
     country: varchar("country", { length: 100 }),
     city: varchar("city", { length: 100 }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -46,4 +47,5 @@ export const playerWords = pgTable("player_words", {
 }, (table) => [
     index("player_words_date_key_idx").on(table.dateKey),
     index("player_words_date_key_player_id_idx").on(table.dateKey, table.playerId),
+    index("player_words_player_id_idx").on(table.playerId),
 ])

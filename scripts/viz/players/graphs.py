@@ -273,18 +273,36 @@ def plot_over_time(games: pd.DataFrame, avas: pd.DataFrame, out: Path):
     daily = games.groupby("dateKey").agg(win=("beatAva", "mean"), games=("beatAva", "size"), score=("score", "median")).reset_index()
     daily = daily.merge(avas[["dateKey", "score"]].rename(columns={"score": "avaScore"}), on="dateKey", how="left")
     daily["date"] = pd.to_datetime(daily["dateKey"])
+    daily["wins"] = daily["win"] * daily["games"]
+    # Each day's board is easier or harder, so compare players to Ava on the same board.
+    daily["vsAva"] = daily["score"] / daily["avaScore"] * 100
+    daily = daily.set_index("date")
 
-    fig, axes = plt.subplots(2, 1, figsize=(14, 7), sharex=True)
-    axes[0].fill_between(daily["date"], 0, daily["games"], color=INK, alpha=0.25)
-    axes[0].plot(daily["date"], daily["games"], color=INK, linewidth=1)
+    def smooth(col: str, days: int) -> pd.Series:
+        return daily[col].rolling(f"{days}D", center=True, min_periods=1).mean()
+
+    # Win rate pooled over the window, so busy days count for more than quiet ones.
+    win_rate = (daily["wins"].rolling("14D", center=True).sum() / daily["games"].rolling("14D", center=True).sum()) * 100
+
+    fig, axes = plt.subplots(2, 1, figsize=(14, 7.5), sharex=True, gridspec_kw={"height_ratios": [1, 1.2]})
+    axes[0].fill_between(daily.index, 0, daily["games"], color=INK, alpha=0.15, linewidth=0)
+    axes[0].plot(daily.index, smooth("games", 7), color=INK, linewidth=2)
     axes[0].set_ylabel("games per day")
     axes[0].set_title(f"{len(games):,} games over {len(daily)} days")
 
-    axes[1].plot(daily["date"], daily["score"], color=INK, linewidth=1.2, label="players' median score")
-    axes[1].plot(daily["date"], daily["avaScore"], color=RED, linewidth=1.2, label="Ava's score")
-    axes[1].fill_between(daily["date"], daily["win"] * 0, daily["win"] * daily["avaScore"].max() * 0.5, color=GREEN, alpha=0.12, label="% beat Ava (scaled)")
-    axes[1].set_ylabel("points")
-    axes[1].legend(fontsize=8, loc="upper left")
+    ax = axes[1]
+    ax.axhline(100, color=MUTED, linewidth=1, linestyle="--")
+    ax.text(daily.index[0], 101.5, "My score", fontsize=8, color=MUTED)
+    ax.plot(daily.index, daily["vsAva"], color=INK, linewidth=0.8, alpha=0.2)
+    ax.plot(daily.index, smooth("vsAva", 14), color=INK, linewidth=2, label="median player's score as % of mine (14-day average)")
+    ax.plot(daily.index, win_rate, color=GREEN, linewidth=2, label="% of games that beat me (14-day)")
+    for series, color in [(smooth("vsAva", 14), INK), (win_rate, GREEN)]:
+        ax.annotate(f"{series.iloc[-1]:.0f}%", (daily.index[-1], series.iloc[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=9, color=INK)
+    ax.set_ylim(0, 130)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.set_ylabel("compared with Ava")
+    ax.set_title("Median player's score as a % of my own.", fontsize=11)
+    ax.legend(fontsize=8, loc="lower right")
     fig.autofmt_xdate()
     style.save(fig, out / "over_time.png")
 

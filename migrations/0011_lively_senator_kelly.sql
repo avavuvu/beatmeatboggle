@@ -1,0 +1,1 @@
+ALTER TABLE "player_words" ADD COLUMN "hard_mode" boolean DEFAULT false NOT NULL;

@@ -1,6 +1,13 @@
-import { and, avg, eq, gte } from "drizzle-orm"
+import { and, asc, avg, desc, eq, gte } from "drizzle-orm"
 import { db } from "../../../db"
-import { avasWords, playerWords, type PlayMode } from "../../../db/schema"
+import {
+    avasWords,
+    boards,
+    playerWords,
+    type PlayMode,
+} from "../../../db/schema"
+import { HARD_MODE_OFFER, type RecentRecord } from "../constants"
+import { tallyRecord } from "./record"
 import { scorePlayer } from "../scoring"
 import { getOrCreateBoard } from "./board"
 import { loadDirtyWordsFromDisk } from "./dictionary"
@@ -36,6 +43,31 @@ export const dailyAverage = async (dateKey: string): Promise<number> => {
     return Number(average ?? 0)
 }
 
+export const recentRecord = async (playerId: string): Promise<RecentRecord> => {
+    const games = await db
+        .selectDistinctOn([playerWords.dateKey], {
+            dateKey: playerWords.dateKey,
+            words: playerWords.words,
+            fairFight: playerWords.fairFight,
+            avasWords: avasWords.words,
+            seedWord: boards.seedWord,
+        })
+        .from(playerWords)
+        .innerJoin(avasWords, eq(avasWords.dateKey, playerWords.dateKey))
+        .leftJoin(boards, eq(boards.dateKey, playerWords.dateKey))
+        .where(
+            and(
+                eq(playerWords.playerId, playerId),
+                eq(playerWords.mode, "daily")
+            )
+        )
+        .orderBy(desc(playerWords.dateKey), asc(playerWords.createdAt))
+        .limit(HARD_MODE_OFFER.window)
+
+    await loadDirtyWordsFromDisk()
+    return tallyRecord(games)
+}
+
 export const recordPlay = async (
     body: PlaySubmission,
     geo: { country: string | null; city: string | null }
@@ -47,8 +79,15 @@ export const recordPlay = async (
         throw new PlayError("Board not available yet", 400)
 
     const board = await getOrCreateBoard(body.dateKey)
-    const { dateKey, words, fairFight, playerId, challengedBy, mode } =
-        validatePlay(body, today, board.totalWords)
+    const {
+        dateKey,
+        words,
+        fairFight,
+        hardMode,
+        playerId,
+        challengedBy,
+        mode,
+    } = validatePlay(body, today, board.totalWords)
 
     await loadDirtyWordsFromDisk()
     const [ava] = await db
@@ -91,6 +130,7 @@ export const recordPlay = async (
         words,
         score,
         fairFight,
+        hardMode,
         country: geo.country,
         city: geo.city,
         playerId,

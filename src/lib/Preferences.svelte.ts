@@ -11,10 +11,18 @@ export type Setting = {
     callback?: (value: boolean) => void
 }
 
-export type SettingKey = "fairFight" | "extraTime" | "darkMode"
+export type SettingKey = "fairFight" | "hardMode" | "extraTime" | "darkMode"
 
 class Preferences {
     settings: Record<SettingKey, Setting> = $state({
+        hardMode: {
+            heading: "Hard Mode",
+            optionOff: "3+ letters",
+            optionOn: "4+ letters",
+            description:
+                "In hard mode, only words of four or more letters can be played. Ava's three letter words will still count.",
+            value: false,
+        },
         fairFight: {
             heading: "Difficulty",
             optionOff: "Weighted against Ava",

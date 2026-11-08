@@ -6,6 +6,7 @@ export type SavedGameState = {
     secondsLeft: number
     gameOver: boolean
     average?: number
+    hardMode?: boolean
 }
 
 export const saveGameState = (dateKey: string, state: SavedGameState): void => {

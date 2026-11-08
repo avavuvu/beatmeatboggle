@@ -189,6 +189,29 @@ def retention_learning():
     fig.tight_layout()
     style.save(fig, OUT / "R3_learning_and_streaks.png")
 
+def retention_milestones():
+    m = pd.read_csv(DATA / "retention_milestones.csv")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.axhline(50, color=MUTED, linestyle=":", linewidth=1)
+    ax.plot(m["game"], m["beatThisGame"] * 100, color=MUTED, linewidth=1.2, alpha=0.6, label="won that game")
+    for col, color, label, phrase in [
+        ("beatOnce", INK, "has beaten Ava at least once", "beaten Ava"),
+        ("beatReliably", GREEN, "beats Ava reliably (3 of last 5)", "won 3 of 5"),
+    ]:
+        ax.plot(m["game"], m[col] * 100, color=color, linewidth=2, label=label)
+        half = m[m[col] >= 0.5].iloc[0]
+        ax.plot([half["game"]] * 2, [0, half[col] * 100], color=color, linestyle=":", linewidth=1)
+        ax.text(half["game"] + 0.3, 2, f"half have\n{phrase}\nby game {int(half['game'])}", fontsize=8, color=INK)
+        ax.annotate(f"{m[col].iloc[-1] * 100:.0f}%", (m["game"].iloc[-1], m[col].iloc[-1] * 100), xytext=(6, 0), textcoords="offset points", va="center", fontsize=9, color=INK)
+    ax.set_xlim(0.5, 42)
+    ax.set_ylim(0, 105)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
+    ax.set_xlabel("nth game")
+    ax.set_ylabel("% of players")
+    ax.set_title(f"How many games until players beat Ava?  ({int(m['players'].iloc[0]):,} new players with 40+ games)", fontsize=10)
+    ax.legend(fontsize=8, loc="lower right")
+    style.save(fig, OUT / "R6_games_to_beat_ava.png")
+
 def retention_daily():
     d = pd.read_csv(DATA / "retention_days.csv")
     d["date"] = pd.to_datetime(d["date"])
@@ -266,6 +289,7 @@ if __name__ == "__main__":
     retention_cohorts()
     retention_outcome()
     retention_learning()
+    retention_milestones()
     retention_daily()
     retention_board()
     score_check()
