@@ -31,7 +31,7 @@ export const getAdjacentPositions = (index: number, gridSize: number) => {
 }
 
 export const description =
-    "Every day, I play a game of Boggle. Every day, you try and beat my score."
+    "Every day, I play a game of Boggle. The next day, you try and beat my score. A free daily game of Boggle."
 export const title = "Beat Me at Boggle"
 
 export const siteUrl = "https://beatmeatboggle.com"

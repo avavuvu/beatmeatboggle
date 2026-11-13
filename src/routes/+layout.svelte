@@ -1,7 +1,6 @@
 <script lang="ts">
     import "./layout.css"
-    import { description, title } from "$lib/constants"
-    import { page } from "$app/state"
+    import { description, siteUrl } from "$lib/constants"
     import preferences from "$lib/Preferences.svelte"
 
     let { children } = $props()
@@ -23,8 +22,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Beat Me at Boggle" />
-    <meta property="og:url" content={page.url.href} />
-    <meta property="og:image" content={`${page.url.origin}/img.png`} />
+    <meta property="og:image" content={`${siteUrl}/img.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "Beat Me at Boggle",
-        url: page.url.origin,
+        url: siteUrl,
         description: description,
         author: {
             "@type": "Person",

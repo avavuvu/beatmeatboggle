@@ -1,11 +1,30 @@
 <script lang="ts">
     import Head from "@/styling/Head.svelte"
     import { browser } from "$app/environment"
+    import { description, siteUrl, title } from "$lib/constants"
 
     const playedBefore = browser && localStorage.length > 1
+
+    const gameSchema = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: title,
+        url: siteUrl,
+        description,
+        applicationCategory: "GameApplication",
+        genre: "Word game",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    }
 </script>
 
 <Head />
+
+<svelte:head>
+    {@html `<script type="application/ld+json">${JSON.stringify(gameSchema)}<\/script>`}
+</svelte:head>
 
 <svg
     class="max-w-3xl mx-auto mt-4"
