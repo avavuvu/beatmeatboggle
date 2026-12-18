@@ -43,7 +43,10 @@
                 body: JSON.stringify({ email }),
             })
             if (!response.ok) {
-                message = "Please enter a valid email address."
+                message =
+                    response.status === 400
+                        ? "Please enter a valid email address."
+                        : "Could not send a code right now. Please try again."
                 return
             }
             step = "code"

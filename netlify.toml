@@ -9,4 +9,5 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+  external_node_modules = ["@aws-sdk/client-sesv2"]
   included_files = ["static/wordList.txt", "static/dirtyWords.txt", "static/seedPool.json"]

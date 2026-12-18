@@ -61,7 +61,12 @@ export default async function sendLoginCode(req: Request) {
             },
         })
 
-    await sendLoginCodeEmail(email, code)
+    try {
+        await sendLoginCodeEmail(email, code)
+    } catch (error) {
+        console.error("sendLoginCodeEmail failed", error)
+        return new Response("Could not send login code", { status: 500 })
+    }
 
     return new Response(null, { status: 204 })
 }

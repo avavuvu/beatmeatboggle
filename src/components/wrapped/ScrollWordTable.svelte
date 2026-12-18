@@ -7,9 +7,11 @@
     const {
         headers,
         rows,
+        ranked = true,
     }: {
         headers: string[]
         rows: Array<Array<string | number>>
+        ranked?: boolean
     } = $props()
 
     const total = $derived(ROW_STEP_MS * Math.max(0, rows.length - 1) + ROW_MS)
@@ -18,7 +20,9 @@
 <table class="w-full text-sm" style="--total: {total};" {@attach scrub}>
     <thead>
         <tr>
-            <th></th>
+            {#if ranked}
+                <th></th>
+            {/if}
             {#each headers as header}
                 <th>{header}</th>
             {/each}
@@ -27,7 +31,9 @@
     <tbody>
         {#each rows as row, index}
             <tr style="--start: {index * ROW_STEP_MS};">
-                <td>{index + 1}</td>
+                {#if ranked}
+                    <td>{index + 1}</td>
+                {/if}
                 {#each row as cell}
                     <td>{cell}</td>
                 {/each}

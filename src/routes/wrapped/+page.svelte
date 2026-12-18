@@ -348,6 +348,7 @@
     <section>
         <h2 class="font-bold">Most common word by length</h2>
         <ScrollWordTable
+            ranked={false}
             headers={["Letters", "Word", "Times found", "Days"]}
             rows={community.topCommonWords.map(({ word, count, days }) => [
                 word.length,
