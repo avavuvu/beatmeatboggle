@@ -2,8 +2,16 @@
     import Head from "@/styling/Head.svelte"
     import { browser } from "$app/environment"
     import { description, siteUrl, title } from "$lib/constants"
+    import { onMount } from "svelte"
+    import { wrappedVisible } from "$lib/wrappedRelease"
 
     const playedBefore = browser && localStorage.length > 1
+
+    let showWrapped = $state(false)
+
+    onMount(() => {
+        showWrapped = wrappedVisible()
+    })
 
     const gameSchema = {
         "@context": "https://schema.org",
@@ -66,10 +74,16 @@
                 me.
             </p>
         </div>
-        <div class="w-full bg-foreground grid grid-cols-2 text-surface gap-2">
-            <a class="text-center" href="/play"> Play Today's Game! </a>
-            <a class="bg-surface text-foreground w-full text-center border border-b-0" href="/wrapped">Boggle Wrapped 2026 </a>
-        </div>
+        {#if showWrapped}
+            <div class="w-full bg-foreground grid grid-cols-2 text-surface gap-2">
+                <a class="text-center" href="/play"> Play Today's Game! </a>
+                <a class="bg-surface text-foreground w-full text-center border border-b-0" href="/wrapped">Boggle Wrapped 2026 </a>
+            </div>
+        {:else}
+            <div class="w-full bg-foreground flex justify-center text-surface">
+                <a class="" href="/play"> {">"} Play Today's Game! {"<"} </a>
+            </div>
+        {/if}
         <div class="w-full  flex justify-center">
         </div>
     </main>
