@@ -1,9 +1,17 @@
 <script lang="ts">
     import "./layout.css"
+    import { onMount } from "svelte"
+    import { hydrateAccount } from "$lib/account"
+    import { startSettingsSync } from "$lib/settingsSync.svelte"
     import { description, siteUrl } from "$lib/constants"
     import preferences from "$lib/Preferences.svelte"
 
     let { children } = $props()
+
+    onMount(() => {
+        hydrateAccount()
+        return startSettingsSync()
+    })
 
     $effect(() => {
         document.body!.setAttribute(

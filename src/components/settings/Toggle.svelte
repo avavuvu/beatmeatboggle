@@ -6,6 +6,7 @@
         description,
         checked = $bindable(false),
         compact = false,
+        onchange = undefined,
     }: {
         heading: string
         optionOff?: string
@@ -13,6 +14,7 @@
         description?: string
         checked?: boolean
         compact?: boolean
+        onchange?: (checked: boolean) => void
     } = $props()
 
     const id = $props.id()
@@ -36,7 +38,12 @@
         </label>
     {/if}
     <label class="switch">
-        <input type="checkbox" {id} bind:checked />
+        <input
+            type="checkbox"
+            {id}
+            bind:checked
+            onchange={() => onchange?.(checked)}
+        />
         <span class="slider"></span>
     </label>
     <label class="option-on cursor-pointer" for={id}>

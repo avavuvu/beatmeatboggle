@@ -6,6 +6,7 @@ import { checkWord, describeWordProblem } from "./checkWord"
 import { findPath } from "./boardPath"
 import Chain from "$lib/chain.svelte"
 import { saveGameState, loadGameState } from "$lib/session"
+import { getStoredAccount, hasSignedInCookie } from "$lib/account"
 import type { GameSession } from "./gameSession"
 
 class GameManager {
@@ -301,6 +302,7 @@ class GameManager {
             gameOver: this.gameState === "gameOver",
             average: this.#averageGameScore,
             hardMode: this.session.hardMode,
+            ...(getStoredAccount() || hasSignedInCookie() ? { cached: true } : {}),
         })
     }
 

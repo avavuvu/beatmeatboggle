@@ -1,14 +1,9 @@
 import { browser } from "$app/environment"
 import { PLAYER_ID_KEY } from "$lib/constants"
+import { generatePlayerId } from "$lib/playerId"
 
 export * from "./gameState"
-
-export const generatePlayerId = (): string => {
-    const bytes = crypto.getRandomValues(new Uint8Array(6))
-    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
-        ""
-    )
-}
+export { generatePlayerId }
 
 export const getPlayerId = (): string | null => {
     if (!browser) return null
@@ -22,5 +17,16 @@ export const getPlayerId = (): string | null => {
     const newId = generatePlayerId()
     localStorage.setItem(PLAYER_ID_KEY, newId)
 
+    return newId
+}
+
+export const setPlayerId = (id: string): void => {
+    if (!browser) return
+    localStorage.setItem(PLAYER_ID_KEY, id)
+}
+
+export const resetPlayerId = (): string => {
+    const newId = generatePlayerId()
+    if (browser) localStorage.setItem(PLAYER_ID_KEY, newId)
     return newId
 }

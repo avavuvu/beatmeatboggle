@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { DayStats, WordStat } from "$lib/statsTypes"
-    import { loadGameState } from "$lib/session/gameState"
+    import { loadGameState, type SavedGameState } from "$lib/session/gameState"
+    import { restoreSavedPlay } from "$lib/restorePlay"
     import { loadDirtyWords } from "$lib/dictionary/load"
     import { scorePlayer } from "$lib/scoring"
     import preferences from "$lib/Preferences.svelte"
@@ -73,32 +74,35 @@
     $effect(() => {
         const { dateKey } = data
         const { avasWords } = data.scores
-        const saved = loadGameState(dateKey)
 
         playerScore = null
         foundWords = null
 
-        if (!saved?.gameOver || saved.foundWords.length === 0) {
-            return
-        }
-
-        foundWords = saved.foundWords
-
         let cancelled = false
 
-        loadDirtyWords().then(() => {
-            if (cancelled) return
+        const show = (saved: SavedGameState | null) => {
+            if (cancelled || !saved?.gameOver || saved.foundWords.length === 0) return
 
-            playerScore = scorePlayer({
-                words: saved.foundWords,
-                match: {
-                    opponentWords: avasWords,
-                    fairFight: preferences.settings.fairFight.value,
-                    seedWord: data.seedWord,
-                    boardDate: data.dateKey,
-                },
+            foundWords = saved.foundWords
+
+            loadDirtyWords().then(() => {
+                if (cancelled) return
+
+                playerScore = scorePlayer({
+                    words: saved.foundWords,
+                    match: {
+                        opponentWords: avasWords,
+                        fairFight: preferences.settings.fairFight.value,
+                        seedWord: data.seedWord,
+                        boardDate: data.dateKey,
+                    },
+                })
             })
-        })
+        }
+
+        const saved = loadGameState(dateKey)
+        if (saved) show(saved)
+        else restoreSavedPlay(dateKey).then(show)
 
         return () => {
             cancelled = true

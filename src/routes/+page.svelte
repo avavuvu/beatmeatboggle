@@ -66,8 +66,11 @@
                 me.
             </p>
         </div>
-        <div class="w-full bg-foreground flex justify-center text-surface">
-            <a class="" href="/play"> {">"} Play Today's Game! {"<"} </a>
+        <div class="w-full bg-foreground grid grid-cols-2 text-surface gap-2">
+            <a class="text-center" href="/play"> Play Today's Game! </a>
+            <a class="bg-surface text-foreground w-full text-center border border-b-0" href="/wrapped">Boggle Wrapped 2026 </a>
+        </div>
+        <div class="w-full  flex justify-center">
         </div>
     </main>
 
@@ -80,6 +83,9 @@
             </li>
             <li>
                 <a class="underline" href="/settings"> settings </a>
+            </li>
+            <li>
+                <a class="underline" href="/account"> account </a>
             </li>
 
             <li>

@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm"
 import { dailyAverage, PlayError, recordPlay } from "../../src/lib/server/plays"
 import { isValidDateKey } from "../../src/lib/dates"
 import { getGameDateKey } from "../../src/lib/server/gameDate"
-import { isPatron } from "../../src/lib/server/patronRequest"
+import { isPatron, readSession } from "../../src/lib/server/session"
 
 export default async function logPlayerWords(req: Request, context: Context) {
     if (req.method === "POST") {
@@ -23,7 +23,7 @@ export default async function logPlayerWords(req: Request, context: Context) {
                     words: body.words,
                     fairFight: body.fairFight,
                     hardMode: body.hardMode,
-                    playerId: body.playerId,
+                    playerId: readSession(req)?.playerId ?? body.playerId,
                     challengedBy: body.challengedBy,
                 },
                 { country: context.geo?.country?.name ?? null, city: context.geo?.city ?? null }

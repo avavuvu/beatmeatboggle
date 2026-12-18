@@ -1,11 +1,10 @@
-import { redirect } from "@sveltejs/kit"
-import { setPatronCookie } from "$lib/server/session"
-import {
-    buildPatronSession,
-    exchangeCode,
-    fetchIdentity,
-} from "$lib/server/patreon"
-import type { RequestEvent } from "@sveltejs/kit"
+import { redirect, type RequestEvent } from "@sveltejs/kit"
+import { eq } from "drizzle-orm"
+import { db } from "../../../../db"
+import { accounts } from "../../../../db/schema"
+import { issueAccountSession } from "$lib/server/accounts"
+import { exchangeCode, fetchIdentity } from "$lib/server/patreon"
+import { readSessionCookie, setPatreonPendingCookie } from "$lib/server/session"
 
 export const GET = async ({ url, cookies }: RequestEvent) => {
     const code = url.searchParams.get("code")
@@ -14,20 +13,62 @@ export const GET = async ({ url, cookies }: RequestEvent) => {
 
     cookies.delete("oauth_state", { path: "/" })
 
-    if (!code || !state || state !== storedState)
+    if (!code || !state || state !== storedState) {
         redirect(303, "/archive?error=state")
+    }
 
-    let tokens
+    let accessToken: string
     try {
-        tokens = await exchangeCode(code)
+        accessToken = await exchangeCode(code)
     } catch (e) {
         console.error(e)
         redirect(303, "/archive?error=token")
     }
 
-    const identity = await fetchIdentity(tokens.accessToken)
+    const identity = await fetchIdentity(accessToken)
+    const existingSession = readSessionCookie(cookies)
 
-    setPatronCookie(cookies, buildPatronSession(identity, tokens))
+    const [byPatreon] = await db
+        .select()
+        .from(accounts)
+        .where(eq(accounts.patreonUserId, identity.patreonUserId))
 
+    if (existingSession) {
+        if (byPatreon && byPatreon.playerId !== existingSession.playerId) {
+            redirect(303, "/account?error=patreon_linked")
+        }
+
+        const [linked] = await db
+            .update(accounts)
+            .set({
+                patreonUserId: identity.patreonUserId,
+                tier: identity.tier,
+                name: identity.fullName,
+            })
+            .where(eq(accounts.playerId, existingSession.playerId))
+            .returning()
+
+        if (linked) {
+            issueAccountSession(cookies, linked)
+            redirect(303, "/account")
+        }
+    }
+
+    if (!byPatreon) {
+        setPatreonPendingCookie(cookies, {
+            patreonUserId: identity.patreonUserId,
+            tier: identity.tier,
+            name: identity.fullName,
+        })
+        redirect(303, "/archive")
+    }
+
+    const [account] = await db
+        .update(accounts)
+        .set({ tier: identity.tier, name: identity.fullName ?? byPatreon.name })
+        .where(eq(accounts.playerId, byPatreon.playerId))
+        .returning()
+
+    issueAccountSession(cookies, account)
     redirect(303, "/archive")
 }

@@ -35,12 +35,15 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1190.0",
     "@neondatabase/serverless": "^1.0.2",
     "@netlify/functions": "^5.3.0",
     "@netlify/neon": "^0.1.2",
     "@sveltejs/adapter-netlify": "^6.0.4",
+    "ascii-globe": "^0.5.0",
     "drizzle-orm": "^0.45.2",
     "js-confetti": "^0.13.1",
+    "modern-screenshot": "^4.7.0",
     "openapi-fetch": "^0.17.0",
     "seedrandom": "^3.0.5"
   },

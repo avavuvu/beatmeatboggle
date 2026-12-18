@@ -1,4 +1,5 @@
-import type { PatronSession } from "$lib/server/session"
+import type { ResolvedAccount } from "$lib/server/accounts"
+import type { AccountTier } from "$lib/server/session"
 
 declare global {
     namespace App {
@@ -8,7 +9,8 @@ declare global {
         }
 
         interface Locals {
-            patron: PatronSession | null
+            account: ResolvedAccount | null
+            pendingTier: AccountTier | null
         }
     }
 }
