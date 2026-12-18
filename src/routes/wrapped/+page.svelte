@@ -650,7 +650,7 @@
             {#if !data.signedIn}
                 <section>
                     <p>
-                        If you want to make sure all your games are saved for
+                        If you think there are some games missing, they may have been cleared (especially if you are on Safari!)  If you want to make sure all your games are saved for
                         next year, make sure to
                         <a class="underline" href="/account">make an account</a
                         >!
