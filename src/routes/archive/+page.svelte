@@ -4,6 +4,7 @@
     import type { PatronTier } from "$lib/server/session"
     import Dates from "@/Dates.svelte"
     import { page } from "$app/state"
+    import { hydrateAccount, logoutAccount } from "$lib/account"
     import { onMount } from "svelte"
 
     const {
@@ -14,6 +15,7 @@
             fullName: string | null
             thumbUrl: string | null
             dates: string[]
+            playedDates: string[]
             error: string | null
         }
     } = $props()
@@ -22,15 +24,21 @@
 
     let pastGames: Record<string, boolean> = $state({})
 
-    onMount(() => {
+    const readPastGames = () => {
         for (const [key, item] of Object.entries(localStorage)) {
             if (key.startsWith("boggle_") && key !== "boggle_settings") {
                 const itemData = JSON.parse(item)
                 const date = key.replace("boggle_", "")
 
-                pastGames[date] = itemData.gameOver
+                pastGames[date] = pastGames[date] || itemData.gameOver
             }
         }
+    }
+
+    onMount(async () => {
+        for (const date of data.playedDates) pastGames[date] = true
+        readPastGames()
+        if (data.tier !== null) await hydrateAccount(true)
     })
 </script>
 
@@ -44,13 +52,18 @@
         </span>
 
         {#if !data.tier}
-            <a class="underline" href="/auth/login">Sign in</a>
+            <a class="underline" href="/account">Sign in</a>
         {:else}
-            <form method="POST" action="/auth/logout">
-                <button type="submit" class="underline cursor-pointer"
-                    >Sign out</button
-                >
-            </form>
+            <button
+                type="button"
+                class="underline cursor-pointer"
+                onclick={async () => {
+                    await logoutAccount()
+                    window.location.href = "/"
+                }}
+            >
+                Sign out
+            </button>
         {/if}
     </span>
 

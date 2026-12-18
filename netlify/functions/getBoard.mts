@@ -2,7 +2,7 @@ import type { Config, Context } from "@netlify/functions"
 import { getOrCreateBoard } from "../../src/lib/server/board"
 import { getGameDateKey } from "../../src/lib/server/gameDate"
 import { isValidDateKey } from "../../src/lib/dates"
-import { isAdmin, isPatron } from "../../src/lib/server/patronRequest"
+import { isAdmin, isPatron } from "../../src/lib/server/session"
 
 export default async function getBoard(req: Request, context: Context) {
     if (req.method !== "GET") {

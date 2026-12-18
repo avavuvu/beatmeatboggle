@@ -4,6 +4,8 @@
     import type { PatronTier } from "$lib/server/session"
     import PracticeForm from "@/PracticeForm.svelte"
     import { page } from "$app/state"
+    import { hydrateAccount, logoutAccount } from "$lib/account"
+    import { onMount } from "svelte"
 
     const {
         data,
@@ -17,6 +19,10 @@
     } = $props()
 
     const kickback = $derived(page.url.searchParams.get("kickback") !== null)
+
+    onMount(() => {
+        if (data.tier !== null) hydrateAccount(true)
+    })
 </script>
 
 <Head title="Practice" description="Play unlimited Boggle" />
@@ -29,13 +35,18 @@
         </span>
 
         {#if !data.tier}
-            <a class="underline" href="/auth/login">Sign in</a>
+            <a class="underline" href="/account">Sign in</a>
         {:else}
-            <form method="POST" action="/auth/logout">
-                <button type="submit" class="underline cursor-pointer"
-                    >Sign out</button
-                >
-            </form>
+            <button
+                type="button"
+                class="underline cursor-pointer"
+                onclick={async () => {
+                    await logoutAccount()
+                    window.location.href = "/"
+                }}
+            >
+                Sign out
+            </button>
         {/if}
     </span>
 

@@ -25,6 +25,15 @@
         fetchHardModeOffer,
     } from "$lib/hardModeOffer"
     import type { RecentRecord } from "$lib/constants"
+    import WrappedOffer from "./WrappedOffer.svelte"
+    import {
+        dismissWrappedOffer,
+        fetchWrappedOffer,
+        type WrappedOfferData,
+    } from "$lib/wrappedOffer"
+    import { goto } from "$app/navigation"
+    import { restoreSavedPlay } from "$lib/restorePlay"
+    import type { SavedGameState } from "$lib/session"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import definitionManager from "$lib/DefinitionManager.svelte"
     import { findPath, wordToTiles } from "$lib/boardPath"
@@ -63,6 +72,9 @@
 
     let hardModeOffer = $state<RecentRecord | null>(null)
     let showHardModeOffer = $state(false)
+    let wrappedOffer = $state<WrappedOfferData | null>(null)
+    let showWrappedOffer = $state(false)
+    const offerOpen = $derived(showHardModeOffer || showWrappedOffer)
 
     let selectedWord = $state<string | null>(null)
 
@@ -92,7 +104,16 @@
 
     let introDelay = 3200
     let hasStartedOnce = false
+    let destroyed = false
     let introTimer: ReturnType<typeof setTimeout> | undefined
+    let restoring: Promise<SavedGameState | null> = Promise.resolve(null)
+
+    const showRestored = (restored: SavedGameState) => {
+        clearTimeout(introTimer)
+        introTimer = undefined
+        session.hardMode = restored.hardMode === true
+        game.load()
+    }
 
     const startOrResumeTimer = () => {
         if (!hasStartedOnce) {
@@ -106,8 +127,14 @@
             }
 
             game.gameState = "loading"
-            introTimer = setTimeout(() => {
+            introTimer = setTimeout(async () => {
                 introTimer = undefined
+                const restored = await restoring
+                if (destroyed) return
+                if (restored) {
+                    showRestored(restored)
+                    return
+                }
                 if (document.hidden) {
                     game.gameState = "backgrounded"
                     return
@@ -121,7 +148,7 @@
 
     const attemptAutoResume = () => {
         if (game.gameState === "gameOver" || game.gameState === "paused") return
-        if (showHardModeOffer) return
+        if (offerOpen) return
 
         startOrResumeTimer()
     }
@@ -134,11 +161,10 @@
         }
     }
 
-    const showOfferIfNotStarted = (record: RecentRecord | null) => {
-        if (!record) return
+    const holdForOffer = () => {
         if (game.gameState !== "loading" && game.gameState !== "backgrounded")
-            return
-        if (game.secondsLeft !== session.board.time) return
+            return false
+        if (game.secondsLeft !== session.board.time) return false
 
         clearTimeout(introTimer)
         introTimer = undefined
@@ -147,8 +173,36 @@
             game.gameState = "backgrounded"
         }
 
-        hardModeOffer = record
-        showHardModeOffer = true
+        return true
+    }
+
+    const showOfferIfNotStarted = ([wrapped, record]: [
+        WrappedOfferData | null,
+        RecentRecord | null,
+    ]) => {
+        if (!wrapped && !record) return
+        if (!holdForOffer()) return
+
+        if (wrapped) {
+            wrappedOffer = wrapped
+            showWrappedOffer = true
+        } else {
+            hardModeOffer = record
+            showHardModeOffer = true
+        }
+    }
+
+    const answerWrappedOffer = (view: boolean) => {
+        if (view) {
+            goto("/wrapped")
+            return
+        }
+
+        dismissWrappedOffer(session.dateKey)
+        showWrappedOffer = false
+        if (!document.hidden) {
+            attemptAutoResume()
+        }
     }
 
     const answerHardModeOffer = (enable: boolean) => {
@@ -166,7 +220,7 @@
     }
 
     const toggleTimer = () => {
-        if (showHardModeOffer) return
+        if (offerOpen) return
 
         if (game.gameState === "playing") {
             game.pause()
@@ -181,7 +235,27 @@
             game.gameState = "backgrounded"
         }
 
-        fetchHardModeOffer(session).then(showOfferIfNotStarted)
+        if (session.playerState === "player" && !session.challengedBy) {
+            restoring = restoreSavedPlay(session.dateKey)
+        }
+
+        restoring
+            .then((restored) => {
+                if (destroyed) return [null, null] as [null, null]
+                if (restored) {
+                    if (game.gameState === "loading" || game.gameState === "backgrounded") {
+                        showRestored(restored)
+                    }
+                    return [null, null] as [null, null]
+                }
+                return Promise.all([
+                    fetchWrappedOffer(session),
+                    fetchHardModeOffer(session),
+                ])
+            })
+            .then((offers) => {
+                if (!destroyed) showOfferIfNotStarted(offers)
+            })
 
         document.addEventListener("visibilitychange", handleVisibilityChange)
 
@@ -191,6 +265,7 @@
     })
 
     onDestroy(() => {
+        destroyed = true
         if (browser) {
             document.removeEventListener(
                 "visibilitychange",
@@ -273,6 +348,11 @@
                 <Logo />
             </a>
         </h1>
+        {#if showWrappedOffer && wrappedOffer}
+            <div class="offer edge">
+                <WrappedOffer offer={wrappedOffer} onanswer={answerWrappedOffer} />
+            </div>
+        {/if}
         {#if showHardModeOffer && hardModeOffer}
             <div class="offer edge">
                 <HardModeOffer

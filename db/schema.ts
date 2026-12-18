@@ -6,7 +6,9 @@ import {
     boolean,
     timestamp,
     index,
+    primaryKey,
 } from "drizzle-orm/pg-core"
+import type { AccountSettings } from "../src/lib/accountSettings"
 
 export const boards = pgTable("boards", {
     dateKey: varchar("date_key", { length: 10 }).primaryKey(), // YYYY-MM-DD
@@ -49,3 +51,33 @@ export const playerWords = pgTable("player_words", {
     index("player_words_date_key_player_id_idx").on(table.dateKey, table.playerId),
     index("player_words_player_id_idx").on(table.playerId),
 ])
+
+export const wrapped = pgTable("wrapped", {
+    year: integer("year").notNull(),
+    subject: varchar("subject", { length: 12 }).notNull(),
+    data: jsonb("data").notNull(),
+    viewedAt: timestamp("viewed_at", { withTimezone: true }),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+    primaryKey({ columns: [table.year, table.subject] }),
+])
+
+export const accounts = pgTable("accounts", {
+    playerId: varchar("player_id", { length: 12 }).primaryKey(),
+    email: varchar("email", { length: 254 }).unique(),
+    patreonUserId: varchar("patreon_user_id", { length: 20 }).unique(),
+    name: varchar("name", { length: 100 }),
+    tier: varchar("tier", { length: 4 }).$type<"free" | "paid">().notNull().default("free"),
+    marketingOptIn: boolean("marketing_opt_in").notNull().default(false),
+    marketingOptInAt: timestamp("marketing_opt_in_at", { withTimezone: true }),
+    settings: jsonb("settings").$type<AccountSettings>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const loginCodes = pgTable("login_codes", {
+    email: varchar("email", { length: 254 }).primaryKey(),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+})
