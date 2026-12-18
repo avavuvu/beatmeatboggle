@@ -1,3 +1,4 @@
+import { normaliseEmail } from "./loginCode"
 import type { AccountTier } from "./session"
 
 export const AVA_PATREON_USER_ID = "19662370"
@@ -10,6 +11,7 @@ export type PatreonIdentity = {
     patreonUserId: string
     tier: AccountTier
     fullName: string | null
+    email: string | null
 }
 
 const requireEnv = (name: string) => {
@@ -47,7 +49,7 @@ export const fetchIdentity = async (accessToken: string): Promise<PatreonIdentit
     const params = new URLSearchParams({
         include: "memberships,memberships.campaign",
         "fields[member]": "patron_status,currently_entitled_amount_cents",
-        "fields[user]": "full_name",
+        "fields[user]": "full_name,email,is_email_verified",
     })
 
     const response = await fetch(`${IDENTITY_URL}?${params}`, {
@@ -82,16 +84,22 @@ export const fetchIdentity = async (accessToken: string): Promise<PatreonIdentit
         member?.attributes?.patron_status === "active_patron" &&
         (member.attributes.currently_entitled_amount_cents ?? 0) > 0
 
+    const email = data.attributes?.is_email_verified
+        ? normaliseEmail(data.attributes?.email)
+        : null
+
     return {
         patreonUserId: data.id,
         tier: isPaid || data.id === AVA_PATREON_USER_ID ? "paid" : "free",
         fullName: data.attributes?.full_name ?? null,
+        email,
     }
 }
 
 type CampaignMember = {
     attributes: {
         full_name: string
+        email?: string | null
         patron_status: string | null
         currently_entitled_amount_cents: number
     }
@@ -113,7 +121,9 @@ const fetchAllCampaignMembers = async (includeUser: boolean): Promise<CampaignMe
 
     do {
         const params = new URLSearchParams({
-            "fields[member]": "full_name,patron_status,currently_entitled_amount_cents",
+            "fields[member]": includeUser
+                ? "full_name,email,patron_status,currently_entitled_amount_cents"
+                : "full_name,patron_status,currently_entitled_amount_cents",
             "page[size]": "100",
         })
 
@@ -164,20 +174,28 @@ export const fetchMembers = async (): Promise<Record<number, string[]>> => {
     return byTier
 }
 
-export const fetchPaidPatreonUserIds = async (): Promise<string[]> => {
+export const fetchPatreonSyncData = async (): Promise<{
+    paidIds: string[]
+    emailsByPatreonId: Map<string, string>
+}> => {
     const all = await fetchAllCampaignMembers(true)
     const paid = new Set<string>([AVA_PATREON_USER_ID])
+    const emailsByPatreonId = new Map<string, string>()
 
     for (const { attributes, relationships } of all) {
         const userId = relationships?.user?.data?.id
+        if (!userId) continue
+
         if (
-            userId &&
             attributes.patron_status === "active_patron" &&
             (attributes.currently_entitled_amount_cents ?? 0) > 0
         ) {
             paid.add(userId)
         }
+
+        const email = normaliseEmail(attributes.email)
+        if (email) emailsByPatreonId.set(userId, email)
     }
 
-    return [...paid]
+    return { paidIds: [...paid], emailsByPatreonId }
 }

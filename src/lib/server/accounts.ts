@@ -110,17 +110,57 @@ export const accountFromPatreonPending = async (
         .where(eq(accounts.patreonUserId, pending.patreonUserId))
 
     if (!existing) {
+        if (pending.email) {
+            const [byEmail] = await db
+                .select()
+                .from(accounts)
+                .where(eq(accounts.email, pending.email))
+            if (byEmail && !byEmail.patreonUserId) {
+                const [linked] = await db
+                    .update(accounts)
+                    .set({
+                        patreonUserId: pending.patreonUserId,
+                        tier: pending.tier,
+                        name: pending.name ?? byEmail.name,
+                    })
+                    .where(eq(accounts.playerId, byEmail.playerId))
+                    .returning()
+                return linked
+            }
+            if (byEmail) {
+                return createAccount({
+                    browserPlayerId,
+                    patreonUserId: pending.patreonUserId,
+                    name: pending.name,
+                    tier: pending.tier,
+                })
+            }
+        }
         return createAccount({
             browserPlayerId,
+            email: pending.email,
             patreonUserId: pending.patreonUserId,
             name: pending.name,
             tier: pending.tier,
         })
     }
 
+    let emailToSet: string | undefined
+    if (!existing.email && pending.email) {
+        const [owner] = await db
+            .select({ playerId: accounts.playerId })
+            .from(accounts)
+            .where(eq(accounts.email, pending.email))
+        if (!owner) emailToSet = pending.email
+    }
+
     const [updated] = await db
         .update(accounts)
-        .set({ tier: pending.tier, name: pending.name ?? existing.name })
+        .set({
+            tier: pending.tier,
+            name: pending.name ?? existing.name,
+            ...(emailToSet ? { email: emailToSet } : {}),
+        })
         .where(eq(accounts.playerId, existing.playerId))
         .returning()
     return updated

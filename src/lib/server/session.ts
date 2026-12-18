@@ -30,6 +30,7 @@ export type PatreonPending = {
     patreonUserId: string
     tier: AccountTier
     name: string | null
+    email?: string | null
     purpose: "patreon"
 }
 
@@ -181,13 +182,27 @@ export const setPatreonPendingCookie = (
     })
 }
 
-export const readPatreonPending = (cookies: Cookies): Omit<PatreonPending, "purpose"> | null => {
+export const readPatreonPending = (
+    cookies: Cookies
+): { patreonUserId: string; tier: AccountTier; name: string | null; email: string | null } | null => {
     const pending = parseSession<PatreonPending>(cookies.get(PATREON_PENDING_COOKIE))
     if (pending?.purpose === "patreon" && typeof pending.patreonUserId === "string") {
-        return { patreonUserId: pending.patreonUserId, tier: pending.tier, name: pending.name ?? null }
+        return {
+            patreonUserId: pending.patreonUserId,
+            tier: pending.tier,
+            name: pending.name ?? null,
+            email: typeof pending.email === "string" ? pending.email : null,
+        }
     }
     const legacy = readLegacyPatronCookie(cookies)
-    if (legacy) return { patreonUserId: legacy.patreonUserId, tier: legacy.tier, name: legacy.fullName }
+    if (legacy) {
+        return {
+            patreonUserId: legacy.patreonUserId,
+            tier: legacy.tier,
+            name: legacy.fullName,
+            email: null,
+        }
+    }
     return null
 }
 
