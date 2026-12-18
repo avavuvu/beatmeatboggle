@@ -2,10 +2,9 @@ import { and, eq } from "drizzle-orm"
 import { db, sql } from "../../../db"
 import { wrapped } from "../../../db/schema"
 import { buildOnePlayer } from "./wrappedBuild"
+import { ON_DEMAND_MAX_DAYS } from "./wrappedCache"
 import staticData from "../wrapped/static.json"
 import { WRAPPED_YEAR, type StaticWrapped, type Wrapped } from "../wrapped/types"
-
-const ON_DEMAND_MAX_DAYS = 30
 
 export const ensureWrapped = async (playerId: string): Promise<Wrapped | null> => {
     const [row] = await db

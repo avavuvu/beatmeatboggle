@@ -1,5 +1,6 @@
 import type { Config } from "@netlify/functions"
 import { ensureWrapped } from "../../src/lib/server/wrappedOnDemand"
+import { wrappedCacheTag } from "../../src/lib/server/wrappedCache"
 
 const ID = /^[0-9a-f]{12}$/
 
@@ -24,6 +25,7 @@ export default async function getWrapped(req: Request) {
         headers: {
             "netlify-cdn-cache-control": data ? FOUND_CACHE : MISSING_CACHE,
             "netlify-vary": "query=subject",
+            "netlify-cache-tag": wrappedCacheTag(subject),
         },
     })
 }

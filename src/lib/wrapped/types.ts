@@ -1,6 +1,8 @@
 import type { PlayMode } from "../../../db/schema"
 
 export const WRAPPED_YEAR = 2026
+export const YEAR_START = `${WRAPPED_YEAR}-01-01`
+export const YEAR_END = `${WRAPPED_YEAR + 1}-01-01`
 export const WRAPPED_VERSION = 1
 
 export type WrappedPlay = {

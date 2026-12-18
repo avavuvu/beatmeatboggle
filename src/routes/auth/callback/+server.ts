@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm"
 import { db } from "../../../../db"
 import { accounts } from "../../../../db/schema"
 import { findAccount, issueAccountSession } from "$lib/server/accounts"
-import { exchangeCode, fetchIdentity } from "$lib/server/patreon"
+import { exchangeCode, fetchIdentity, type PatreonIdentity } from "$lib/server/patreon"
 import { readSessionCookie, setPatreonPendingCookie } from "$lib/server/session"
 
 export const GET = async ({ url, cookies }: RequestEvent) => {
@@ -25,7 +25,14 @@ export const GET = async ({ url, cookies }: RequestEvent) => {
         redirect(303, "/archive?error=token")
     }
 
-    const identity = await fetchIdentity(accessToken)
+    let identity: PatreonIdentity
+    try {
+        identity = await fetchIdentity(accessToken)
+    } catch (e) {
+        console.error(e)
+        redirect(303, "/archive?error=identity")
+    }
+
     const existingSession = readSessionCookie(cookies)
 
     const [byPatreon] = await db

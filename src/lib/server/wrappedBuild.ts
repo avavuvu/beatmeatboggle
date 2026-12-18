@@ -4,8 +4,10 @@ import { dirtyWords } from "../dictionary/dirtyWords"
 import { loadDictionaryFromDisk, loadDirtyWordsFromDisk } from "./dictionary"
 import { buildDays, dedupeDaily, MIN_GAMES, PLAYER_IDS_SINCE } from "../wrapped/days"
 import { buildWrapped } from "../wrapped/player"
+import { playerWrappedDates } from "./wrappedCache"
 import {
-    WRAPPED_YEAR,
+    YEAR_END,
+    YEAR_START,
     type StaticWrapped,
     type Wrapped,
     type WrappedBoard,
@@ -15,8 +17,7 @@ import {
 type Sql = NeonQueryFunction<false, false>
 type Row = Record<string, any>
 
-export const YEAR_START = `${WRAPPED_YEAR}-01-01`
-export const YEAR_END = `${WRAPPED_YEAR + 1}-01-01`
+export { YEAR_END, YEAR_START }
 
 export const toBoard = (row: Row): WrappedBoard => ({
     dateKey: row.date_key,
@@ -54,12 +55,7 @@ export const buildOnePlayer = async (
     staticData: StaticWrapped,
     maxDays: number
 ): Promise<Wrapped | null> => {
-    const dateRows = await sql`
-        select distinct date_key from player_words
-        where player_id = ${playerId} and mode = 'daily'
-            and date_key >= ${PLAYER_IDS_SINCE} and date_key < ${YEAR_END}
-    `
-    const dates: string[] = dateRows.map((row) => row.date_key)
+    const dates = await playerWrappedDates(sql, playerId)
     if (dates.length < MIN_GAMES || dates.length > maxDays) return null
 
     await Promise.all([loadDirtyWordsFromDisk(), loadDictionaryFromDisk()])

@@ -4,6 +4,7 @@ import { db, sql as neonSql } from "../../../db"
 import { accounts } from "../../../db/schema"
 import { generatePlayerId, isValidPlayerId } from "../playerId"
 import { parseAccountSettings, type AccountSettings } from "../accountSettings"
+import { refreshWrappedAfterMerge } from "./wrappedCache"
 import {
     clearSessionCookie,
     readPatreonPending,
@@ -173,18 +174,29 @@ export const mergeAnonymousPlays = async (
     if (!isValidPlayerId(browserPlayerId) || browserPlayerId === accountPlayerId) return
     if (await findAccount(browserPlayerId)) return
 
-    await neonSql`
-        update player_words
-        set player_id = ${accountPlayerId}
-        where player_id = ${browserPlayerId}
-            and (
-                mode = 'challenge'
-                or date_key not in (
-                    select date_key from player_words
-                    where player_id = ${accountPlayerId} and mode in ('daily', 'archive')
+    const [{ moved }] = await neonSql`
+        with moved_rows as (
+            update player_words
+            set player_id = ${accountPlayerId}
+            where player_id = ${browserPlayerId}
+                and (
+                    mode = 'challenge'
+                    or date_key not in (
+                        select date_key from player_words
+                        where player_id = ${accountPlayerId} and mode in ('daily', 'archive')
+                    )
                 )
-            )
+            returning 1
+        )
+        select count(*)::int as moved from moved_rows
     `
+    if (moved === 0) return
+
+    try {
+        await refreshWrappedAfterMerge(accountPlayerId, browserPlayerId)
+    } catch (error) {
+        console.error("wrapped refresh after merge failed", error)
+    }
 }
 
 export const adoptSettings = async (account: Account, browserSettings: unknown): Promise<Account> => {
