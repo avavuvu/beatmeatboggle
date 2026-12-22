@@ -8,7 +8,7 @@ import {
     index,
     primaryKey,
 } from "drizzle-orm/pg-core"
-import type { AccountSettings } from "../src/lib/accountSettings"
+import type { AccountSettings } from "../src/lib/account/settings"
 
 export const boards = pgTable("boards", {
     dateKey: varchar("date_key", { length: 10 }).primaryKey(), // YYYY-MM-DD

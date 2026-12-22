@@ -1,5 +1,5 @@
 import type { RecentRecord } from "../constants"
-import { scoreOpponent, scorePlayer } from "../scoring"
+import { scoreOpponent, scorePlayer } from "../game/scoring"
 
 export type RecordGame = {
     dateKey: string

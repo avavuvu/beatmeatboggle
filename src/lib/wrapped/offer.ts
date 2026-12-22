@@ -1,8 +1,7 @@
 import { browser } from "$app/environment"
-import { dateFromKey } from "./constants"
-import type { GameSession } from "./gameSession"
-import { loadGameState } from "./session"
-import { wrappedVisible } from "./wrappedRelease"
+import { dateFromKey } from "../constants"
+import type { GameSession } from "../game/gameSession"
+import { loadGameState } from "../session"
 
 const DISMISSED_KEY = "wrappedOfferDismissed"
 const ASK_AGAIN_AFTER_DAYS = 7
@@ -23,7 +22,6 @@ const recentlyDismissed = (today: string) => {
 
 const canOffer = (session: GameSession) =>
     browser &&
-    wrappedVisible() &&
     session.playerState === "player" &&
     !session.isArchive &&
     !session.challengedBy &&

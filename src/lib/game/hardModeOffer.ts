@@ -1,8 +1,8 @@
 import { browser } from "$app/environment"
-import { dateFromKey, HARD_MODE_OFFER, type RecentRecord } from "./constants"
+import { dateFromKey, HARD_MODE_OFFER, type RecentRecord } from "../constants"
 import type { GameSession } from "./gameSession"
-import preferences from "./Preferences.svelte"
-import { loadGameState } from "./session"
+import preferences from "../Preferences.svelte"
+import { loadGameState } from "../session"
 
 const DISMISSED_KEY = "hardModeOfferDismissed"
 const ASK_AGAIN_AFTER_DAYS = 30
@@ -27,7 +27,7 @@ const canOffer = (session: GameSession) =>
     session.playerState === "player" &&
     !session.isArchive &&
     !session.challengedBy &&
-    !session.hardMode &&
+    !session.startsInHardMode &&
     session.playerId !== null &&
     !loadGameState(session.saveKey) &&
     !recentlyDismissed(session.dateKey)

@@ -1,7 +1,7 @@
 import type { PageServerLoad } from "./$types"
 import { error } from "@sveltejs/kit"
 import { getGameDateKey } from "$lib/server/gameDate"
-import type { ResolvedBoard } from "$lib/board"
+import type { ResolvedBoard } from "$lib/board/settings"
 import { db } from "../../../db"
 import { avasWords } from "../../../db/schema"
 import { eq } from "drizzle-orm"

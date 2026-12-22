@@ -1,4 +1,4 @@
-import type { WordScore } from "./scoring"
+import type { WordScore } from "./game/scoring"
 
 export type Toast = {
     content: string[]

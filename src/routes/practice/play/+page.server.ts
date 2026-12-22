@@ -1,7 +1,7 @@
 import { redirect } from "@sveltejs/kit"
 import { resolvePracticeBoard } from "$lib/server/boardSettings"
 import { loadDictionaryFromDisk } from "$lib/server/dictionary"
-import { BOARD_SIZES, DICE, type Dice } from "$lib/board"
+import { BOARD_SIZES, DICE, type Dice } from "$lib/board/settings"
 import type { RequestEvent } from "@sveltejs/kit"
 
 export const load = async ({ url }: RequestEvent) => {

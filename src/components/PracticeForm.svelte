@@ -5,7 +5,7 @@
         DICE_LABELS,
         type BoardSize,
         type Dice,
-    } from "$lib/board"
+    } from "$lib/board/settings"
     import BoardInput from "./BoardInput.svelte"
 
     type PracticeFormData = {

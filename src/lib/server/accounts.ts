@@ -2,9 +2,9 @@ import { and, eq, isNull } from "drizzle-orm"
 import type { Cookies } from "@sveltejs/kit"
 import { db, sql as neonSql } from "../../../db"
 import { accounts } from "../../../db/schema"
-import { generatePlayerId, isValidPlayerId } from "../playerId"
-import { parseAccountSettings, type AccountSettings } from "../accountSettings"
-import { refreshWrappedAfterMerge } from "./wrappedCache"
+import { generatePlayerId, isValidPlayerId } from "../session/playerId"
+import { parseAccountSettings, type AccountSettings } from "../account/settings"
+import { refreshWrappedAfterMerge } from "./wrapped/cache"
 import {
     clearSessionCookie,
     readPatreonPending,

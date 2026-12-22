@@ -1,17 +1,18 @@
-import type { PlayerState } from "./constants"
-import type { BoardSettings, ResolvedBoard } from "./board"
+import type { PlayerState } from "../constants"
+import type { ResolvedBoard } from "../board/settings"
+import type { Grid } from "../board/grid"
 import type { Match } from "./scoring"
-import { isValidDateKey } from "./dates"
+import { isValidDateKey } from "../dates"
 import { getPlayerId, loadGameState } from "$lib/session"
-import preferences from "./Preferences.svelte"
+import preferences from "../Preferences.svelte"
 
 export type GameSession = {
-    board: BoardSettings
+    board: Grid & { time: number }
     seedWord: string | null
     dateKey: string
     saveKey: string
     playerState: PlayerState
-    hardMode: boolean
+    startsInHardMode: boolean
     totalPossibleWords: string[]
     playerId: string | null
     challengedBy: string | null
@@ -43,7 +44,7 @@ export const createGameSession = ({
         : dateKey
 
     const saved = playerState === "ava" ? null : loadGameState(saveKey)
-    const hardMode =
+    const startsInHardMode =
         playerState !== "ava" &&
         (saved ? saved.hardMode === true : preferences.settings.hardMode.value)
 
@@ -53,7 +54,7 @@ export const createGameSession = ({
         dateKey,
         saveKey,
         playerState,
-        hardMode,
+        startsInHardMode,
         totalPossibleWords: totalWords,
         playerId: getPlayerId(),
         challengedBy,

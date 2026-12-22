@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { WordStat } from "$lib/statsTypes"
+    import type { WordStat } from "$lib/stats/types"
 
     const {
         words,

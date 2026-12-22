@@ -1,5 +1,5 @@
 import { getAdjacentPositions } from "../../src/lib/constants"
-import { wordLengthToPoints } from "../../src/lib/scoring"
+import { wordLengthToPoints } from "../../src/lib/game/scoring"
 import { findPath, isVowel, solveWithTiles } from "./solver"
 import { inflectionOf, isPluralOnly, type Inflection } from "./words"
 

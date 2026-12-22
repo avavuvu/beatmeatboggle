@@ -5,12 +5,14 @@ import { minWordLength } from "./checkWord"
 export const reveal = ({
     session,
     foundWords,
+    isHardMode,
 }: {
     session: GameSession
-    foundWords: string[]
+    foundWords: ReadonlyArray<string>
+    isHardMode: boolean
 }) => {
-    const { match, opponentName, totalPossibleWords, hardMode } = session
-    const minLength = minWordLength(hardMode)
+    const { match, opponentName, totalPossibleWords } = session
+    const minLength = minWordLength(isHardMode)
     const hasOpponent = match.opponentWords !== null
     const opponentWords = match.opponentWords ?? []
     const foundByYou = new Set(foundWords)

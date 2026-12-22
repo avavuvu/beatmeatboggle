@@ -1,3 +1,5 @@
+export { getSquareNeighbours as getAdjacentPositions } from "./board/grid"
+
 export type PlayerState = "ava" | "player" | "practice"
 
 export const RESULT_KEY_PREFIX = "result_"
@@ -10,25 +12,6 @@ export const toISODateKey = (date: Date): string =>
 
 export const dateFromKey = (dateKey: string): Date =>
     new Date(`${dateKey}T00:00:00Z`)
-
-export const getAdjacentPositions = (index: number, gridSize: number) => {
-    const x = index % gridSize
-
-    const validKeys = [index + gridSize, index - gridSize]
-
-    if (x !== 0) {
-        validKeys.push(index - 1)
-        validKeys.push(index - gridSize - 1)
-        validKeys.push(index + gridSize - 1)
-    }
-    if (x + 1 < gridSize) {
-        validKeys.push(index + 1)
-        validKeys.push(index - gridSize + 1)
-        validKeys.push(index + gridSize + 1)
-    }
-
-    return validKeys.filter((key) => key >= 0 && key < gridSize * gridSize)
-}
 
 export const description =
     "Every day, I play a game of Boggle. The next day, you try and beat my score. A free daily game of Boggle."

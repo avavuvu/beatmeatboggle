@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs"
 import { loadDirtyWordsFromDisk } from "../../src/lib/server/dictionary"
-import { scoreWord } from "../../src/lib/scoring"
+import { scoreWord } from "../../src/lib/game/scoring"
 import { dataPath, findPath, loadWords } from "../lib"
 import { dedupe, isDailyPlay, loadPlayData, seedWordFor } from "./playData"
 

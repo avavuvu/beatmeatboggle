@@ -1,4 +1,4 @@
-import { dirtyWords } from "./dictionary/dirtyWords"
+import { dirtyWords } from "../dictionary/dirtyWords"
 
 export type ScoreItem = {
     points: number
@@ -91,7 +91,7 @@ const totalWithBonus = ({
     bonus,
     board,
 }: {
-    words: string[]
+    words: ReadonlyArray<string>
     bonus: Bonus
     board: BoardContext
 }) =>
@@ -115,7 +115,7 @@ export const scorePlayer = ({
     words,
     match,
 }: {
-    words: string[]
+    words: ReadonlyArray<string>
     match: Match
 }) => totalWithBonus({ words, bonus: playerBonus(match), board: match })
 
@@ -123,7 +123,7 @@ export const scoreOpponent = ({
     playerWords,
     match,
 }: {
-    playerWords: string[]
+    playerWords: ReadonlyArray<string>
     match: Match
 }) =>
     totalWithBonus({
@@ -138,6 +138,6 @@ export const scoreSolo = ({
     words,
     board,
 }: {
-    words: string[]
+    words: ReadonlyArray<string>
     board: BoardContext
 }) => totalWithBonus({ words, bonus: null, board })

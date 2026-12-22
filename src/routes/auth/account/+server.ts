@@ -7,7 +7,7 @@ import {
     clearSessionCookie,
     readSessionCookie,
 } from "$lib/server/session"
-import { parseAccountSettings } from "$lib/accountSettings"
+import { parseAccountSettings } from "$lib/account/settings"
 
 export const PATCH = async ({ request, cookies }: RequestEvent) => {
     const session = readSessionCookie(cookies)

@@ -3,13 +3,13 @@
     import { fade, slide } from "svelte/transition"
     import JSConfetti from "js-confetti"
 
-    import { reveal } from "$lib/reveal"
-    import type GameManager from "$lib/GameManager.svelte"
+    import { reveal } from "$lib/game/reveal"
+    import type GameManager from "$lib/game/GameManager.svelte"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import definitionManager from "$lib/DefinitionManager.svelte"
-    import { fetchDayPlayStats, type DayPlayStats } from "$lib/dayPlayStats"
-    import { isRare, RARE_MISSED_SHARE, shareOf } from "$lib/rarity"
-    import { formatPercentage, getPercentile } from "$lib/statsCalculations"
+    import { fetchDayPlayStats, type DayPlayStats } from "$lib/stats/dayPlayStats"
+    import { isRare, RARE_MISSED_SHARE, shareOf } from "$lib/stats/rarity"
+    import { formatPercentage, getPercentile } from "$lib/stats/calculations"
     import { logo } from "./icons/logo.svelte"
     import WordList from "./WordList.svelte"
     import WordButton from "./WordButton.svelte"
@@ -23,7 +23,7 @@
     } = $props()
 
     // svelte-ignore state_referenced_locally
-    const { session, foundWords } = game
+    const { session, foundWords, isHardMode } = game
 
     const {
         opponentName,
@@ -34,7 +34,7 @@
         missedWords,
         foundByYou,
         uniqueToYou,
-    } = reveal({ session, foundWords })
+    } = reveal({ session, foundWords, isHardMode })
 
     const isPractice = session.playerState === "practice"
     const seedWord = session.seedWord

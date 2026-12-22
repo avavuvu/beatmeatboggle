@@ -26,7 +26,7 @@
     import type { CompactCities, Place, Wrapped } from "$lib/wrapped/types"
     import type { PageData } from "./$types"
     import { ava, community, countries } from "$lib/wrapped/staticData"
-    import { markWrappedViewed } from "$lib/wrappedOffer"
+    import { markWrappedViewed } from "$lib/wrapped/offer"
     import { getDefinition } from "$lib/wiktionary/getWord"
 
     const { data }: { data: PageData } = $props()

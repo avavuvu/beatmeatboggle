@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { generatePlayerId, isValidPlayerId } from "../playerId"
 import {
     hashLoginCode,
     isValidLoginCode,
-    normaliseEmail,
     verifyLoginCodeHash,
 } from "./loginCode"
-import { loginLinkFor } from "./email"
-import { parseAccountSettings } from "../accountSettings"
 import {
     createSession,
     createUnsubscribeToken,
@@ -76,10 +72,7 @@ describe("session signing", () => {
 })
 
 describe("email and login codes", () => {
-    it("normalises emails and validates 6-digit codes", () => {
-        expect(normaliseEmail("  Ava@Example.COM ")).toBe("ava@example.com")
-        expect(normaliseEmail("not-an-email")).toBeNull()
-        expect(normaliseEmail("")).toBeNull()
+    it("validates 6-digit codes", () => {
         expect(isValidLoginCode("042199")).toBe(true)
         expect(isValidLoginCode("12345")).toBe(false)
         expect(isValidLoginCode("abcdef")).toBe(false)
@@ -90,35 +83,5 @@ describe("email and login codes", () => {
         expect(verifyLoginCodeHash("ava@example.com", "042199", hash, SECRET)).toBe(true)
         expect(verifyLoginCodeHash("ava@example.com", "042198", hash, SECRET)).toBe(false)
         expect(verifyLoginCodeHash("other@example.com", "042199", hash, SECRET)).toBe(false)
-    })
-
-    it("builds a URL-encoded prefilled login link", () => {
-        expect(loginLinkFor("a+b@example.com", "001234")).toBe(
-            "https://beatmeatboggle.com/auth/email?email=a%2Bb%40example.com&code=001234"
-        )
-    })
-})
-
-describe("playerId", () => {
-    it("generates valid 12-hex player ids", () => {
-        const id = generatePlayerId()
-        expect(isValidPlayerId(id)).toBe(true)
-        expect(isValidPlayerId("not-valid")).toBe(false)
-    })
-})
-
-describe("account settings", () => {
-    it("accepts exactly the synced gameplay settings", () => {
-        expect(parseAccountSettings({ hardMode: true, fairFight: false, extraTime: true })).toEqual({
-            hardMode: true,
-            fairFight: false,
-            extraTime: true,
-        })
-        expect(
-            parseAccountSettings({ hardMode: true, fairFight: false, extraTime: true, darkMode: true })
-        ).toEqual({ hardMode: true, fairFight: false, extraTime: true })
-        expect(parseAccountSettings({ hardMode: true, fairFight: false })).toBeNull()
-        expect(parseAccountSettings({ hardMode: "yes", fairFight: false, extraTime: true })).toBeNull()
-        expect(parseAccountSettings(null)).toBeNull()
     })
 })

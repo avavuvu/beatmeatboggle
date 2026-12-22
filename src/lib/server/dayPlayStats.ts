@@ -1,7 +1,7 @@
 import { and, count, eq } from "drizzle-orm"
 import { db } from "../../../db"
 import { playerWords } from "../../../db/schema"
-import { MIN_PLAYERS_FOR_DAY_STATS, type DayPlayStats } from "../dayPlayStats"
+import { MIN_PLAYERS_FOR_DAY_STATS, type DayPlayStats } from "../stats/dayPlayStats"
 import { getScoreDistribution } from "./scores"
 import { getDayWordStats } from "./words"
 

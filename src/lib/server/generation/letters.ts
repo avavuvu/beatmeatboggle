@@ -1,3 +1,5 @@
+import { splitIntoTiles } from "../../board/grid"
+
 export const VOWEL_POOL = "eeeeeeeeeeeaaaaaaiiiiiiooooooouuu".split("")
 export const CONSONANT_POOL =
     "llllnnnnnnsssssstttttttttdddrrrrrbbccgghhhhhmmppyyyffkvvwwwjqxz".split("")
@@ -54,4 +56,4 @@ export const isVowel = (letter: string) =>
 export const FORBIDDEN_DOUBLE = /(aa|uu|ii|qq|ww|yy|hh|kk|xx|cc|vv)/
 
 export const isPlaceable = (word: string) =>
-    !FORBIDDEN_DOUBLE.test(word.replace("qu", "q"))
+    !FORBIDDEN_DOUBLE.test(splitIntoTiles(word).join(""))

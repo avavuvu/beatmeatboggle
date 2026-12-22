@@ -1,4 +1,5 @@
 import { getAdjacentPositions } from "../../constants"
+import { splitIntoTiles } from "../../board/grid"
 import { solve } from "../../dictionary/solver"
 import { pick, shuffle, type Rng } from "./rng"
 import { CONSONANT_POOL, VOWEL_POOL, isVowel } from "./letters"
@@ -12,7 +13,7 @@ export const constructWord = (
     size: number,
     chosen: string
 ): string[] => {
-    const seedWord = chosen.includes("qu") ? chosen.replace("qu", "q") : chosen
+    const seedTiles = splitIntoTiles(chosen)
     const board = Array.from({ length: size * size }, () => "")
 
     const chebyshev = (a: number, b: number) =>
@@ -65,9 +66,9 @@ export const constructWord = (
         shuffle(rng, [...items]).sort((a, b) => score(b) - score(a))
 
     const tryPlace = (letterIndex: number, position: number): boolean => {
-        board[position] = seedWord[letterIndex]
-        if (letterIndex === seedWord.length - 1) return true
-        const nextLetter = seedWord[letterIndex + 1]
+        board[position] = seedTiles[letterIndex]
+        if (letterIndex === seedTiles.length - 1) return true
+        const nextLetter = seedTiles[letterIndex + 1]
         const candidates = rankedBy(
             getAdjacentPositions(position, size).filter(
                 (c) => board[c] === "" && isAllowed(c, nextLetter)

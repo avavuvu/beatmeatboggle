@@ -1,9 +1,9 @@
 <script lang="ts">
-    import type { DayStats, WordStat } from "$lib/statsTypes"
+    import type { DayStats, WordStat } from "$lib/stats/types"
     import { loadGameState, type SavedGameState } from "$lib/session/gameState"
-    import { restoreSavedPlay } from "$lib/restorePlay"
+    import { restoreSavedPlay } from "$lib/game/restorePlay"
     import { loadDirtyWords } from "$lib/dictionary/load"
-    import { scorePlayer } from "$lib/scoring"
+    import { scorePlayer } from "$lib/game/scoring"
     import preferences from "$lib/Preferences.svelte"
     import {
         formatPercentage,
@@ -14,7 +14,7 @@
         getLongestWord,
         getMostCommonMissedWords,
         getRarestWords,
-    } from "$lib/statsCalculations"
+    } from "$lib/stats/calculations"
     import StatsSummary from "@/stats/StatsSummary.svelte"
     import StatsBoard from "@/stats/StatsBoard.svelte"
     import StatsWordTable from "@/stats/StatsWordTable.svelte"

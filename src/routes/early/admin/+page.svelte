@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ResolvedBoard } from "$lib/board"
+    import type { ResolvedBoard } from "$lib/board/settings"
 
     let date = $state(new Date().toISOString().slice(0, 10))
 

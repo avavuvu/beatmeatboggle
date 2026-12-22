@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm"
 import { db } from "../../../db"
 import { boards } from "../../../db/schema"
-import type { DayStats } from "../statsTypes"
+import type { DayStats } from "../stats/types"
 import { getDayScores } from "./scores"
 import { getDayWordStats } from "./words"
 

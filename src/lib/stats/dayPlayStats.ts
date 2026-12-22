@@ -1,4 +1,4 @@
-import type { ScoreCount } from "./statsTypes"
+import type { ScoreCount } from "./types"
 
 export const MIN_PLAYERS_FOR_DAY_STATS = 50
 

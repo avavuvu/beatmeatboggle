@@ -1,5 +1,5 @@
-import type { ScoreCount, WordStat } from "./statsTypes"
-import { wordLengthToPoints } from "./scoring"
+import type { ScoreCount, WordStat } from "./types"
+import { wordLengthToPoints } from "../game/scoring"
 
 const COUNTRY_DISPLAY_NAMES: Record<string, string> = {
     "United Kingdom": "the UK",

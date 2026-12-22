@@ -1,4 +1,4 @@
-import { wordLengthToPoints } from "../../src/lib/scoring"
+import { wordLengthToPoints } from "../../src/lib/game/scoring"
 import { dataPath, findPath, loadWords, mean, pct, round, share, writeCsv } from "../lib"
 import { dedupe, isDailyPlay, loadPlayData, seedWordFor } from "./playData"
 

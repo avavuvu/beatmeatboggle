@@ -3,7 +3,7 @@ import { db } from "../../../db"
 import { avasWords, boards, playerWords } from "../../../db/schema"
 import { resolveBoard } from "./boardSettings"
 import { dateFromKey } from "../constants"
-import { weekDayMap, WEEKDAYS } from "../board"
+import { weekDayMap, WEEKDAYS } from "../board/settings"
 import { loadDictionaryFromDisk } from "./dictionary"
 import { getGameDateKey } from "./gameDate"
 

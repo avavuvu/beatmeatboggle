@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ScoreCount } from "$lib/statsTypes"
+    import type { ScoreCount } from "$lib/stats/types"
     import { fade } from "svelte/transition"
 
     type Bin = {

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { weekDayMap, WEEKDAYS, type Dice } from "../../src/lib/board"
+import { weekDayMap, WEEKDAYS, type Dice } from "../../src/lib/board/settings"
 import { dateFromKey } from "../../src/lib/constants"
 
 import { getGameDateKey } from "../../src/lib/server/gameDate"

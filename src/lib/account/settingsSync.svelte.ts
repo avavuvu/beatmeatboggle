@@ -1,4 +1,4 @@
-import { SYNCED_SETTINGS, type AccountSettings } from "$lib/accountSettings"
+import { SYNCED_SETTINGS, type AccountSettings } from "$lib/account/settings"
 import { currentSettings, getStoredAccount, saveAccountSettings } from "$lib/account"
 
 const SAVE_DELAY_MS = 250

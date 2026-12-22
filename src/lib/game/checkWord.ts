@@ -17,8 +17,8 @@ export const checkWord = ({
     hardMode,
 }: {
     word: string
-    foundWords: string[]
-    totalPossibleWords: string[]
+    foundWords: ReadonlyArray<string>
+    totalPossibleWords: ReadonlyArray<string>
     hardMode: boolean
 }): WordProblem | null => {
     if (word.length < MIN_WORD_LENGTH) return "too short"
