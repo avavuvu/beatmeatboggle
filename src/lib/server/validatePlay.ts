@@ -1,6 +1,6 @@
 import type { PlayMode } from "../../../db/schema"
 import { isValidDateKey } from "../dates"
-import { minWordLength } from "../checkWord"
+import { minWordLength } from "../game/checkWord"
 
 const ID = /^[0-9a-f]{12}$/
 

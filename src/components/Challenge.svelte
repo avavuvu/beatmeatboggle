@@ -2,7 +2,7 @@
     import { page } from "$app/state"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import { encodeChallenge } from "$lib/challenge/challengeToken"
-    import type GameManager from "$lib/GameManager.svelte"
+    import type GameManager from "$lib/game/GameManager.svelte"
     import { onDestroy, onMount } from "svelte"
     import { wipeDown } from "$lib/transitions"
 

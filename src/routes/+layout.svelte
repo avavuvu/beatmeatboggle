@@ -2,7 +2,7 @@
     import "./layout.css"
     import { onMount } from "svelte"
     import { hydrateAccount } from "$lib/account"
-    import { startSettingsSync } from "$lib/settingsSync.svelte"
+    import { startSettingsSync } from "$lib/account/settingsSync.svelte"
     import { description, siteUrl } from "$lib/constants"
     import preferences from "$lib/Preferences.svelte"
 

@@ -1,4 +1,4 @@
-import type { Dice } from "../../board"
+import type { Dice } from "../../board/settings"
 import { rngFrom, type Rng } from "./rng"
 import { constructWord } from "./word"
 import { constructBag, constructSpread } from "./bag"

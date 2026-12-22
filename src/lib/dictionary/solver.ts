@@ -2,11 +2,11 @@ import type { TrieNode } from "./trie"
 import dictionaryManager from "./DictionaryManager"
 
 type Board = {
-    grid: string[][]
+    grid: (string | null)[][]
     visited: boolean[][]
 }
 
-export const solve = (boardTiles: string[], gridSize: number) => {
+export const solve = (boardTiles: readonly (string | null)[], gridSize: number) => {
     const results: Set<string> = new Set()
 
     const board = boardTiles.reduce(
@@ -25,7 +25,7 @@ export const solve = (boardTiles: string[], gridSize: number) => {
             return board
         },
         {
-            grid: [] as string[][],
+            grid: [] as (string | null)[][],
             visited: [] as boolean[][],
         }
     )
@@ -63,6 +63,10 @@ function dfs(
     }
 
     const char = board.grid[row][col]
+
+    if (char === null) {
+        return
+    }
 
     let nextNode: TrieNode | null
 

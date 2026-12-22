@@ -3,7 +3,7 @@ import { db } from "../../../../db"
 import { avasWords, boards } from "../../../../db/schema"
 import { eq } from "drizzle-orm"
 import { error } from "@sveltejs/kit"
-import type { ResolvedBoard } from "$lib/board"
+import type { ResolvedBoard } from "$lib/board/settings"
 
 type ArchivedGame = {
     dateKey: string

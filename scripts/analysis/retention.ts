@@ -1,5 +1,5 @@
 import { loadDirtyWordsFromDisk } from "../../src/lib/server/dictionary"
-import { scoreOpponent, scorePlayer } from "../../src/lib/scoring"
+import { scoreOpponent, scorePlayer } from "../../src/lib/game/scoring"
 import { dataPath, loadWords, mean, pct, readCsv, round, share, spearman, writeCsv } from "../lib"
 import { isDailyPlay, loadPlayData, PLAYER_IDS_SINCE, weekdayFor, type PlayerRow } from "./playData"
 

@@ -1,8 +1,8 @@
 import { and, asc, desc, eq, gte, sql } from "drizzle-orm"
 import { db } from "../../../db"
 import { avasWords, boards, playerWords } from "../../../db/schema"
-import { scoreSolo } from "../scoring"
-import type { DayScores, ScoreCount } from "../statsTypes"
+import { scoreSolo } from "../game/scoring"
+import type { DayScores, ScoreCount } from "../stats/types"
 import { loadDirtyWordsFromDisk } from "./dictionary"
 
 const scoredOnDay = (dateKey: string) =>

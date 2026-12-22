@@ -1,5 +1,5 @@
-import { findPath, wordToTiles } from "../boardPath"
-import { scoreOpponent, scorePlayer, scoreSolo } from "../scoring"
+import { findPath } from "../board/grid"
+import { scoreOpponent, scorePlayer, scoreSolo } from "../game/scoring"
 import type { BoardWord, WrappedBoard, WrappedDay, WrappedPlay } from "./types"
 
 export const MIN_GAMES = 1
@@ -55,11 +55,7 @@ export const placeWord = (
     word: string,
     day: Pick<WrappedDay, "dateKey" | "size" | "letters">
 ): BoardWord | null => {
-    const path = findPath({
-        tiles: wordToTiles(word),
-        letters: day.letters,
-        size: day.size,
-    })
+    const path = findPath(day, word)
     return path
         ? { word, dateKey: day.dateKey, size: day.size, letters: day.letters, path }
         : null

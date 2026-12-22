@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import type { Cookies } from "@sveltejs/kit"
-import { isValidPlayerId } from "../playerId"
+import { isValidPlayerId } from "../session/playerId"
 
 export type AccountTier = "free" | "paid"
 export type PatronTier = AccountTier

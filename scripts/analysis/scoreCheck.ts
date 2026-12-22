@@ -1,5 +1,5 @@
 import { loadDirtyWordsFromDisk } from "../../src/lib/server/dictionary"
-import { scorePlayer, wordLengthToPoints } from "../../src/lib/scoring"
+import { scorePlayer, wordLengthToPoints } from "../../src/lib/game/scoring"
 import { dataPath, loadWords, pct, quantile, share, writeCsv } from "../lib"
 import { isBackfilled, loadPlayData, PLAYER_IDS_SINCE } from "./playData"
 

@@ -1,11 +1,27 @@
 <script lang="ts">
-    import type InputController from "$lib/InputController.svelte"
+    import { getKeyAction, type InputAction } from "$lib/board/keyboard"
 
-    const { inputController }: { inputController: InputController } = $props()
+    const {
+        isEnabled,
+        ondispatch,
+    }: {
+        isEnabled: boolean
+        ondispatch: (action: InputAction) => void
+    } = $props()
 
-    const onkeydown = (event: KeyboardEvent) => {
-        inputController.inputKey(event)
+    const handleKeydown = (event: KeyboardEvent) => {
+        if (!isEnabled) {
+            return
+        }
+
+        const action = getKeyAction(event)
+        if (!action) {
+            return
+        }
+
+        event.preventDefault()
+        ondispatch(action)
     }
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window onkeydown={handleKeydown} />

@@ -18,23 +18,28 @@ export const saveGameState = (dateKey: string, state: SavedGameState): void => {
     localStorage.setItem(`${GAME_KEY_PREFIX}${dateKey}`, JSON.stringify(state))
 }
 
-export const loadGameState = (dateKey: string): SavedGameState | null => {
-    if (!browser) return null
-
-    const saved = localStorage.getItem(`${GAME_KEY_PREFIX}${dateKey}`)
-    if (!saved) return null
+export const parseSavedGame = (saved: string | null): SavedGameState | null => {
+    if (!saved) {
+        return null
+    }
 
     try {
         const state = JSON.parse(saved)
-        if (
-            !Array.isArray(state?.foundWords) ||
-            typeof state.secondsLeft !== "number"
-        )
+        if (!Array.isArray(state?.foundWords) || typeof state.secondsLeft !== "number") {
             return null
+        }
         return state
     } catch {
         return null
     }
+}
+
+export const loadGameState = (dateKey: string): SavedGameState | null => {
+    if (!browser) {
+        return null
+    }
+
+    return parseSavedGame(localStorage.getItem(`${GAME_KEY_PREFIX}${dateKey}`))
 }
 
 export const clearLocalGames = (onlyCached = false): void => {

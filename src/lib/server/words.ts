@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm"
 import { db } from "../../../db"
 import { boards, playerWords } from "../../../db/schema"
-import type { WordStat } from "../statsTypes"
+import type { WordStat } from "../stats/types"
 
 export type DayWordStats = {
     players: number

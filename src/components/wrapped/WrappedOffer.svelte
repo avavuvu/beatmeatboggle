@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { WrappedOfferData } from "$lib/wrappedOffer"
+    import type { WrappedOfferData } from "$lib/wrapped/offer"
     import { wipeDown } from "$lib/transitions"
     import { onMount } from "svelte"
 

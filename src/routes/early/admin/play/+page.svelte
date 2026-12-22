@@ -4,7 +4,7 @@
     import { page } from "$app/state"
     import { redirect } from "@sveltejs/kit"
     import { onMount } from "svelte"
-    import type { ResolvedBoard } from "$lib/board"
+    import type { ResolvedBoard } from "$lib/board/settings"
 
     export const verify = () => {
         const token = browser ? localStorage.getItem("admin_token") : null

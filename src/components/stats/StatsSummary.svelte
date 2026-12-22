@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { DayStats } from "$lib/statsTypes"
+    import type { DayStats } from "$lib/stats/types"
     import { dateFromKey } from "$lib/constants"
     import { formatDateKey } from "$lib/dates"
-    import { WEEKDAYS, weekDayMap } from "$lib/board"
+    import { WEEKDAYS, weekDayMap } from "$lib/board/settings"
     import {
         formatCountry,
         formatPercentage,
@@ -10,7 +10,7 @@
         getBeatScorePercentage,
         getPercentile,
         getRank,
-    } from "$lib/statsCalculations"
+    } from "$lib/stats/calculations"
     import StatsHistogram from "@/stats/StatsHistogram.svelte"
 
     const {

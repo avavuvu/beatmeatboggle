@@ -8,7 +8,7 @@ import {
 } from "../../../db/schema"
 import { HARD_MODE_OFFER, type RecentRecord } from "../constants"
 import { tallyRecord } from "./record"
-import { scorePlayer } from "../scoring"
+import { scorePlayer } from "../game/scoring"
 import { getOrCreateBoard } from "./board"
 import { loadDirtyWordsFromDisk } from "./dictionary"
 import { getGameDateKey } from "./gameDate"

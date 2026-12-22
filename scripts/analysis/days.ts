@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs"
-import { wordLengthToPoints } from "../../src/lib/scoring"
+import { wordLengthToPoints } from "../../src/lib/game/scoring"
 import { dataPath, evaluate, loadWords, mean, median, pct, quantile, share, writeCsv } from "../lib"
 import { dedupe, diceFor, loadPlayData, seedWordFor, weekdayFor } from "./playData"
 

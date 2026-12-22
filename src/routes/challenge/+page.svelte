@@ -4,7 +4,7 @@
     import { page } from "$app/state"
     import { onMount } from "svelte"
     import { decodeChallenge } from "$lib/challenge/challengeToken"
-    import type { ResolvedBoard } from "$lib/board"
+    import type { ResolvedBoard } from "$lib/board/settings"
     import favicon from "$lib/assets/favicon.svg"
 
     type ChallengeSession = {

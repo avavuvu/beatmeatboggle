@@ -1,4 +1,5 @@
 import { getAdjacentPositions } from "../../constants"
+import { splitIntoTiles } from "../../board/grid"
 import { solve } from "../../dictionary/solver"
 import { pick, shuffle, weightedPick, type Rng } from "./rng"
 import {
@@ -83,7 +84,7 @@ export const constructBag = (rng: Rng, size: number): string[] =>
         size
     )
 
-const spreadWalk = (rng: Rng, word: string, size: number): number[] | null => {
+const spreadWalk = (rng: Rng, length: number, size: number): number[] | null => {
     const n = size * size
     let best: number[] | null = null
     let bestSpread = -1
@@ -92,7 +93,7 @@ const spreadWalk = (rng: Rng, word: string, size: number): number[] | null => {
         const path: number[] = []
         const used = new Array<boolean>(n).fill(false)
         const dfs = (i: number): boolean => {
-            if (i === word.length) return true
+            if (i === length) return true
             const cands =
                 i === 0
                     ? shuffle(rng, [...Array(n).keys()])
@@ -123,12 +124,12 @@ export const constructSpread = (
     size: number,
     chosen: string
 ): string[] | null => {
-    const seedWord = chosen.replace("qu", "q")
+    const seedTiles = splitIntoTiles(chosen)
     const board = Array.from({ length: size * size }, () => "")
 
-    const path = spreadWalk(rng, seedWord, size)
+    const path = spreadWalk(rng, seedTiles.length, size)
     if (!path) return null
-    path.forEach((p, i) => (board[p] = seedWord[i]))
+    path.forEach((p, i) => (board[p] = seedTiles[i]))
 
     return bagFill(rng, board, size, new Set(path))
 }

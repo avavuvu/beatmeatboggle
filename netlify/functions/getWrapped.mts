@@ -1,6 +1,6 @@
 import type { Config } from "@netlify/functions"
-import { ensureWrapped } from "../../src/lib/server/wrappedOnDemand"
-import { wrappedCacheTag } from "../../src/lib/server/wrappedCache"
+import { ensureWrapped } from "../../src/lib/server/wrapped/onDemand"
+import { wrappedCacheTag } from "../../src/lib/server/wrapped/cache"
 
 const ID = /^[0-9a-f]{12}$/
 

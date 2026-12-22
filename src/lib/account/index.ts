@@ -7,8 +7,8 @@ import {
     setPlayerId,
 } from "$lib/session"
 import type { AccountTier } from "$lib/server/session"
-import { isValidPlayerId } from "$lib/playerId"
-import { parseAccountSettings, SYNCED_SETTINGS, type AccountSettings } from "$lib/accountSettings"
+import { isValidPlayerId } from "$lib/session/playerId"
+import { parseAccountSettings, SYNCED_SETTINGS, type AccountSettings } from "$lib/account/settings"
 import preferences from "$lib/Preferences.svelte"
 
 export const ACCOUNT_KEY = "account"

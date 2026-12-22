@@ -1,6 +1,6 @@
 import { browser } from "$app/environment"
 import { PLAYER_ID_KEY } from "$lib/constants"
-import { generatePlayerId } from "$lib/playerId"
+import { generatePlayerId } from "$lib/session/playerId"
 
 export * from "./gameState"
 export { generatePlayerId }

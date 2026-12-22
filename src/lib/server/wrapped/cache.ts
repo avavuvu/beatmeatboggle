@@ -1,10 +1,10 @@
 import type { NeonQueryFunction } from "@neondatabase/serverless"
 import { purgeCache } from "@netlify/functions"
 import { and, eq, inArray } from "drizzle-orm"
-import { db, sql as neonSql } from "../../../db"
-import { wrapped } from "../../../db/schema"
-import { PLAYER_IDS_SINCE } from "../wrapped/days"
-import { WRAPPED_YEAR, YEAR_END } from "../wrapped/types"
+import { db, sql as neonSql } from "../../../../db"
+import { wrapped } from "../../../../db/schema"
+import { PLAYER_IDS_SINCE } from "../../wrapped/days"
+import { WRAPPED_YEAR, YEAR_END } from "../../wrapped/types"
 
 type Sql = NeonQueryFunction<false, false>
 

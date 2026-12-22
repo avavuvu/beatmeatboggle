@@ -1,71 +1,85 @@
 <script lang="ts">
     import Tile from "./Tile.svelte"
-    import type GameManager from "$lib/GameManager.svelte"
-    import type InputController from "$lib/InputController.svelte"
+    import { getCell, type Grid } from "$lib/board/grid"
+    import { createPointerInput } from "$lib/board/pointerInput"
 
     const {
         canAnimate,
-        game,
-        inputController,
+        grid,
+        path,
+        isInteractive,
+        isGameOver = false,
+        isPaused = false,
+        ontile,
+        onslideend,
         highlightPath = null,
     }: {
         canAnimate: boolean
-        game: GameManager
-        inputController: InputController
-        highlightPath?: number[] | null
+        grid: Grid
+        path: ReadonlyArray<number>
+        isInteractive: boolean
+        isGameOver?: boolean
+        isPaused?: boolean
+        ontile: (index: number) => void
+        onslideend: () => void
+        highlightPath?: Array<number> | null
     } = $props()
 
-    const chainPath = $derived([...game.currentChain].map(([key]) => key))
-
-    const activePath = $derived(highlightPath ?? chainPath)
-
-    const toCell = (position: number) => ({
-        x: position % game.session.board.size,
-        y: Math.floor(position / game.session.board.size),
+    const pointer = createPointerInput({
+        getGrid: () => grid,
+        isEnabled: () => isInteractive,
+        ontile: (index) => ontile(index),
+        onslideend: () => onslideend(),
     })
 
-    const shuffledIndices = Array.from(
-        { length: game.session.board.size * game.session.board.size },
-        (_, i) => i
-    ).sort(() => Math.random() - 0.5)
+    const activePath = $derived(highlightPath ?? path)
 
-    const cells = $derived(
-        game.session.board.letters.map((letter, index) => {
-            const [x, y] = [
-                index % game.session.board.size,
-                Math.floor(index / game.session.board.size),
-            ]
-
-            const char = letter.toUpperCase()
-
-            const tileAnimationMs = 200
-
-            const firstAnimationDelay = canAnimate
-                ? shuffledIndices[index] * tileAnimationMs
-                : 0
-
-            const secondAnimationDelay = canAnimate
-                ? tileAnimationMs *
-                      game.session.board.size *
-                      game.session.board.size +
-                  400 +
-                  (x + y) * 100
-                : 0
-
-            return {
-                x,
-                y,
-                char,
-                index,
-                firstAnimationDelay,
-                secondAnimationDelay,
-            }
-        })
+    const activeTileCount = $derived(
+        grid.letters.filter((letter) => letter !== null).length
     )
+
+    const shuffledOrder = $derived(
+        Array.from({ length: activeTileCount }, (_, index) => index).sort(
+            () => Math.random() - 0.5
+        )
+    )
+
+    const tileAnimationDuration = 200
+
+    const cells = $derived.by(() => {
+        let tileOrder = 0
+
+        return grid.letters.flatMap((letter, index) => {
+            if (letter === null) {
+                return []
+            }
+
+            const { x, y } = getCell(index, grid.size)
+            const firstAnimationDelay = canAnimate
+                ? shuffledOrder[tileOrder] * tileAnimationDuration
+                : 0
+            const secondAnimationDelay = canAnimate
+                ? tileAnimationDuration * activeTileCount + 400 + (x + y) * 100
+                : 0
+
+            tileOrder += 1
+
+            return [
+                {
+                    x,
+                    y,
+                    letter: letter.toUpperCase(),
+                    index,
+                    firstAnimationDelay,
+                    secondAnimationDelay,
+                },
+            ]
+        })
+    })
 
     const line = $derived(
         activePath.map((position) => {
-            const { x, y } = toCell(position)
+            const { x, y } = getCell(position, grid.size)
             return { x: x + 0.5, y: y + 0.5 }
         })
     )
@@ -76,37 +90,35 @@
 
     let svgElement: SVGSVGElement | undefined = $state()
 
-    const getTouchRect = (): DOMRect => {
+    const getTouchBounds = (): DOMRect => {
         return svgElement!.getBoundingClientRect()
+    }
+
+    const releaseCapture = (event: PointerEvent & { currentTarget: SVGSVGElement }) => {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId)
+        }
+        pointer.releasePointer(event)
     }
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <svg
     bind:this={svgElement}
-    viewBox="0 0 {game.session.board.size} {game.session.board.size}"
-    class:game-over={game.gameState === "gameOver"}
+    viewBox="0 0 {grid.size} {grid.size}"
+    class:game-over={isGameOver}
     class:showing-path={highlightPath !== null}
-    class:paused={game.isPaused}
-    onpointerdown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId)
-        inputController.handlePointerDown(e, getTouchRect())
-    }}
-    onpointermove={(e) => inputController.handlePointerMove(e, getTouchRect())}
-    onpointerup={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId)
+    class:paused={isPaused}
+    onpointerdown={(event) => {
+        if (pointer.pressPointer(event, getTouchBounds())) {
+            event.currentTarget.setPointerCapture(event.pointerId)
         }
-        inputController.handlePointerUp(e)
     }}
-    onpointercancel={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId)
-        }
-        inputController.handlePointerUp(e)
-    }}
+    onpointermove={(event) => pointer.movePointer(event, getTouchBounds())}
+    onpointerup={releaseCapture}
+    onpointercancel={releaseCapture}
 >
-    {#each cells as { x, y, char, index, firstAnimationDelay, secondAnimationDelay }}
+    {#each cells as { x, y, letter, index, firstAnimationDelay, secondAnimationDelay }}
         <!-- svelte-ignore attribute_global_event_reference -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -119,20 +131,18 @@
                 style="--r: {Math.random() * 72 -
                     36}deg; --tile-delay: {firstAnimationDelay}ms;"
             >
-                <Tile {char} selected={chainPath.includes(index)} />
+                <Tile char={letter} selected={path.includes(index)} />
             </g>
         </g>
     {/each}
 
     {#key highlightPath}
         {#each highlightPath ?? [] as position, order}
-            {@const { x, y } = toCell(position)}
+            {@const { x, y } = getCell(position, grid.size)}
             <g transform={`translate(${x}, ${y})`}>
                 <g class="path-tile" style="--order: {order};">
                     <Tile
-                        char={game.session.board.letters[
-                            position
-                        ].toUpperCase()}
+                        char={(grid.letters[position] ?? "").toUpperCase()}
                         selected
                     />
                 </g>

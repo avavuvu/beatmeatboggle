@@ -5,7 +5,7 @@ import {
     type BoardSize,
     type Dice,
     type ResolvedBoard,
-} from "../board"
+} from "../board/settings"
 import { generateBoard } from "./generateBoard"
 import { solve } from "../dictionary/solver"
 

@@ -1,8 +1,7 @@
 <script lang="ts">
-    import { createGameSession } from "$lib/gameSession"
-    import type { ResolvedBoard } from "$lib/board"
-    import GameManager from "$lib/GameManager.svelte"
-    import InputController from "$lib/InputController.svelte"
+    import { createGameSession } from "$lib/game/gameSession"
+    import type { ResolvedBoard } from "$lib/board/settings"
+    import GameManager from "$lib/game/GameManager.svelte"
     import { onMount, onDestroy } from "svelte"
     import type { PlayerState } from "$lib/constants"
     import { browser } from "$app/environment"
@@ -23,20 +22,20 @@
         acceptHardModeOffer,
         dismissHardModeOffer,
         fetchHardModeOffer,
-    } from "$lib/hardModeOffer"
+    } from "$lib/game/hardModeOffer"
     import type { RecentRecord } from "$lib/constants"
-    import WrappedOffer from "./WrappedOffer.svelte"
+    import WrappedOffer from "./wrapped/WrappedOffer.svelte"
     import {
         dismissWrappedOffer,
         fetchWrappedOffer,
         type WrappedOfferData,
-    } from "$lib/wrappedOffer"
+    } from "$lib/wrapped/offer"
     import { goto } from "$app/navigation"
-    import { restoreSavedPlay } from "$lib/restorePlay"
+    import { restoreSavedPlay } from "$lib/game/restorePlay"
     import type { SavedGameState } from "$lib/session"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import definitionManager from "$lib/DefinitionManager.svelte"
-    import { findPath, wordToTiles } from "$lib/boardPath"
+    import { findPath } from "$lib/board/grid"
 
     const {
         dateKey,
@@ -68,8 +67,6 @@
     })
     const game = new GameManager(session)
 
-    const inputController = new InputController(game)
-
     let hardModeOffer = $state<RecentRecord | null>(null)
     let showHardModeOffer = $state(false)
     let wrappedOffer = $state<WrappedOfferData | null>(null)
@@ -79,13 +76,7 @@
     let selectedWord = $state<string | null>(null)
 
     const highlightPath = $derived(
-        selectedWord
-            ? findPath({
-                  tiles: wordToTiles(selectedWord),
-                  letters: session.board.letters,
-                  size: session.board.size,
-              })
-            : null
+        selectedWord ? findPath(session.board, selectedWord) : null
     )
 
     const timeDisplay = $derived.by(() => {
@@ -100,7 +91,6 @@
     })
 
     let canAnimate = $state(false)
-    let error: null | any = $state()
 
     let introDelay = 3200
     let hasStartedOnce = false
@@ -108,10 +98,9 @@
     let introTimer: ReturnType<typeof setTimeout> | undefined
     let restoring: Promise<SavedGameState | null> = Promise.resolve(null)
 
-    const showRestored = (restored: SavedGameState) => {
+    const showRestored = () => {
         clearTimeout(introTimer)
         introTimer = undefined
-        session.hardMode = restored.hardMode === true
         game.load()
     }
 
@@ -126,23 +115,23 @@
                 canAnimate = true
             }
 
-            game.gameState = "loading"
+            game.dispatch({ type: "hold", status: "loading" })
             introTimer = setTimeout(async () => {
                 introTimer = undefined
                 const restored = await restoring
                 if (destroyed) return
                 if (restored) {
-                    showRestored(restored)
+                    showRestored()
                     return
                 }
                 if (document.hidden) {
-                    game.gameState = "backgrounded"
+                    game.dispatch({ type: "hold", status: "backgrounded" })
                     return
                 }
-                game.startGame()
+                game.dispatch({ type: "start" })
             }, introDelay)
         } else {
-            game.resume()
+            game.dispatch({ type: "resume" })
         }
     }
 
@@ -153,9 +142,9 @@
         startOrResumeTimer()
     }
 
-    const handleVisibilityChange = (event: Event) => {
+    const handleVisibilityChange = () => {
         if (document.hidden) {
-            game.suspend()
+            game.dispatch({ type: "suspend" })
         } else {
             attemptAutoResume()
         }
@@ -170,7 +159,7 @@
         introTimer = undefined
         if (game.gameState === "loading") {
             hasStartedOnce = false
-            game.gameState = "backgrounded"
+            game.dispatch({ type: "hold", status: "backgrounded" })
         }
 
         return true
@@ -208,7 +197,7 @@
     const answerHardModeOffer = (enable: boolean) => {
         if (enable) {
             acceptHardModeOffer()
-            game.enableHardMode()
+            game.dispatch({ type: "enable-hard-mode" })
         } else {
             dismissHardModeOffer(session.dateKey)
         }
@@ -223,7 +212,7 @@
         if (offerOpen) return
 
         if (game.gameState === "playing") {
-            game.pause()
+            game.dispatch({ type: "pause" })
         } else if (game.isPaused) {
             startOrResumeTimer()
         }
@@ -232,7 +221,7 @@
     onMount(() => {
         // start blurred/suspended until the tab is actually focused
         if (game.gameState !== "gameOver") {
-            game.gameState = "backgrounded"
+            game.dispatch({ type: "hold", status: "backgrounded" })
         }
 
         if (session.playerState === "player" && !session.challengedBy) {
@@ -244,7 +233,7 @@
                 if (destroyed) return [null, null] as [null, null]
                 if (restored) {
                     if (game.gameState === "loading" || game.gameState === "backgrounded") {
-                        showRestored(restored)
+                        showRestored()
                     }
                     return [null, null] as [null, null]
                 }
@@ -280,16 +269,6 @@
     })
 </script>
 
-{#if error}
-    <div>
-        <h1>An error has occurred</h1>
-
-        <code class="text-red-400">
-            {JSON.stringify(error)}
-        </code>
-    </div>
-{/if}
-
 <div
     class:game-over={game.gameState === "gameOver"}
     class="game-container text-foreground"
@@ -318,14 +297,24 @@
             </button>
         </div>
         <div class="board edge">
-            <Board {canAnimate} {game} {inputController} {highlightPath} />
+            <Board
+                {canAnimate}
+                grid={session.board}
+                path={game.path}
+                isInteractive={game.isPlayingGame}
+                isGameOver={game.gameState === "gameOver"}
+                isPaused={game.isPaused}
+                ontile={(index) => game.dispatch({ type: "tile", index })}
+                onslideend={() => game.dispatch({ type: "submit" })}
+                {highlightPath}
+            />
         </div>
         <div
             class="words -z-20 pointer-events-none flex flex-col
         "
         >
             <div class="h-12 p-2 shrink-0">
-                {game.currentChain.getString().toUpperCase()}
+                {game.currentWord.toUpperCase()}
             </div>
 
             <ul
@@ -381,7 +370,7 @@
             style={game.isPlayingGame ? "display: unset;" : "display: none;"}
         >
             <button
-                onclick={() => game.removeLast()}
+                onclick={() => game.dispatch({ type: "backspace" })}
                 aria-label="backspace"
                 class="w-full h-full cursor-pointer flex items-center justify-center"
             >
@@ -397,7 +386,7 @@
             <button
                 class="w-full h-full cursor-pointer flex items-center justify-center"
                 aria-label="submit"
-                onclick={() => game.submitWord()}
+                onclick={() => game.dispatch({ type: "submit" })}
             >
                 <div class="w-[90%] h-[90%]">
                     {@render submit()}
@@ -407,7 +396,7 @@
     </div>
 </div>
 
-<Input {inputController} />
+<Input isEnabled={game.isPlayingGame} ondispatch={game.dispatch} />
 
 <style>
     .game-container {

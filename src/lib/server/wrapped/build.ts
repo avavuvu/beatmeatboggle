@@ -1,10 +1,10 @@
 import type { NeonQueryFunction } from "@neondatabase/serverless"
-import dictionaryManager from "../dictionary/DictionaryManager"
-import { dirtyWords } from "../dictionary/dirtyWords"
-import { loadDictionaryFromDisk, loadDirtyWordsFromDisk } from "./dictionary"
-import { buildDays, dedupeDaily, MIN_GAMES, PLAYER_IDS_SINCE } from "../wrapped/days"
-import { buildWrapped } from "../wrapped/player"
-import { playerWrappedDates } from "./wrappedCache"
+import dictionaryManager from "../../dictionary/DictionaryManager"
+import { dirtyWords } from "../../dictionary/dirtyWords"
+import { loadDictionaryFromDisk, loadDirtyWordsFromDisk } from "../dictionary"
+import { buildDays, dedupeDaily, MIN_GAMES, PLAYER_IDS_SINCE } from "../../wrapped/days"
+import { buildWrapped } from "../../wrapped/player"
+import { playerWrappedDates } from "./cache"
 import {
     YEAR_END,
     YEAR_START,
@@ -12,7 +12,7 @@ import {
     type Wrapped,
     type WrappedBoard,
     type WrappedPlay,
-} from "../wrapped/types"
+} from "../../wrapped/types"
 
 type Sql = NeonQueryFunction<false, false>
 type Row = Record<string, any>

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { getAdjacentPositions } from "../../src/lib/constants"
-import { wordLengthToPoints } from "../../src/lib/scoring"
+import { wordLengthToPoints } from "../../src/lib/game/scoring"
 import { dataPath, loadWords, readCsv, writeCsv, zipfOf, isPluralOnly } from "../lib"
 import { dedupe, diceFor, isDailyPlay, loadPlayData, seedWordFor, WORD_GENERATOR_SINCE } from "./playData"
 
