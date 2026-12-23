@@ -2,6 +2,7 @@
     import Head from "@/styling/Head.svelte"
     import TextBlock from "@/styling/TextBlock.svelte"
     import PatreonMembers from "@/PatreonMembers.svelte"
+    import { contactEmail } from "$lib/constants"
     import type { PageData } from "./$types"
 
     const { data }: { data: PageData } = $props()
@@ -22,8 +23,8 @@
 
     <p>
         If you want to get in contact, feel free to <a
-            href="mailto:hello@avavu.au">email me</a
-        > at hello@avavu.au
+            href="mailto:{contactEmail}">email me</a
+        > at {contactEmail}
     </p>
     <p>
         For everything I've ever made, visit my

@@ -3,18 +3,21 @@
     import { page } from "$app/state"
     import { getPlayerId } from "$lib/session"
     import Head from "@/styling/Head.svelte"
+    import PageShell from "@/ui/PageShell.svelte"
     import Toggle from "@/settings/Toggle.svelte"
     import {
         deleteAccount,
         getStoredAccount,
         hasSignedInCookie,
         logoutAccount,
+        saveAccountName,
         setMarketingOptIn,
         syncAccount,
         type StoredAccount,
     } from "$lib/account"
 
     let account = $state<StoredAccount | null>(null)
+    let displayName = $state("")
     let email = $state("")
     let code = $state("")
     let step = $state<"email" | "code">("email")
@@ -27,7 +30,11 @@
             message = "That Patreon account is already linked to a different account."
         }
         account = getStoredAccount()
-        if (account || hasSignedInCookie()) account = await syncAccount()
+        displayName = account?.name ?? ""
+        if (account || hasSignedInCookie()) {
+            account = await syncAccount()
+            displayName = account?.name ?? ""
+        }
     })
 
     const requestCode = async (event: SubmitEvent) => {
@@ -75,6 +82,7 @@
                 return
             }
             account = await syncAccount()
+            displayName = account?.name ?? ""
             step = "email"
             email = ""
             code = ""
@@ -83,6 +91,23 @@
         } finally {
             busy = false
         }
+    }
+
+    const submitName = async (event: SubmitEvent) => {
+        event.preventDefault()
+        if (!account || busy) return
+        busy = true
+        message = null
+
+        const saved = await saveAccountName(displayName)
+        if (saved === undefined) {
+            message = "Could not update your name."
+        } else {
+            account = { ...account, name: saved }
+            displayName = saved ?? ""
+            message = "Name updated."
+        }
+        busy = false
     }
 
     const toggleMarketing = async (checked: boolean) => {
@@ -123,16 +148,10 @@
 
 <Head title="Account" />
 
-<div class="text-foreground max-w-4xl my-10 mx-auto px-4">
-    <span class="inline-flex gap-4 w-full">
-        <h1 class="px-2 font-bold">Account</h1>
-        <a href="/" class="underline">Return Home</a>
-    </span>
-
-    <main class="border p-4">
-        <div class="max-w-lg mx-auto flex flex-col gap-4">
+<PageShell title="Account">
+    <div class="center stack">
             {#if account}
-                <div class="flex flex-col gap-1">
+                <div class="stack status">
                     <p>
                         {#if account.email}
                             Signed in as <strong>{account.email}</strong>.
@@ -144,17 +163,40 @@
                     </p>
                     <p>
                         {#if account.patreonLinked}
-                            Patreon connected at the <span class="font-bold">{account.tier === "paid" ? "supporter" : "free"}</span> tier
+                            Patreon connected at the <strong>{account.tier === "paid" ? "supporter" : "free"}</strong> tier
                             {#if account.tier === "free"}
-                                <a class="underline text-foreground" href="/auth/login">Refresh Patreon</a>
+                                <a class="link" href="/auth/login">Refresh Patreon</a>
                             {/if}
                         {:else}
-                            <a class="underline text-foreground" href="/auth/login">Connect Patreon</a>
+                            <a class="link" href="/auth/login">Connect Patreon</a>
                         {/if}
                     </p>
                 </div>
 
-                <div class="pt-2">
+                <form class="stack form" onsubmit={submitName}>
+                    <label class="stack field">
+                        <span class="small">Display name</span>
+                        <div class="name-row">
+                            <input
+                                class="name-input"
+                                type="text"
+                                autocomplete="nickname"
+                                maxlength="40"
+                                placeholder="Your name"
+                                bind:value={displayName}
+                            />
+                            <button
+                                type="submit"
+                                class="button"
+                                disabled={busy || displayName.trim() === (account.name ?? "")}
+                            >
+                                Save
+                            </button>
+                        </div>
+                    </label>
+                </form>
+
+                <div class="email-updates">
                     <Toggle
                         heading="Email updates"
                         optionOff="Off"
@@ -165,10 +207,10 @@
                     />
                 </div>
 
-                <div class="flex gap-4 flex-wrap pt-2">
+                <div class="cluster actions">
                     <button
                         type="button"
-                        class="underline cursor-pointer"
+                        class="link"
                         onclick={handleLogout}
                         disabled={busy}
                     >
@@ -177,7 +219,7 @@
                     {#if !confirmingDelete}
                         <button
                             type="button"
-                            class="underline cursor-pointer text-muted"
+                            class="link muted"
                             onclick={() => (confirmingDelete = true)}
                             disabled={busy}
                         >
@@ -187,15 +229,15 @@
                 </div>
 
                 {#if confirmingDelete}
-                    <div class="border p-3 flex flex-col gap-2">
-                        <p class="text-sm">
+                    <div class="stack confirm-delete">
+                        <p class="small">
                             Delete your account? Your games stay anonymous, but your sign-in and email
                             preferences will be removed.
                         </p>
-                        <div class="flex gap-4">
+                        <div class="cluster">
                             <button
                                 type="button"
-                                class="underline cursor-pointer font-bold"
+                                class="link confirm"
                                 onclick={handleDelete}
                                 disabled={busy}
                             >
@@ -203,7 +245,7 @@
                             </button>
                             <button
                                 type="button"
-                                class="underline cursor-pointer text-muted"
+                                class="link muted"
                                 onclick={() => (confirmingDelete = false)}
                                 disabled={busy}
                             >
@@ -213,15 +255,15 @@
                     </div>
                 {/if}
             {:else if step === "email"}
-                <p class="italic">
+                <p class="note">
                     Sign in to save your history and sync your games across devices.
                 </p>
 
-                <form class="flex flex-col gap-3" onsubmit={requestCode}>
-                    <label class="flex flex-col gap-1">
-                        <span class="text-sm">Email</span>
+                <form class="stack form" onsubmit={requestCode}>
+                    <label class="stack field">
+                        <span class="small">Email</span>
                         <input
-                            class="w-full border border-border px-2 py-1 bg-surface"
+                            class="email-input"
                             type="email"
                             autocomplete="email"
                             placeholder="you@example.com"
@@ -230,29 +272,29 @@
                         />
                     </label>
 
-                    <div class="flex items-center gap-4 flex-wrap">
+                    <div class="cluster">
                         <button
                             type="submit"
-                            class="underline cursor-pointer"
+                            class="link"
                             disabled={busy}
                         >
                             {busy ? "Sending..." : "Send sign-in code"}
                         </button>
-                        <span class="text-muted">or</span>
-                        <a class="underline" href="/auth/login">Sign in with Patreon</a>
+                        <span class="muted">or</span>
+                        <a class="link" href="/auth/login">Sign in with Patreon</a>
                     </div>
                 </form>
             {:else}
-                <p class="italic">
+                <p class="note">
                     Sent a 6-digit code to <strong>{email}</strong>. Type it below or open the link in
                     the email.
                 </p>
 
-                <form class="flex flex-col gap-3" onsubmit={submitCode}>
-                    <label class="flex flex-col gap-1">
-                        <span class="text-sm">6-digit code</span>
+                <form class="stack form" onsubmit={submitCode}>
+                    <label class="stack field">
+                        <span class="small">6-digit code</span>
                         <input
-                            class="w-40 border border-border px-2 py-1 bg-surface text-center tracking-widest"
+                            class="code-input"
                             type="text"
                             inputmode="numeric"
                             autocomplete="one-time-code"
@@ -263,17 +305,17 @@
                         />
                     </label>
 
-                    <div class="flex items-center gap-4 flex-wrap">
+                    <div class="cluster">
                         <button
                             type="submit"
-                            class="underline cursor-pointer"
+                            class="link"
                             disabled={busy}
                         >
                             {busy ? "Signing in..." : "Sign in"}
                         </button>
                         <button
                             type="button"
-                            class="underline cursor-pointer text-muted"
+                            class="link muted"
                             onclick={() => {
                                 step = "email"
                                 message = null
@@ -287,8 +329,56 @@
             {/if}
 
             {#if message}
-                <p class="text-sm italic">{message}</p>
+                <p class="small note">{message}</p>
             {/if}
         </div>
-    </main>
-</div>
+</PageShell>
+
+<style>
+    .status {
+        --stack-space: var(--space-1);
+    }
+
+    .email-updates,
+    .actions {
+        padding-block-start: var(--space-2);
+    }
+
+    .confirm-delete {
+        --stack-space: var(--space-2);
+        border: var(--border-width) solid var(--color-border);
+        padding: var(--space-3);
+    }
+
+    .confirm {
+        font-weight: bold;
+    }
+
+    .note {
+        font-style: italic;
+    }
+
+    .form {
+        --stack-space: var(--space-3);
+    }
+
+    .field {
+        --stack-space: var(--space-1);
+    }
+
+    .email-input,
+    .name-input {
+        inline-size: 100%;
+    }
+
+    .name-row {
+        display: flex;
+        gap: var(--space-2);
+    }
+
+    .code-input {
+        inline-size: 10rem;
+        letter-spacing: 0.1em;
+        text-align: center;
+    }
+</style>

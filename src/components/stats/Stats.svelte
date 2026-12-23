@@ -16,8 +16,8 @@
         getRarestWords,
     } from "$lib/stats/calculations"
     import StatsSummary from "@/stats/StatsSummary.svelte"
-    import StatsBoard from "@/stats/StatsBoard.svelte"
     import StatsWordTable from "@/stats/StatsWordTable.svelte"
+    import WordDialog from "@/stats/WordDialog.svelte"
 
     const LIST_LIMIT = 5
 
@@ -25,9 +25,21 @@
 
     let playerScore = $state<number | null>(null)
     let foundWords = $state<string[] | null>(null)
+    let inspectedWord = $state<WordStat | null>(null)
+
+    const playerWordSet = $derived(foundWords ? new Set(foundWords) : null)
+    const avaWordSet = $derived(
+        data.scores.avasWords ? new Set(data.scores.avasWords) : null
+    )
+    const wordMap = $derived(
+        new Map(data.words.map((entry) => [entry.word, entry]))
+    )
 
     const playerWordCount = $derived(foundWords?.length ?? null)
 
+    const seedWordStat = $derived(
+        data.seedWord ? (wordMap.get(data.seedWord.toLowerCase()) ?? wordMap.get(data.seedWord) ?? null) : null
+    )
     const longestWord = $derived(getLongestWord(data.words))
     const bestWord = $derived(getBestWord(data.words))
     const averageWordLength = $derived(getAverageFoundWordLength(data.words))
@@ -36,7 +48,7 @@
     )
 
     const freakWords = $derived(
-        data.words.filter(({ plays }) => plays === 0).map(({ word }) => word)
+        data.words.filter(({ plays }) => plays === 0)
     )
 
     const playerFoundPercentage = $derived(
@@ -110,133 +122,218 @@
     })
 </script>
 
-{#snippet wordList(entries: WordStat[])}
-    <ul class="freakwords">
-        {#each entries as { word, percentage } (word)}
-            <li>
-                <span class="uppercase">{word}</span> ({formatPercentage(
-                    percentage
-                )})
+{#snippet proseWord(entry: WordStat)}
+    <button
+        type="button"
+        class="word-trigger"
+        class:selected={inspectedWord?.word === entry.word}
+        onclick={() => (inspectedWord = entry)}
+    >
+        {entry.word.toUpperCase()}
+    </button>
+{/snippet}
+
+{#snippet wordList(entries: WordStat[], showPercentage = true)}
+    <ul class="word-list cluster">
+        {#each entries as entry (entry.word)}
+            <li class="word-entry">
+                <button
+                    type="button"
+                    class="word-trigger"
+                    class:selected={inspectedWord?.word === entry.word}
+                    onclick={() => (inspectedWord = entry)}
+                >
+                    {entry.word.toLowerCase()}
+                </button>
+                {#if showPercentage}
+                    <span>({formatPercentage(entry.percentage)})</span>
+                {/if}
             </li>
         {/each}
     </ul>
 {/snippet}
 
-<section>
+<div class="stats stack">
+    {#if data.previousHref || data.nextHref}
+        <nav class="day-nav" aria-label="Other days">
+            {#if data.previousHref}
+                <a href={data.previousHref} class="link">← Previous</a>
+            {/if}
+            {#if data.nextHref}
+                <a href={data.nextHref} class="link next">Next →</a>
+            {/if}
+        </nav>
+    {/if}
+
     <StatsSummary {data} {playerScore} {playerWordCount} />
-</section>
 
-<section>
-    <StatsBoard size={data.size} letters={data.letters} />
-</section>
+    <hr />
 
-<section>
-    {#if longestWord}
-        <p>
-            <strong class="block">
-                The longest possible word was <span class="uppercase"
-                    >{longestWord.word}</span
-                >
-            </strong>
-            Which was only found by {longestWord.plays} players.
-        </p>
-    {/if}
-
-    {#if averageWordLength !== null}
-        <p>
-            The average word found was <strong
-                >{averageWordLength.toFixed(1)}</strong
-            > letters long.
-        </p>
-    {/if}
-
-    {#if bestWord}
-        <p>
-            <strong class="block">
-                The best word was <span class="uppercase">{bestWord.word}</span>
-            </strong>
-            It earned players the most points in total. {formatPercentage(
-                bestWord.percentage
-            )} of players found it.
-        </p>
-    {/if}
-
-    <p>
-        Together, players found <strong
-            >{formatPercentage(foundTogetherPercentage)}</strong
-        > of all possible words.
-    </p>
-
-    {#if freakWords.length !== 0}
-        <h2 class="font-bold">Freak words</h2>
-
-        <p>These freaky words were not played by anyone:</p>
-        <ul class="freakwords">
-            {#each freakWords as word (word)}
-                <li class="uppercase">{word}</li>
-            {/each}
-        </ul>
-    {/if}
-</section>
-
-{#if foundWords}
-    <section>
-        {#if playerFoundPercentage !== null}
+    <section class="stack">
+        {#if seedWordStat}
             <p>
-                <strong
-                    >You found {formatPercentage(playerFoundPercentage)} of all possible
-                    words.</strong
-                >
-            </p>
-        {/if}
-
-        {#if playerRarestWord}
-            <p>
-                <strong class="block">
-                    Your rarest word was <span class="uppercase"
-                        >{playerRarestWord.word}</span
-                    >.
+                <strong class="lead">
+                    The hidden word was {@render proseWord(seedWordStat)}
                 </strong>
-                Only {formatPercentage(playerRarestWord.percentage)} of players found
-                it.
+                {seedWordStat.plays}
+                {seedWordStat.plays === 1 ? "player" : "players"} found it.
             </p>
         {/if}
 
-        {#if playerMissedWords.length > 0}
-            <h2 class="font-bold">Common words you missed:</h2>
-            {@render wordList(playerMissedWords)}
+        {#if longestWord && longestWord.word !== seedWordStat?.word}
+            <p>
+                <strong class="lead">
+                    The longest possible word was {@render proseWord(longestWord)}
+                </strong>
+                Which was only found by {longestWord.plays} players.
+            </p>
+        {/if}
+
+        {#if averageWordLength !== null}
+            <p>
+                The average word found was
+                <strong>{averageWordLength.toFixed(1)}</strong> letters long.
+            </p>
+        {/if}
+
+        {#if bestWord}
+            <p>
+                <strong class="lead">
+                    The best word was {@render proseWord(bestWord)}
+                </strong>
+                It earned players the most points in total.
+                {formatPercentage(bestWord.percentage)} of players found it.
+            </p>
+        {/if}
+
+        <p>
+            Together, players found
+            <strong>{formatPercentage(foundTogetherPercentage)}</strong> of all
+            possible words.
+        </p>
+
+        {#if freakWords.length > 0}
+            <div class="subsection stack">
+                <h2>Freak words</h2>
+                <p>These freaky words were not played by anyone:</p>
+                {@render wordList(freakWords, false)}
+            </div>
         {/if}
     </section>
-{/if}
 
-{#if data.scores.avasWords}
+    {#if foundWords}
+        <hr />
+
+        <section class="stack">
+            {#if playerFoundPercentage !== null}
+                <p>
+                    <strong>
+                        You found {formatPercentage(playerFoundPercentage)} of
+                        all possible words.
+                    </strong>
+                </p>
+            {/if}
+
+            {#if playerRarestWord}
+                <p>
+                    <strong class="lead">
+                        Your rarest word was {@render proseWord(playerRarestWord)}.
+                    </strong>
+                    Only {formatPercentage(playerRarestWord.percentage)} of
+                    players found it.
+                </p>
+            {/if}
+
+            {#if playerMissedWords.length > 0}
+                <div class="subsection stack">
+                    <h2>Common words you missed:</h2>
+                    {@render wordList(playerMissedWords)}
+                </div>
+            {/if}
+        </section>
+    {/if}
+
+    {#if data.scores.avasWords}
+        <hr />
+
+        <section class="stack">
+            {#if avaRareWords.length > 0}
+                <div class="subsection stack">
+                    <h2>Ava's rarest words:</h2>
+                    {@render wordList(avaRareWords)}
+                </div>
+            {/if}
+
+            {#if avaMissedWords.length > 0}
+                <div class="subsection stack">
+                    <h2>Common words Ava missed:</h2>
+                    {@render wordList(avaMissedWords)}
+                </div>
+            {/if}
+        </section>
+    {/if}
+
+    <hr />
+
     <section>
-        {#if avaRareWords.length > 0}
-            <h2 class="font-bold">Ava's rarest words:</h2>
-            {@render wordList(avaRareWords)}
-        {/if}
-
-        {#if avaMissedWords.length > 0}
-            <h2 class="font-bold">Common words Ava missed:</h2>
-            {@render wordList(avaMissedWords)}
-        {/if}
+        <StatsWordTable
+            words={data.words}
+            playerWords={playerWordSet}
+            avaWords={avaWordSet}
+            selectedWord={inspectedWord?.word ?? null}
+            onselect={(word) => (inspectedWord = word)}
+        />
     </section>
-{/if}
+</div>
 
-<section>
-    <StatsWordTable words={data.words} />
-</section>
+<WordDialog
+    word={inspectedWord?.word ?? null}
+    onclose={() => (inspectedWord = null)}
+/>
 
 <style>
-    .freakwords {
-        display: flex;
-        gap: 0.25em 1em;
-        flex-wrap: wrap;
+    .stats {
+        --stack-space: var(--space-6);
     }
 
-    section {
-        border: 1px solid var(--color-foreground);
-        margin-bottom: 1em;
-        padding: 1em;
+    .day-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+    }
+
+    .next {
+        margin-inline-start: auto;
+    }
+
+    .lead {
+        display: block;
+    }
+
+    .subsection {
+        --stack-space: var(--space-2);
+    }
+
+    .word-list {
+        --cluster-space: var(--space-1) var(--space-4);
+    }
+
+    .word-entry {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 1ch;
+    }
+
+    .word-trigger {
+        font-weight: inherit;
+        transition:
+            background-color var(--duration) var(--ease-out),
+            color var(--duration) var(--ease-out);
+
+        &.selected {
+            text-decoration: underline;
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+        }
     }
 </style>

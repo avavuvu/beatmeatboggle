@@ -1,0 +1,34 @@
+@layer components {
+    .prose {
+        & :is(p, ul, ol, table, section) + :is(p, ul, ol, table, section) {
+            margin-block-start: var(--prose-space, 1em);
+        }
+
+        & * + :is(h2, h3, h4) {
+            margin-block-start: var(--prose-heading-space, 1.5em);
+        }
+
+        & :is(h2, h3, h4) + * {
+            margin-block-start: 0.5em;
+        }
+
+        & a {
+            text-decoration-line: underline;
+            text-underline-offset: 0.15em;
+        }
+
+        & table {
+            border-collapse: collapse;
+        }
+
+        & thead {
+            font-weight: bold;
+        }
+
+        & :is(th, td) {
+            border: var(--border-width) solid var(--color-border);
+            padding: var(--space-2) var(--space-3);
+            text-align: start;
+        }
+    }
+}

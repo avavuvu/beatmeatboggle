@@ -21,19 +21,19 @@
 </script>
 
 {#if !compact}
-    <h2 class="font-bold">{heading}</h2>
+    <h2>{heading}</h2>
 {/if}
 
 {#if description}
-    <p class="italic">{description}</p>
+    <p class="description">{description}</p>
 {/if}
 
 <div
     class:compact
-    class="setting gap-2 grid items-center h-12 mb-2 text-center"
+    class="setting"
 >
     {#if !compact}
-        <label class="option-off cursor-pointer" for={id}>
+        <label class="option-off" for={id}>
             {optionOff}
         </label>
     {/if}
@@ -46,7 +46,7 @@
         />
         <span class="slider"></span>
     </label>
-    <label class="option-on cursor-pointer" for={id}>
+    <label class="option-on" for={id}>
         {optionOn}
     </label>
 </div>
@@ -55,72 +55,78 @@
     .switch {
         position: relative;
         display: inline-block;
-        width: 60px;
-        height: 34px;
-    }
+        inline-size: 3.75rem;
+        block-size: 2.125rem;
 
-    .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
+        & input {
+            opacity: 0;
+            inline-size: 0;
+            block-size: 0;
+        }
     }
 
     .slider {
         position: absolute;
+        inset: 0;
         cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
         background-color: var(--color-surface);
-        -webkit-transition: 0.4s;
-        transition: 0.4s;
-        border: 1px solid var(--color-border);
+        border: var(--border-width) solid var(--color-border);
+        transition: background-color var(--duration) var(--ease-in-out);
+
+        &::before {
+            position: absolute;
+            content: "";
+            inline-size: 1.625rem;
+            block-size: 1.625rem;
+            inset-inline-start: 3px;
+            inset-block-end: 3px;
+            background-color: var(--color-foreground);
+            transition:
+                transform var(--duration) var(--ease-in-out),
+                background-color var(--duration) var(--ease-in-out);
+        }
     }
 
-    .slider:before {
-        position: absolute;
-        content: "";
-        height: 26px;
-        width: 26px;
-        left: 3px;
-        bottom: 3px;
-        background-color: var(--color-foreground);
-        -webkit-transition: 0.4s;
-        transition: 0.4s;
+    .description {
+        font-style: italic;
     }
 
     .setting {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: var(--space-2);
+        block-size: var(--space-7);
+        margin-block-end: var(--space-2);
+        text-align: center;
+
+        &.compact {
+            display: flex;
+            grid-template-columns: unset;
+        }
+
+        &:has(input:checked) .option-on,
+        &:has(input:not(:checked)) .option-off {
+            text-decoration: underline;
+        }
     }
 
-    .setting.compact {
-        display: flex;
-        grid-template-columns: unset;
-    }
-
-    .setting:has(input:checked) .option-on {
-        text-decoration: underline;
-    }
-
-    .setting:has(input:not(:checked)) .option-off {
-        text-decoration: underline;
+    .option-off,
+    .option-on {
+        cursor: pointer;
     }
 
     input:checked + .slider {
         background-color: var(--color-foreground);
+
+        &::before {
+            transform: translateX(1.625rem);
+            background-color: var(--color-surface);
+        }
     }
 
     input:focus-visible + .slider {
-        outline: 2px solid var(--color-foreground);
-        outline-offset: 3px;
-    }
-
-    input:checked + .slider:before {
-        -webkit-transform: translateX(26px);
-        -ms-transform: translateX(26px);
-        transform: translateX(26px);
-        background-color: var(--color-surface);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
     }
 </style>

@@ -21,4 +21,6 @@ export type DayStats = {
     seedWord: string | null
     words: WordStat[]
     scores: DayScores
+    previousHref?: string | null
+    nextHref?: string | null
 }

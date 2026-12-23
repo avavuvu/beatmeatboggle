@@ -28,7 +28,7 @@
         >.
     </p>
 
-    <table class="mx-auto border">
+    <table>
         <thead>
             <tr>
                 <th>Weekday</th>
@@ -89,10 +89,14 @@
         </tbody>
     </table>
 
-    <br/>
-
     <p>
         Puzzles from before September 2026 used a different cluster-based
         algorithm that was slightly less good at creating fun boards.
     </p>
 </TextBlock>
+
+<style>
+    table {
+        margin-inline: auto;
+    }
+</style>

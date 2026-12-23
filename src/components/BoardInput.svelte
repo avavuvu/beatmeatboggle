@@ -2,11 +2,9 @@
     let {
         size,
         letters = $bindable(),
-        class: className = "",
     }: {
         size: number
         letters: string[]
-        class?: string
     } = $props()
 
     const uid = $props.id()
@@ -67,22 +65,16 @@
 </script>
 
 <div
-    class="grid {className}"
+    class="board-input"
     style:grid-template-rows="repeat({size}, 1fr)"
     style:grid-template-columns="repeat({size}, 1fr)"
 >
     {#each { length: size * size }, i}
-        <div
-            class="tile aspect-square min-w-0 border border-surface bg-board focus-within:bg-muted transition-colors"
-        >
-            <label
-                for={inputId(i)}
-                class="w-full h-full min-h-0 text-center text-tile-letter inline-flex justify-center items-center"
-            >
+        <div class="tile">
+            <label for={inputId(i)}>
                 <input
                     id={inputId(i)}
                     size="1"
-                    class="uppercase bg-transparent text-center focus:outline-none"
                     type="text"
                     inputmode="text"
                     autocomplete="off"
@@ -101,3 +93,47 @@
         </div>
     {/each}
 </div>
+
+<style>
+    .board-input {
+        display: grid;
+        gap: var(--board-input-gap, 0);
+        block-size: 100%;
+    }
+
+    .tile {
+        aspect-ratio: 1;
+        min-inline-size: 0;
+        border: var(--border-width) solid var(--color-surface);
+        background-color: var(--color-board);
+        transition: background-color var(--duration-fast) var(--ease-in-out);
+
+        &:focus-within {
+            background-color: var(--color-muted);
+        }
+    }
+
+    label {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 0;
+        color: var(--color-tile-letter);
+        text-align: center;
+    }
+
+    input {
+        border: 0;
+        padding: 0;
+        background-color: transparent;
+        color: inherit;
+        text-align: center;
+        text-transform: uppercase;
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+</style>

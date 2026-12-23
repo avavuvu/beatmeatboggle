@@ -35,18 +35,18 @@
     }
 </script>
 
-<div class="flex flex-wrap gap-2 justify-center">
+<div class="months cluster">
     {#each Object.entries(months) as [month, dates]}
         {@const [fy, fm] = (dates ?? [])[0]?.map(Number) ?? [0, 0]}
         {@const firstDayOffset = (new Date(fy, fm - 1, 1).getDay() + 6) % 7}
-        <div class="w-xs border p-2">
-            <h3 class="w-full border-b mb-1">{month}</h3>
-            <div class="grid grid-cols-7 font-bold">
+        <div class="month">
+            <h3>{month}</h3>
+            <div class="weekdays">
                 {#each ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] as day}
                     <span>{day}</span>
                 {/each}
             </div>
-            <ul class="grid grid-cols-7">
+            <ul class="days">
                 {#each dates ?? [] as date}
                     {@const isoKey = date.join("-")}
                     {@const [year, month, day] = date.map(Number)}
@@ -63,7 +63,7 @@
                         >
                             {#if pastGames[isoKey] !== undefined}
                                 {@const hasFinishedGame = pastGames[isoKey]}
-                                <span class="inline-block w-4 h-4 align-middle">
+                                <span class="mark">
                                     {#if hasFinishedGame}
                                         {@render tick()}
                                     {:else}
@@ -80,3 +80,59 @@
         </div>
     {/each}
 </div>
+
+<style>
+    .months {
+        --cluster-justify: center;
+        --cluster-align: stretch;
+        --cluster-space: var(--space-2);
+    }
+
+    .month {
+        inline-size: 20rem;
+        border: var(--border-width) solid var(--color-border);
+        padding: var(--space-2);
+
+        & h3 {
+            inline-size: 100%;
+            margin-block-end: var(--space-1);
+            border-block-end: var(--border-width) solid var(--color-border);
+            font-weight: normal;
+        }
+    }
+
+    .weekdays,
+    .days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .weekdays {
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .days :is(a, span) {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+    }
+
+    .days a {
+        transition:
+            background-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+        }
+    }
+
+    .mark {
+        display: inline-block;
+        inline-size: var(--space-4);
+        block-size: var(--space-4);
+    }
+</style>

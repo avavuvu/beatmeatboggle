@@ -1,6 +1,7 @@
 import type { RequestEvent } from "@sveltejs/kit"
 import {
     accountFromPatreonPending,
+    adoptName,
     adoptSettings,
     findAccount,
     issueAccountSession,
@@ -28,7 +29,8 @@ export const POST = async ({ request, cookies }: RequestEvent) => {
     if (!session) clearPatreonPending(cookies)
 
     await mergeAnonymousPlays(body.playerId, found.playerId)
-    const account = await adoptSettings(found, body.settings)
+    const withSettings = await adoptSettings(found, body.settings)
+    const account = await adoptName(withSettings, body.name)
     issueAccountSession(cookies, account)
 
     return Response.json(summariseAccount(account), {

@@ -8,6 +8,7 @@ import {
     readSessionCookie,
 } from "$lib/server/session"
 import { parseAccountSettings } from "$lib/account/settings"
+import { parseAccountName } from "$lib/server/accounts"
 
 export const PATCH = async ({ request, cookies }: RequestEvent) => {
     const session = readSessionCookie(cookies)
@@ -37,6 +38,12 @@ export const PATCH = async ({ request, cookies }: RequestEvent) => {
         changes.settings = settings
     }
 
+    if (body.name !== undefined) {
+        const name = parseAccountName(body.name)
+        if (name === undefined) return new Response("Bad Request", { status: 400 })
+        changes.name = name
+    }
+
     if (Object.keys(changes).length === 0) {
         return new Response("Bad Request", { status: 400 })
     }
@@ -45,7 +52,11 @@ export const PATCH = async ({ request, cookies }: RequestEvent) => {
         .update(accounts)
         .set(changes)
         .where(eq(accounts.playerId, session.playerId))
-        .returning({ marketingOptIn: accounts.marketingOptIn, settings: accounts.settings })
+        .returning({
+            name: accounts.name,
+            marketingOptIn: accounts.marketingOptIn,
+            settings: accounts.settings,
+        })
 
     if (!updated) {
         clearSessionCookie(cookies)

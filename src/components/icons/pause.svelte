@@ -6,7 +6,7 @@
     <svg
         id="Layer_2"
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 152.19 144.8"
+        viewBox="25 12 106.5 109.2"
         ><defs
             ><style>
                 .cls-1 {

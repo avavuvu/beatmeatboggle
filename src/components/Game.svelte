@@ -1,21 +1,22 @@
 <script lang="ts">
-    import { createGameSession } from "$lib/game/gameSession"
+    import { createGameSession, loadSavedPlay } from "$lib/game/gameSession"
     import type { ResolvedBoard } from "$lib/board/settings"
     import GameManager from "$lib/game/GameManager.svelte"
     import { onMount, onDestroy } from "svelte"
     import type { PlayerState } from "$lib/constants"
     import { browser } from "$app/environment"
-    import { loadGameState } from "$lib/session"
     import Board from "./Board.svelte"
     import Input from "./Input.svelte"
     import Logo from "./Logo.svelte"
     import Reveal from "./Reveal.svelte"
     import Toast from "./Toast.svelte"
+    import TileWord from "./TileWord.svelte"
     import toaster from "$lib/Toaster.svelte"
     import Definition from "./Definition.svelte"
     import { pause } from "./icons/pause.svelte"
     import { backspace } from "./icons/backspace.svelte"
     import { submit } from "./icons/submit.svelte"
+    import { rotate } from "./icons/rotate.svelte"
     import Challenge from "./Challenge.svelte"
     import HardModeOffer from "./HardModeOffer.svelte"
     import {
@@ -91,6 +92,20 @@
     })
 
     let canAnimate = $state(false)
+    let turns = $state(0)
+    let wordList: HTMLUListElement | undefined = $state()
+
+    const isShowingControls = $derived(game.isPlayingGame || game.gameState === "paused")
+
+    const rotateBoard = (direction: number) => {
+        turns += direction
+    }
+
+    $effect(() => {
+        if (game.foundWords.length > 0 && wordList) {
+            wordList.scrollTop = wordList.scrollHeight
+        }
+    })
 
     let introDelay = 3200
     let hasStartedOnce = false
@@ -108,7 +123,7 @@
         if (!hasStartedOnce) {
             hasStartedOnce = true
 
-            if (loadGameState(session.saveKey)) {
+            if (loadSavedPlay(session)) {
                 introDelay = 0
                 canAnimate = false
             } else {
@@ -271,7 +286,7 @@
 
 <div
     class:game-over={game.gameState === "gameOver"}
-    class="game-container text-foreground"
+    class="game-container"
 >
     <div class="game-grid">
         <div
@@ -279,22 +294,7 @@
             class:urgent={game.secondsLeft < 60}
             class="timer edge"
         >
-            <button
-                type="button"
-                class="timer-button"
-                onclick={toggleTimer}
-                aria-label={game.gameState === "playing"
-                    ? "Pause timer"
-                    : "Resume timer"}
-            >
-                {#if game.gameState === "paused"}
-                    <div class="h-16 w-16">
-                        {@render pause()}
-                    </div>
-                {:else}
-                    {timeDisplay}
-                {/if}
-            </button>
+            {timeDisplay}
         </div>
         <div class="board edge">
             <Board
@@ -307,31 +307,35 @@
                 ontile={(index) => game.dispatch({ type: "tile", index })}
                 onslideend={() => game.dispatch({ type: "submit" })}
                 {highlightPath}
+                {turns}
             />
         </div>
-        <div
-            class="words -z-20 pointer-events-none flex flex-col
-        "
-        >
-            <div class="h-12 p-2 shrink-0">
-                {game.currentWord.toUpperCase()}
+        <div class="words">
+            <div class="current-word">
+                {#if game.currentWord}
+                    <TileWord
+                        word={game.currentWord}
+                        tileDelay={0}
+                        maximumTileSize="var(--current-word-tile-size)"
+                        isCentred={false}
+                        isPlayful={false}
+                    />
+                {/if}
             </div>
 
-            <ul
-                class="p-2 flex flex-wrap gap-2 overflow-y-scroll flex-1 min-h-0"
-            >
+            <ul bind:this={wordList} class="found-words">
                 {#each game.foundWords as word}
                     <li>
-                        {word}
+                        {word.toLowerCase()}
                     </li>
                 {/each}
             </ul>
         </div>
 
-        <div class="gutter edge -z-10">
+        <div class="gutter edge">
             <Toast />
         </div>
-        <h1 class="banner block edge">
+        <h1 class="banner edge">
             <a href="/">
                 <span class="sr-only">Play Beat Me at Boggle</span>
                 <Logo />
@@ -351,7 +355,7 @@
             </div>
         {/if}
         {#if game.gameState === "gameOver"}
-            <div class="reveal">
+            <div class="reveal edge">
                 <Reveal {game} bind:selectedWord />
             </div>
             {#if definitionManager.currentDefinition}
@@ -366,213 +370,331 @@
             {/if}
         {/if}
         <div
-            class="backspace edge touch-manipulation bg-surface"
-            style={game.isPlayingGame ? "display: unset;" : "display: none;"}
+            class="controls edge"
+            class:paused={game.isPaused}
+            style:display={isShowingControls ? null : "none"}
         >
             <button
-                onclick={() => game.dispatch({ type: "backspace" })}
-                aria-label="backspace"
-                class="w-full h-full cursor-pointer flex items-center justify-center"
+                class="control control-pause edge"
+                aria-label={game.isPaused ? "Resume timer" : "Pause timer"}
+                aria-pressed={game.isPaused}
+                onclick={toggleTimer}
             >
-                <div class="w-[90%] h-[90%]">
-                    {@render backspace()}
+                <div class="control-icon">
+                    {@render pause()}
                 </div>
             </button>
-        </div>
-        <div
-            class="submit edge touch-manipulation bg-surface"
-            style={game.isPlayingGame ? "display: unset;" : "display: none;"}
-        >
             <button
-                class="w-full h-full cursor-pointer flex items-center justify-center"
+                class="control control-rotate edge"
+                aria-label="Rotate board"
+                onclick={() => rotateBoard(1)}
+            >
+                <div class="control-icon">
+                    {@render rotate()}
+                </div>
+            </button>
+            <button
+                class="control control-submit edge"
                 aria-label="submit"
                 onclick={() => game.dispatch({ type: "submit" })}
             >
-                <div class="w-[90%] h-[90%]">
+                <div class="control-icon">
                     {@render submit()}
+                </div>
+            </button>
+            <button
+                class="control control-backspace edge"
+                aria-label="backspace"
+                onclick={() => game.dispatch({ type: "backspace" })}
+            >
+                <div class="control-icon">
+                    {@render backspace()}
                 </div>
             </button>
         </div>
     </div>
 </div>
 
-<Input isEnabled={game.isPlayingGame} ondispatch={game.dispatch} />
+<Input isEnabled={game.isPlayingGame} ondispatch={game.dispatch} onrotate={rotateBoard} />
 
 <style>
     .game-container {
         --cols: 7;
         --rows: 4;
-        max-height: 100dvh;
-        aspect-ratio: var(--cols) / var(--rows);
-        padding: 4rem;
-        margin: 0 auto;
+        --pad: var(--space-8);
+        display: grid;
+        place-items: center;
+        block-size: 100dvh;
+        padding: var(--pad);
     }
 
     .edge {
-        border: 1px solid var(--color-border);
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-block-start: 2px solid var(--color-border);
+            border-inline-start: 2px solid var(--color-border);
+            pointer-events: none;
+        }
     }
 
     .game-grid {
-        border: 1px solid var(--color-border);
+        position: relative;
         display: grid;
-        height: 100%;
-        aspect-ratio: var(--cols) / var(--rows);
+        inline-size: min(
+            calc(100vw - 2 * var(--pad)),
+            calc((100dvh - 2 * var(--pad)) * var(--cols) / var(--rows))
+        );
+        block-size: min(
+            calc(100dvh - 2 * var(--pad)),
+            calc((100vw - 2 * var(--pad)) * var(--rows) / var(--cols))
+        );
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
 
-        grid-template-columns: repeat(var(--cols), 1fr);
-        grid-template-rows: repeat(var(--rows), 1fr);
-        gap: 0px 0px;
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: var(--z-dropdown);
+            border: 2px solid var(--color-border);
+            pointer-events: none;
+        }
     }
+
     .board {
         grid-area: 1 / 2 / 5 / 6;
         overflow: hidden;
     }
-    .challenge,
+
     .definition,
     .offer {
         grid-area: 1 / 2 / 5 / 6;
-        z-index: 10;
+        z-index: var(--z-raised);
     }
+
+    .challenge {
+        grid-area: 1 / 2 / 5 / 8;
+        z-index: var(--z-raised);
+    }
+
     .banner {
         grid-area: 1 / 1 / 5 / 2;
     }
 
-    @media (min-width: 601px) {
+    @media (width > 37.5rem) {
         .banner {
             position: relative;
             container-type: size;
             overflow: hidden;
-        }
 
-        .banner a {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: calc(100cqh - 2rem);
-            height: calc(100cqw - 1rem);
-            translate: -50% -50%;
-            rotate: -90deg;
-        }
+            & a {
+                position: absolute;
+                inset-block-start: 50%;
+                inset-inline-start: 50%;
+                inline-size: calc(100cqh - var(--space-6));
+                block-size: calc(100cqw - var(--space-4));
+                translate: -50% -50%;
+                rotate: -90deg;
+            }
 
-        .banner :global(svg) {
-            max-width: none;
+            & :global(svg) {
+                max-inline-size: none;
+            }
         }
     }
+
     .timer {
         grid-area: 1 / 6 / 2 / 8;
-    }
-    .words {
-        grid-area: 2 / 6 / 4 / 8;
-    }
-    .gutter {
-        grid-area: 2 / 6 / 4 / 8;
-    }
-    .submit {
-        grid-area: 4 / 6 / 5 / 7;
-    }
-    .backspace {
-        grid-area: 4 / 7 / 5 / 8;
-    }
-    .reveal {
-        grid-area: 1 / 6 / 5 / 8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: var(--text-xl);
+        font-variant-numeric: tabular-nums;
+        font-weight: bold;
     }
 
-    /* MOBILE */
-    @media (max-width: 600px) {
+    .urgent {
+        font-size: var(--text-3xl);
+    }
+
+    .really-urgent {
+        font-size: var(--text-3xl);
+        background-color: var(--color-foreground);
+        color: var(--color-surface);
+    }
+
+    .words {
+        z-index: -20;
+        display: flex;
+        flex-direction: column;
+        grid-area: 2 / 6 / 4 / 8;
+        pointer-events: none;
+    }
+
+    .current-word {
+        --current-word-tile-size: 2rem;
+
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        block-size: var(--space-7);
+        padding: var(--space-2);
+    }
+
+    .found-words {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: var(--space-2);
+        min-block-size: 0;
+        overflow: hidden;
+        padding: var(--space-2);
+    }
+
+    .gutter {
+        z-index: -10;
+        grid-area: 2 / 6 / 4 / 8;
+        overflow: hidden;
+    }
+
+    .controls {
+        touch-action: manipulation;
+        background-color: var(--color-surface);
+        grid-area: 4 / 6 / 5 / 8;
+        display: grid;
+        min-block-size: 0;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 1fr;
+        grid-template-areas: "pause rotate submit backspace";
+
+        &.paused .control:not(.control-pause) {
+            visibility: hidden;
+        }
+    }
+
+    .control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 0;
+        container-type: size;
+    }
+
+    .control-icon {
+        inline-size: min(80cqw, 60cqh);
+        block-size: min(80cqw, 60cqh);
+
+        & :global(svg) {
+            inline-size: 100%;
+            block-size: 100%;
+        }
+    }
+
+    .control-pause {
+        grid-area: pause;
+    }
+
+    .control-rotate {
+        grid-area: rotate;
+    }
+
+    .control-submit {
+        grid-area: submit;
+    }
+
+    .control-backspace {
+        grid-area: backspace;
+    }
+
+    .reveal {
+        grid-area: 1 / 6 / 5 / 8;
+        position: relative;
+        z-index: 1;
+        min-block-size: 0;
+        overflow: hidden;
+    }
+
+    @media (width <= 37.5rem) {
         .game-container {
             --cols: 4;
             --rows: 7;
-            /* height: 100dvh; */
-
-            aspect-ratio: var(--cols) / var(--rows);
-            padding: 0;
+            --pad: 0px;
+            align-content: start;
         }
 
         .game-grid {
-            display: grid;
-            aspect-ratio: var(--cols) / var(--rows);
-            grid-template-columns: repeat(var(--cols), 1fr);
-            grid-template-rows: repeat(var(--rows), 1fr);
-            transition: grid-template-rows 0.2s;
-            gap: 0px 0px;
+            transition: grid-template-rows var(--duration);
             grid-template-areas:
                 "banner banner banner timer"
                 "board board board board"
                 "board board board board"
                 "board board board board"
                 "board board board board"
-                "gutter gutter gutter gutter"
-                "gutter gutter gutter gutter";
+                "gutter gutter controls controls"
+                "gutter gutter controls controls";
         }
+
         .words {
             grid-area: 6 / 1 / 8 / 3;
         }
-        .submit {
-            grid-area: 7 / 3 / 8 / 4;
+
+        .current-word {
+            --current-word-tile-size: 1.375rem;
         }
-        .backspace {
-            grid-area: 7 / 4 / 8 / 5;
+
+        .controls {
+            grid-area: controls;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            grid-template-areas:
+                "pause rotate"
+                "submit backspace";
         }
+
         .timer {
             grid-area: timer;
         }
+
         .board,
         .offer {
             grid-area: board;
         }
+
         .gutter {
             grid-area: gutter;
         }
+
         .banner {
             grid-area: banner;
         }
 
-        .game-container.game-over .board {
-            grid-area: 2 / 1 / 4 / 5;
-        }
+        .game-container.game-over {
+            & .board {
+                grid-area: 2 / 1 / 4 / 5;
+            }
 
-        .game-container.game-over .gutter {
-            display: none;
-        }
-        .game-container.game-over .reveal {
-            grid-area: 4 / 1 / 8 / 5;
-        }
-        .game-container.game-over .definition,
-        .game-container.game-over .challenge {
-            grid-area: 2 / 1 / 5 / 5;
-            z-index: 10;
-        }
-        .game-container.game-over .challenge {
-            grid-area: 2 / 1 / 5 / 5;
-            z-index: 10;
-        }
-    }
+            & .gutter {
+                display: none;
+            }
 
-    .timer {
-        font-size: 1.5rem;
-        font-variant-numeric: tabular-nums;
-        font-weight: bold;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+            & .reveal {
+                grid-area: 4 / 1 / 8 / 5;
+            }
 
-    .timer-button {
-        all: unset;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-    }
+            & .definition {
+                grid-area: 2 / 1 / 5 / 5;
+                z-index: var(--z-raised);
+            }
 
-    .urgent {
-        font-size: 3rem;
-    }
-
-    .really-urgent {
-        font-size: 3rem;
-        color: var(--color-surface);
-        background-color: var(--color-foreground);
+            & .challenge {
+                grid-area: 2 / 1 / 8 / 5;
+                z-index: var(--z-raised);
+            }
+        }
     }
 </style>

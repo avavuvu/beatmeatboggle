@@ -209,7 +209,7 @@
     {/if}
 
     <section>
-        <h2 class="font-bold">Ava's worst day</h2>
+        <h2>Ava's worst day</h2>
         <p>
             On {formatDay(ava.worstDay.dateKey)}, {ava.worstDay.beatPercentage}%
             of players beat my score.
@@ -227,7 +227,7 @@
     </section>
 
     <section>
-        <h2 class="font-bold">Ava's best day</h2>
+        <h2>Ava's best day</h2>
         <p>
             On {formatDay(ava.bestDay.dateKey)}, only {ava.bestDay
                 .beatPercentage}% of players beat my score.
@@ -279,8 +279,8 @@
     </div>
 
     <section>
-        <h2 class="font-bold">Best 10 countries at Boggle</h2>
-        <p class="text-sm">
+        <h2>Best 10 countries at Boggle</h2>
+        <p class="small">
             Countries with {BEST_MIN_PLAYERS}+ players and {BEST_MIN_GAMES}+ games.
         </p>
         <ScrollTable places={community.topCountries} title="Country" />
@@ -323,8 +323,8 @@
     </div>
 
     <section>
-        <h2 class="font-bold">Best 10 cities at Boggle</h2>
-        <p class="text-sm">
+        <h2>Best 10 cities at Boggle</h2>
+        <p class="small">
             Cities with {BEST_MIN_PLAYERS}+ players and {BEST_MIN_GAMES}+ games.
         </p>
         <ScrollTable places={community.topCities} title="City" />
@@ -346,7 +346,7 @@
     />
 
     <section>
-        <h2 class="font-bold">Most common word by length</h2>
+        <h2>Most common word by length</h2>
         <ScrollWordTable
             ranked={false}
             headers={["Letters", "Word", "Times found", "Days"]}
@@ -377,7 +377,7 @@
     </section>
 
     <section>
-        <h2 class="font-bold">Top 10 longest words</h2>
+        <h2>Top 10 longest words</h2>
         <ScrollWordTable
             headers={["Word", "Letters", "Date", "Found"]}
             rows={community.topLongestWords.map(({ word, dateKey, count }) => [
@@ -406,15 +406,15 @@
     {/each}
 {/snippet}
 
-<div class="text-foreground max-w-3xl mx-auto px-4">
-    <nav class="flex justify-between gap-4 pt-4">
-        <a href="/" class="underline">Return Home</a>
-        <a href="/account" class="underline"
+<div class="page" data-width="prose">
+    <nav class="cluster">
+        <a href="/" class="link">Return Home</a>
+        <a href="/account" class="link"
             >{data.signedIn ? "Account" : "Sign in"}</a
         >
     </nav>
 
-    <div class="wrapped relative">
+    <div class="wrapped">
         <TailLogo />
 
         <section>
@@ -541,9 +541,9 @@
                         of players found it that day.
                     </p>
                     {#if wordOfYearDefinition}
-                        <p class="text-sm">
+                        <p class="small">
                             <a
-                                class="underline"
+                                class="link"
                                 href={wordOfYearDefinition.wiktionaryLink}
                                 >Wiktionary</a
                             >
@@ -576,7 +576,7 @@
 
             {#if hasRivalry && versus}
                 <section>
-                    <h2 class="font-bold">You vs. Ava</h2>
+                    <h2>You vs. Ava</h2>
 
                     {#if versus.biggestWin}
                         <p>
@@ -633,7 +633,7 @@
 
         {#if !loadingPlayer}
             <section>
-                <h2 class="font-bold">Games played</h2>
+                <h2>Games played</h2>
                 <p>
                     For almost the first month there were less than 10 games a
                     day. It's been so cool to watch it grow to over 1000 games a
@@ -652,7 +652,7 @@
                     <p>
                         If you think there are some games missing, they may have been cleared (especially if you are on Safari!)  If you want to make sure all your games are saved for
                         next year, make sure to
-                        <a class="underline" href="/account">make an account</a
+                        <a class="link" href="/account">make an account</a
                         >!
                     </p>
                 </section>
@@ -674,12 +674,10 @@
                 <p>
                     And if you like Beat Me at Boggle, consider subscribing to
                     my <a
-                        class="underline"
+                        class="link"
                         href="https://www.patreon.com/cw/dinhvu">Patreon</a
                     >.
                 </p>
-
-                <br />
 
                 <img
                     src="/images/thankyou2.webp"
@@ -691,17 +689,17 @@
 
             <section>
                 <p>
-                    Definitions from <a href="https://wiktionary.org">Wiktionary</a> via <a
-                        class="underline"
+                    Definitions from <a class="link" href="https://wiktionary.org">Wiktionary</a> via <a
+                        class="link"
                         href="https://freedictionaryapi.com"
                         >FreeDictionaryAPI.com</a
                     >. Globe from
                     <a
-                        class="underline"
+                        class="link"
                         href="https://github.com/jcubic/ascii-globe"
                         >ascii-globe</a
                     >. Places from
-                    <a class="underline" href="https://www.geonames.org/"
+                    <a class="link" href="https://www.geonames.org/"
                         >GeoNames</a
                     >
                 </p>
@@ -711,77 +709,87 @@
 </div>
 
 <style>
+    .page {
+        --page-margin: 0;
+    }
+
+    nav {
+        --cluster-justify: space-between;
+        padding-block-start: var(--space-4);
+    }
+
     .wrapped {
-        padding-bottom: 50vh;
+        position: relative;
+        padding-block-end: 50vh;
     }
 
     section {
         position: relative;
-        margin-top: 40vh;
-        padding: 1rem;
-        border: 1px solid var(--color-border);
-        background: var(--color-surface);
-    }
+        margin-block-start: 40vh;
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        background-color: var(--color-surface);
 
-    section :global(p) {
-        padding-bottom: 0.5em;
+        & > :global(p + p),
+        & > :global(p + img),
+        & > :global(h2 + *) {
+            margin-block-start: var(--space-2);
+        }
     }
 
     .title {
         text-align: center;
-        font-size: 1.5rem;
+        font-size: var(--text-xl);
         line-height: 1.3;
-        padding-block: 0.5em;
+        padding-block: var(--space-2);
     }
 
     .globe-track {
-        margin-top: 20vh;
-    }
+        margin-block-start: 20vh;
 
-    .globe-track::after {
-        content: "";
-        display: block;
-        height: 200vh;
+        &::after {
+            content: "";
+            display: block;
+            block-size: 200vh;
+        }
     }
 
     .globe-stage {
         position: sticky;
-        top: 0;
-        min-height: 100vh;
+        inset-block-start: 0;
+        min-block-size: 100vh;
         display: flex;
         align-items: center;
-        padding-block: 1rem;
-    }
+        padding-block: var(--space-4);
 
-    .globe-stage > section {
-        width: 100%;
-        margin-top: 0;
+        & > section {
+            inline-size: 100%;
+            margin-block-start: 0;
+        }
     }
 
     .side-by-side {
         display: grid;
-        gap: 1rem;
+        gap: var(--space-4);
         align-items: center;
-    }
 
-    @media (min-width: 640px) {
-        .side-by-side {
+        @media (width >= 40rem) {
             grid-template-columns: 3fr 2fr;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         .globe-track {
-            margin-top: 40vh;
-        }
+            margin-block-start: 40vh;
 
-        .globe-track::after {
-            height: 0;
+            &::after {
+                block-size: 0;
+            }
         }
 
         .globe-stage {
             position: static;
-            min-height: auto;
+            min-block-size: auto;
             padding-block: 0;
         }
     }

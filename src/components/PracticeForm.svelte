@@ -57,10 +57,10 @@
     }
 </script>
 
-<form class="max-w-lg mx-auto gap-8" onsubmit={submit}>
-    <!-- Preset -->
-    <h2>Preset</h2>
-    <div class="radio mb-6">
+<form class="center stack" onsubmit={submit}>
+    <div class="stack section">
+        <h2>Preset</h2>
+        <div class="radio">
         <input
             type="radio"
             id="weekday"
@@ -91,17 +91,14 @@
                 (formData = JSON.parse(JSON.stringify(WEEKEND_PRESET)))}
         />
         <label for="edited">Custom</label>
+        </div>
     </div>
 
     {#if preset === "edited"}
-        <div class="mb-6">
-            <!-- Time -->
-            <h2>Time</h2>
-            <div
-                class="mb-6 flex justify-center flex-col items-center text-center"
-            >
+        <div class="stack">
+            <div class="time stack">
+                <h2>Time</h2>
                 <input
-                    class="max-w-96"
                     type="range"
                     name="time"
                     id="time"
@@ -114,132 +111,128 @@
                 </div>
             </div>
 
-            <h2>Board</h2>
-            <div class="grid grid-cols-2">
-                <!-- Size -->
-                <div>
-                    <h3>Size</h3>
-                    <div class="radio mb-6">
-                        <input
-                            type="radio"
-                            id="4x4"
-                            name="size"
-                            value={4}
-                            bind:group={formData.size}
-                        />
-                        <label for="4x4">4x4</label>
-                        <input
-                            type="radio"
-                            id="5x5"
-                            name="size"
-                            value={5}
-                            bind:group={formData.size}
-                        />
-                        <label for="5x5">5x5</label>
-                    </div>
-                </div>
-
-                <!-- Dice -->
-                <div>
-                    <h3>Dice</h3>
-                    <div class="radio mb-6">
-                        {#each PUBLIC_DICE as dice}
+            <div class="stack section">
+                <h2>Board</h2>
+                <div class="board-options">
+                    <div class="stack section">
+                        <h3>Size</h3>
+                        <div class="radio">
                             <input
                                 type="radio"
-                                id={dice}
+                                id="4x4"
+                                name="size"
+                                value={4}
+                                bind:group={formData.size}
+                            />
+                            <label for="4x4">4x4</label>
+                            <input
+                                type="radio"
+                                id="5x5"
+                                name="size"
+                                value={5}
+                                bind:group={formData.size}
+                            />
+                            <label for="5x5">5x5</label>
+                        </div>
+                    </div>
+
+                    <div class="stack section">
+                        <h3>Dice</h3>
+                        <div class="radio">
+                            {#each PUBLIC_DICE as dice}
+                                <input
+                                    type="radio"
+                                    id={dice}
+                                    name="dice"
+                                    value={dice}
+                                    bind:group={formData.dice}
+                                />
+                                <label for={dice}>{DICE_LABELS[dice].name}</label>
+                            {/each}
+                            <input
+                                type="radio"
+                                id="custom"
                                 name="dice"
-                                value={dice}
+                                value="custom"
                                 bind:group={formData.dice}
                             />
-                            <label for={dice}>{DICE_LABELS[dice].name}</label>
-                        {/each}
-                        <input
-                            type="radio"
-                            id="custom"
-                            name="dice"
-                            value="custom"
-                            bind:group={formData.dice}
-                        />
-                        <label for="custom">Custom board</label>
+                            <label for="custom">Custom board</label>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Custom Board -->
             {#if formData.dice === "custom"}
-                <BoardInput
-                    size={formData.size}
-                    bind:letters={customBoard}
-                    class="gap-1 h-48 w-48 mx-auto mb-6 text-2xl font-bold"
-                />
+                <div class="custom-board">
+                    <BoardInput size={formData.size} bind:letters={customBoard} />
+                </div>
             {:else}
-                <section class="h-48 italic mb-6">
+                <section class="dice-description">
                     <p>{DICE_LABELS[formData.dice].description}</p>
                 </section>
             {/if}
         </div>
     {/if}
 
-    <div class="flex justify-center">
-        <input class="underline text-center" type="submit" value="Play!" />
+    <div class="play">
+        <input type="submit" class="link" value="Play!" />
     </div>
 </form>
 
 <style>
+    form {
+        --stack-space: var(--space-5);
+    }
+
+    .section {
+        --stack-space: var(--space-2);
+    }
+
     h2,
     h3 {
-        font-weight: bold;
         text-align: center;
     }
 
-    form .radio {
+    .time {
+        --stack-space: var(--space-2);
+        align-items: center;
+        text-align: center;
+
+        & input {
+            inline-size: min(100%, var(--measure-narrow));
+        }
+    }
+
+    .board-options {
         display: grid;
-        grid-template-columns: 1em auto;
-        gap: 0.5em;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+    }
+
+    .radio {
+        display: grid;
+        grid-template-columns: 1.15em auto;
+        gap: var(--space-2);
         line-height: 1.1;
         justify-content: center;
     }
 
-    input[type="range"] {
-        accent-color: var(--color-foreground);
+    .custom-board {
+        --board-input-gap: var(--space-1);
+        inline-size: 12rem;
+        block-size: 12rem;
+        margin-inline: auto;
+        font-size: var(--text-xl);
+        font-weight: bold;
     }
 
-    input[type="radio"] {
-        -webkit-appearance: none;
-        appearance: none;
-
-        margin: 0;
-
-        font: inherit;
-        color: currentColor;
-        width: 1.15em;
-        height: 1.15em;
-        border: 0.15em solid currentColor;
-        border-radius: 50%;
-        transform: translateY(-0.075em);
-
-        display: grid;
-        place-content: center;
+    .dice-description {
+        min-block-size: 12rem;
+        font-style: italic;
     }
 
-    input[type="radio"]::before {
-        content: "";
-        width: 0.65em;
-        height: 0.65em;
-        border-radius: 50%;
-        transform: scale(0);
-        transition: 120ms transform ease-in-out;
-        box-shadow: inset 1em 1em var(--color-foreground);
-        /* Windows High Contrast Mode */
-        background-color: CanvasText;
-    }
-
-    input[type="radio"]:checked::before {
-        transform: scale(1);
-    }
-
-    input[type="radio"]:focus {
-        outline: max(1px, 0.05em) solid currentColor;
-        outline-offset: max(1px, 0.05em);
+    .play {
+        display: flex;
+        justify-content: center;
     }
 </style>

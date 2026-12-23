@@ -34,7 +34,7 @@ export const reveal = ({
                     !foundByYou.has(word) &&
                     !foundByOpponent.has(word)
             )
-            .toSorted(),
+            .toSorted((a, b) => b.length - a.length || a.localeCompare(b)),
         foundByYou,
         uniqueToYou: new Set(
             hasOpponent

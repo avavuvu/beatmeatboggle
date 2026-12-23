@@ -5,6 +5,8 @@
     import { onMount } from "svelte"
     import { decodeChallenge } from "$lib/challenge/challengeToken"
     import type { ResolvedBoard } from "$lib/board/settings"
+    import { loadGameState } from "$lib/session"
+    import { restoreSavedPlay } from "$lib/game/restorePlay"
     import favicon from "$lib/assets/favicon.svg"
 
     type ChallengeSession = {
@@ -31,6 +33,11 @@
             return
         }
 
+        const decoded = decodeChallenge(token)
+        if (decoded && loadGameState(decoded.date)?.gameOver) {
+            challengeState = "loading"
+        }
+
         const response = await fetch(
             `/api/challenge?token=${encodeURIComponent(token)}`
         )
@@ -49,7 +56,17 @@
             opponentName: json.opponentName,
             challengedBy: json.challengedBy,
         }
-        challengeState = "lander"
+
+        const existingChallenge = loadGameState(
+            `${json.date}_challenge_${json.challengedBy}`
+        )
+        const existingDaily =
+            loadGameState(json.date) ?? (await restoreSavedPlay(json.date))
+
+        challengeState =
+            existingChallenge?.gameOver || existingDaily?.gameOver
+                ? "playing"
+                : "lander"
     })
 </script>
 
@@ -65,43 +82,63 @@
         challengedBy={data.challengedBy}
     />
 {:else}
-    <div
-        class="px-4 mt-44 flex justify-center items-center flex-col text-foreground"
-    >
+    <div class="lander stack">
         {#if !data && challengeState !== "error"}
-            <img src={favicon} alt="" class="animate-spin w-4 h-4" />
+            <img src={favicon} alt="" class="spinner" />
         {:else}
-            <div class="h-4"></div>
+            <div class="spinner-space"></div>
         {/if}
-        <a href="/" class="font-bold">Beat Me at Boggle</a>
-        <main class="mx-automax-w-96 px-4 p-8 text-center border">
+        <a href="/" class="home">Beat Me at Boggle</a>
+        <main class="panel stack">
             {#if challengeState === "loading"}
-                Loading challenge...
+                <p>Loading challenge...</p>
             {:else if challengeState === "lander"}
-                <div>
-                    You've been challenged by <span class="font-bold"
+                <p>
+                    You've been challenged by <strong
                         >{challengeData?.name
                             ? `${challengeData.name}`
-                            : ""}</span
+                            : ""}</strong
                     > to a game of Boggle...
-                </div>
+                </p>
 
-                <br />
-
-                <div>
-                    <button
-                        disabled={!data}
-                        class="border mx-auto px-2 py-1 hover:bg-surface bg-foreground text-surface hover:text-foreground transition-all cursor-pointer disabled:opacity-45"
-                        onclick={() => (challengeState = "playing")}
-                    >
-                        I accept the challenge
-                    </button>
-                </div>
+                <button
+                    disabled={!data}
+                    class="button primary"
+                    onclick={() => (challengeState = "playing")}
+                >
+                    I accept the challenge
+                </button>
             {:else if challengeState === "error"}
-                <div>An error occurred while loading the challenge.</div>
-                <br />
-                <a href="/" class="link underline">Return Home</a>
+                <p>An error occurred while loading the challenge.</p>
+                <a href="/" class="link">Return Home</a>
             {/if}
         </main>
     </div>
 {/if}
+
+<style>
+    .lander {
+        --stack-space: var(--space-2);
+        justify-content: center;
+        align-items: center;
+        min-block-size: 100dvh;
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .spinner,
+    .spinner-space {
+        inline-size: var(--space-4);
+        block-size: var(--space-4);
+    }
+
+    .home {
+        font-weight: bold;
+    }
+
+    main {
+        --stack-space: var(--space-5);
+        align-items: center;
+        padding: var(--space-6) var(--space-4);
+        text-align: center;
+    }
+</style>

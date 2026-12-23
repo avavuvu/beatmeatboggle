@@ -1,0 +1,67 @@
+@layer tokens {
+    :root {
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.5rem;
+        --space-6: 2rem;
+        --space-7: 3rem;
+        --space-8: 4rem;
+
+        --text-xs: 0.75rem;
+        --text-sm: 0.875rem;
+        --text-base: 1rem;
+        --text-lg: 1.25rem;
+        --text-xl: 1.5rem;
+        --text-2xl: 2.25rem;
+        --text-3xl: 3rem;
+        --text-4xl: 4rem;
+
+        --measure-narrow: 24rem;
+        --measure-form: 34rem;
+        --measure-prose: 44rem;
+        --measure-page: 56rem;
+
+        --border-width: 1px;
+        --focus-ring-width: 2px;
+        --focus-ring-offset: 2px;
+
+        --duration-fast: 150ms;
+        --duration: 200ms;
+        --duration-slow: 500ms;
+        --ease-out: cubic-bezier(0.2, 0, 0, 1);
+        --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        --z-raised: 10;
+        --z-dropdown: 20;
+        --z-overlay: 30;
+
+        --font-body: "Sono", "Courier New", Courier, monospace;
+        --font-compat: "Courier New", Courier, monospace;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", sans-serif;
+
+        color-scheme: light;
+        --color-surface: #faf3ea;
+        --color-foreground: #366c94;
+        --color-border: var(--color-foreground);
+        --color-muted: gray;
+        --color-board: var(--color-foreground);
+        --color-tile-letter: var(--color-surface);
+        --color-error: oklch(63.7% 0.237 25.331);
+        --focus-ring-color: var(--color-foreground);
+    }
+
+    [data-theme="dark"] {
+        color-scheme: dark;
+        --color-surface: #003154;
+        --color-foreground: #d6d6d6;
+        --color-muted: #4a6e82;
+        --color-border: var(--color-muted);
+        --color-board: #315178;
+        --color-tile-letter: var(--color-foreground);
+        --color-error: oklch(70.4% 0.191 22.216);
+    }
+}

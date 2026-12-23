@@ -1,18 +1,23 @@
 <script lang="ts">
-    import { onMount } from "svelte"
+    import { onDestroy, onMount } from "svelte"
     import { fade, slide } from "svelte/transition"
     import JSConfetti from "js-confetti"
 
     import { reveal } from "$lib/game/reveal"
+    import { formatDateKey, isValidDateKey } from "$lib/dates"
+    import { wipeDown } from "$lib/transitions"
     import type GameManager from "$lib/game/GameManager.svelte"
     import { challengeManager } from "$lib/challenge/challenge.svelte"
     import definitionManager from "$lib/DefinitionManager.svelte"
     import { fetchDayPlayStats, type DayPlayStats } from "$lib/stats/dayPlayStats"
     import { isRare, RARE_MISSED_SHARE, shareOf } from "$lib/stats/rarity"
     import { formatPercentage, getPercentile } from "$lib/stats/calculations"
+    import { getStoredAccount } from "$lib/account"
+    import { getPatreonPrice } from "$lib/patreonPrice"
     import { logo } from "./icons/logo.svelte"
     import WordList from "./WordList.svelte"
     import WordButton from "./WordButton.svelte"
+    import MessageBubble from "./ui/MessageBubble.svelte"
 
     let {
         game,
@@ -40,6 +45,8 @@
     const seedWord = session.seedWord
 
     const delay = 1000
+    const wordsDelay = isPractice ? delay + 800 : delay + 1300
+    const footerDelay = wordsDelay + 450
 
     const topScore = $derived(
         Math.max(scores.you, scores.opponent, game.averageGameScore ?? 0, 1)
@@ -49,6 +56,11 @@
         `animation-delay: ${delay + index * 400}ms;`
 
     let dayStats = $state<DayPlayStats | null>(null)
+    let copied = $state(false)
+    let isPaid = $state(false)
+    let copyTimer: ReturnType<typeof setTimeout> | undefined
+
+    const patreonPrice = $derived(getPatreonPrice(game.country))
 
     const shares = $derived(dayStats?.shares ?? null)
 
@@ -69,6 +81,55 @@
         selectedWord ? shareOf({ word: selectedWord, shares }) : null
     )
 
+    const resultText = $derived(
+        isPractice
+            ? "Nice game!"
+            : didWin
+              ? `I beat ${opponentName} at Boggle!`
+              : `I couldn't quite beat ${opponentName} at Boggle :(`
+    )
+
+    const shareText = $derived.by(() => {
+        const heading = isPractice
+            ? "🌀 Beat Me at Boggle, Practice"
+            : isValidDateKey(session.dateKey)
+              ? `🌀 Beat Me at Boggle, ${formatDateKey(session.dateKey)}`
+              : "🌀 Beat Me at Boggle"
+
+        if (isPractice) {
+            return [
+                heading,
+                `Score: ${scores.you} (${playerWords.length} words)`,
+                "",
+                "beatmeatboggle.com",
+            ].join("\n")
+        }
+
+        const labelWidth = Math.max("Me:".length, `${opponentName}:`.length) + 1
+        const meLabel = "Me:".padEnd(labelWidth)
+        const opponentLabel = `${opponentName}:`.padEnd(labelWidth)
+
+        return [
+            heading,
+            resultText,
+            `${meLabel}${scores.you} (${playerWords.length} words)`,
+            `${opponentLabel}${scores.opponent} (${opponentWords.length} words)`,
+            "",
+            "beatmeatboggle.com",
+        ].join("\n")
+    })
+
+    const copyScore = async () => {
+        try {
+            await navigator.clipboard.writeText(shareText)
+            copied = true
+            clearTimeout(copyTimer)
+            copyTimer = setTimeout(() => {
+                copied = false
+            }, 2000)
+        } catch {}
+    }
+
     const onWordClick = (word: string) => {
         challengeManager.showChallenge = false
 
@@ -87,6 +148,7 @@
     }
 
     onMount(() => {
+        isPaid = getStoredAccount()?.tier === "paid"
         if (isPractice) return
 
         fetchDayPlayStats(session.dateKey).then((stats) => {
@@ -102,39 +164,37 @@
 
         return () => confetti.destroyCanvas()
     })
+
+    onDestroy(() => clearTimeout(copyTimer))
 </script>
 
 {#snippet chartBar(index: number, score: number, name: string)}
-    <div
-        class="flex flex-col w-full min-w-0 justify-end text-sm text-center relative"
-    >
+    {@const ratio = score / topScore}
+    <div class="chart-bar">
         <div
-            class="appear text-center w-full text-surface absolute"
-            class:move={score < 40}
+            class="bar-label appear"
+            class:move={ratio < 0.35}
             style={delayStyle(index)}
         >
-            <p class="truncate px-1">{name}</p>
+            <p class="bar-name">{name}</p>
             <p>{Math.floor(score)}</p>
         </div>
         <div
             class="bar rise"
             class:player={index === 0}
-            style="height: {(score / topScore) * 100}%; {delayStyle(index)}"
+            style="height: {ratio * 100}%; {delayStyle(index)}"
         ></div>
     </div>
 {/snippet}
 
-<div
-    transition:slide={{ delay }}
-    class="h-full grid grid-rows-[minmax(0,1fr)_minmax(0,2fr)_auto] bg-surface border border-border"
->
-    <div class="grid grid-rows-[minmax(0,1fr)] min-h-0 p-2">
-        <div class="flex gap-1 min-h-0 [grid-area:1/1]">
+<div transition:slide={{ delay }} class="reveal">
+    <div class="chart">
+        <div class="bars">
             {@render chartBar(0, scores.you, "You!")}
             {#if isPractice}
                 <a
                     href="/practice"
-                    class="appear w-full flex justify-center items-center underline text-center"
+                    class="play-again link appear"
                     style={delayStyle(1)}
                 >
                     Play Again
@@ -145,14 +205,11 @@
                     {@render chartBar(2, game.averageGameScore, "Average")}
                 {:else}
                     <div
-                        class="w-full flex justify-center items-center"
+                        class="average-loading"
                         role="status"
                         aria-label="Loading the average score"
                     >
-                        <div
-                            class="appear w-8 h-8 animate-[spin_2s_linear_infinite]"
-                            style={delayStyle(2)}
-                        >
+                        <div class="average-spinner appear" style={delayStyle(2)}>
                             {@render logo()}
                         </div>
                     </div>
@@ -160,18 +217,12 @@
             {/if}
         </div>
         {#if selectedWord && selectedShare !== null}
-            <div
-                transition:fade={{ duration: 150 }}
-                class="z-10 grid grid-rows-[auto_1fr] [grid-area:1/1] bg-surface"
-            >
-                <button
-                    class="justify-self-end px-1 cursor-pointer underline"
-                    onclick={() => (selectedWord = null)}
-                >
+            <div in:wipeDown out:fade={{ duration: 150 }} class="word-share">
+                <button class="close link" onclick={() => (selectedWord = null)}>
                     Close
                 </button>
-                <div class="flex flex-col items-center justify-center">
-                    <span class="text-lg font-bold">{selectedWord}</span>
+                <div class="share">
+                    <span class="share-word">{selectedWord.toUpperCase()}</span>
                     <span>
                         found by {formatPercentage(selectedShare * 100)} of players
                     </span>
@@ -179,10 +230,10 @@
             </div>
         {/if}
     </div>
-    <div class="overflow-y-auto p-2">
+    <div class="words appear" style="animation-delay: {wordsDelay}ms;">
         {#if !isPractice}
-            <h2 class="font-bold">{opponentName}'s words</h2>
-            <p class="italic text-accent">
+            <h2>{opponentName}'s words</h2>
+            <p class="prompt">
                 Tap a word to see its definition
             </p>
             <WordList
@@ -195,10 +246,10 @@
                 })}
             />
 
-            <hr class="my-4" />
+            <hr />
         {/if}
 
-        <h2 class="font-bold">Your words</h2>
+        <h2>Your words</h2>
         <WordList
             words={playerWords}
             {selectedWord}
@@ -208,43 +259,41 @@
                 rare: rare(word),
             })}
         />
-            <div class="bg-foreground text-surface my-4 p-2 -mx-2">
-                {#if seedWord}
-                    <p>
-                        {#if foundByYou.has(seedWord)}
-                            You found the <a href="/about/boards" class="underline">hidden word</a>! Which today was
-                        {:else}
-                            The <a href="/about/boards" class="underline">hidden word</a> today was
-                        {/if}
-                        <span class="font-bold"
-                            ><WordButton
-                                word={seedWord}
-                                selected={selectedWord === seedWord}
-                                onclick={() => onWordClick(seedWord)}
-                                inverted
-                            /></span
-                        >.
-                    </p>
-                    <br/>
-                {/if}
-
-                {#if percentile !== null}
-                    <p>
-                        You did better than {formatPercentage(percentile)} of players
-                    </p>
-                {/if}
+        <div class="summary flow">
+            {#if seedWord}
                 <p>
-                    {#if session.isArchive}
-                        <a href="/stats/{session.dateKey}" class="underline">Click here to see the full stats for this board</a>
+                    {#if foundByYou.has(seedWord)}
+                        You found the <a href="/about/boards" class="link">hidden word</a>! Which today was
                     {:else}
-                        <a href="/stats" class="underline">Click here to see how you did on yesterday's board</a>
+                        The <a href="/about/boards" class="link">hidden word</a> today was
                     {/if}
+                    <strong
+                        ><WordButton
+                            word={seedWord}
+                            selected={selectedWord === seedWord}
+                            onclick={() => onWordClick(seedWord)}
+                            inverted
+                            uppercase
+                        /></strong
+                    >.
                 </p>
-            </div>
+            {/if}
 
+            {#if percentile !== null}
+                <p>
+                    You did better than {formatPercentage(percentile)} of players
+                </p>
+            {/if}
+            <p>
+                {#if session.isArchive}
+                    <a href="/stats/{session.dateKey}" class="link">Click here to see the full stats for this board</a>
+                {:else}
+                    <a href="/stats" class="link">Click here to see how you did on yesterday's board</a>
+                {/if}
+            </p>
+        </div>
 
-
-        <h2 class="font-bold">Missed words</h2>
+        <h2>Missed words</h2>
         <WordList
             words={missedWords}
             {selectedWord}
@@ -252,31 +301,225 @@
             marks={(word) => ({ rare: rareMissed(word) })}
             rareLabel={false}
         />
-    </div>
-    <div class="bubble-container flex gap-1 flex-col [align-items:end]">
-        <div class="imessage-bubble">
-            {#if isPractice}
-                Nice game!
-            {:else if didWin}
-                I beat {opponentName} at Boggle!
-            {:else}
-                I couldn't quite beat {opponentName} at Boggle :{"("}
-            {/if}
-            <div class="bubble-tail"></div>
-        </div>
-        {#if !isPractice}
-            <button
-                class="imessage-bubble underline cursor-pointer"
-                onclick={openChallenge}
-            >
-                Challenge someone else!
-                <div class="bubble-tail"></div>
-            </button>
+
+        {#if !isPaid}
+            <div class="support flow">
+                <p>
+                    I don't run ads on Beat Me at Boggle. Consider subscribing
+                    for {patreonPrice} a month for access to past puzzles!
+                </p>
+                <p>
+                    <a
+                        href="https://www.patreon.com/2722716/join"
+                        class="link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Patreon →</a>
+                </p>
+            </div>
         {/if}
+    </div>
+    <div class="footer appear" style="animation-delay: {footerDelay}ms;">
+        <div class="bubble-row">
+            <MessageBubble>{resultText}</MessageBubble>
+        </div>
+        <div class="actions" class:single={isPractice}>
+            <button
+                type="button"
+                class="action primary"
+                onclick={copyScore}
+            >
+                {copied ? "Copied!" : "Click to share"}
+            </button>
+            {#if !isPractice}
+                <button
+                    type="button"
+                    class="action"
+                    onclick={openChallenge}
+                >
+                    Challenge someone
+                </button>
+            {/if}
+        </div>
     </div>
 </div>
 
 <style>
+    .reveal {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 2fr) auto;
+        block-size: 100%;
+        background-color: var(--color-surface);
+    }
+
+    .chart {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        min-block-size: 0;
+        padding: var(--space-2);
+
+        & > * {
+            grid-area: 1 / 1;
+        }
+    }
+
+    .bars {
+        display: flex;
+        gap: var(--space-1);
+        min-block-size: 0;
+    }
+
+    .chart-bar {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        inline-size: 100%;
+        min-inline-size: 0;
+        text-align: center;
+    }
+
+    .bar-label {
+        position: absolute;
+        inline-size: 100%;
+        color: var(--color-surface);
+        text-align: center;
+    }
+
+    .bar-name {
+        overflow: hidden;
+        padding-inline: var(--space-1);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .play-again,
+    .average-loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        inline-size: 100%;
+        text-align: center;
+    }
+
+    .average-spinner {
+        inline-size: var(--space-6);
+        block-size: var(--space-6);
+        animation: spin 2s linear infinite;
+    }
+
+    .word-share {
+        z-index: var(--z-raised);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        background-color: var(--color-surface);
+    }
+
+    .close {
+        justify-self: end;
+        padding-inline: var(--space-1);
+    }
+
+    .share {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .share-word {
+        font-size: var(--text-lg);
+        font-weight: bold;
+    }
+
+    .words {
+        overflow-y: auto;
+        padding: var(--space-2);
+
+        & hr {
+            margin-block: var(--space-4);
+        }
+    }
+
+    .prompt {
+        font-style: italic;
+        margin-block-end: var(--space-2);
+    }
+
+    .summary {
+        --flow-space: var(--space-2);
+        margin: var(--space-4) calc(-1 * var(--space-2));
+        padding: var(--space-2);
+        background-color: var(--color-foreground);
+        color: var(--color-surface);
+    }
+
+    .support {
+        --flow-space: var(--space-2);
+        margin: var(--space-4) calc(-1 * var(--space-2)) calc(-1 * var(--space-2));
+        padding: var(--space-2);
+        background-color: var(--color-foreground);
+        color: var(--color-surface);
+    }
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bubble-row {
+        display: flex;
+        justify-content: flex-end;
+        padding: var(--space-2);
+    }
+
+    .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-block-start: var(--border-width) solid var(--color-border);
+
+        &.single {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-2) var(--space-1);
+        background-color: var(--color-surface);
+        color: var(--color-foreground);
+        font-size: var(--text-sm);
+        white-space: nowrap;
+        text-align: center;
+        transition:
+            background-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+        }
+
+        &.primary {
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--color-surface);
+                color: var(--color-foreground);
+            }
+        }
+
+        & + & {
+            border-inline-start: var(--border-width) solid var(--color-border);
+        }
+    }
+
     .move {
         position: unset;
         color: var(--color-foreground);
@@ -284,18 +527,18 @@
 
     .bar {
         background-color: var(--color-foreground);
-    }
 
-    .bar.player {
-        background-color: var(--color-muted);
+        &.player {
+            background-color: var(--color-muted);
+        }
     }
 
     .appear {
-        animation: appear 500ms ease-out both;
+        animation: appear var(--duration-slow) var(--ease-out) both;
     }
 
     .rise {
-        animation: rise 500ms ease-out both;
+        animation: rise var(--duration-slow) var(--ease-out) both;
     }
 
     @keyframes appear {

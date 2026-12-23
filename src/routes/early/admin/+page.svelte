@@ -32,10 +32,10 @@
     }
 </script>
 
-<main class="mx-auto mt-48 w-96 p-8 border text-center text-foreground">
-    <div>
+<div class="center-screen">
+    <main class="panel">
+    <div class="stack">
         <input
-            class="border p-2 text-center bg-foreground text-surface"
             type="date"
             bind:value={date}
             oninput={() => {
@@ -44,14 +44,14 @@
             }}
         />
 
-        <ul class="text-left underline">
+        <ul>
             <li>
-                <a href="/early/admin/play?date={date}">play</a>
+                <a class="link" href="/early/admin/play?date={date}">play</a>
             </li>
             <li>
                 <button
                     type="button"
-                    class="underline cursor-pointer"
+                    class="link"
                     onclick={reroll}
                     disabled={busy}
                 >
@@ -61,24 +61,71 @@
         </ul>
 
         {#if error}
-            <p class="text-red-400 mt-4">{error}</p>
+            <p class="error">{error}</p>
         {/if}
 
         {#if board}
-            <div class="mt-4">
+            <div class="stack board">
                 <div
-                    class="grid gap-1 mx-auto w-48 font-bold uppercase"
+                    class="letters"
                     style:grid-template-columns="repeat({board.size}, 1fr)"
                 >
                     {#each board.letters as letter}
-                        <span
-                            class="border aspect-square flex items-center justify-center"
-                            >{letter}</span
-                        >
+                        <span>{letter}</span>
                     {/each}
                 </div>
-                <p class="mt-2">{board.totalWords.length} words</p>
+                <p>{board.totalWords.length} words</p>
             </div>
         {/if}
     </div>
 </main>
+</div>
+
+<style>
+    .center-screen {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-block-size: 100dvh;
+        padding: var(--space-6) var(--space-4);
+    }
+
+    main {
+        inline-size: min(100%, var(--measure-narrow));
+        padding: var(--space-6);
+        text-align: center;
+    }
+
+    input {
+        align-self: center;
+        padding: var(--space-2);
+        background-color: var(--color-foreground);
+        color: var(--color-surface);
+        text-align: center;
+    }
+
+    ul {
+        text-align: start;
+    }
+
+    .board {
+        --stack-space: var(--space-2);
+    }
+
+    .letters {
+        display: grid;
+        gap: var(--space-1);
+        inline-size: 12rem;
+        margin-inline: auto;
+        font-weight: bold;
+        text-transform: uppercase;
+
+        & span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1;
+            border: var(--border-width) solid var(--color-border);
+        }
+    }
+</style>

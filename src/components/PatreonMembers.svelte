@@ -9,8 +9,7 @@
 </script>
 
 {#if tiers.length > 0}
-    <br />
-    <h2 class="font-bold">Beat Me at Boggle is brought to you by:</h2>
+    <h2>Beat Me at Boggle is brought to you by:</h2>
     <p>
         I do not run ads on Beat Me at Boggle.
         <a
@@ -22,11 +21,9 @@
     {#each tiers as [cents, names]}
         {#if cents > 1}
             {#if cents > 999}
-                <h3 class="font-bold text-center">Extra special people</h3>
+                <h3>Extra special people</h3>
             {/if}
-            <ul
-                class="flex flex-wrap gap-x-[4ch] gap-y-1 justify-center list-disc"
-            >
+            <ul class="cluster">
                 {#each names as name}
                     <li>{name}</li>
                 {/each}
@@ -34,3 +31,15 @@
         {/if}
     {/each}
 {/if}
+
+<style>
+    h3 {
+        text-align: center;
+    }
+
+    ul {
+        --cluster-justify: center;
+        --cluster-space: var(--space-1) 4ch;
+        list-style-type: disc;
+    }
+</style>

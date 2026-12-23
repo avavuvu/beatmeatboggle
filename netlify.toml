@@ -4,6 +4,7 @@
 
 [dev]
   watchIgnore = ["node_modules", ".svelte-kit", "build", ".netlify", "scripts"]
+  autoLaunch = false
 
 
 [functions]

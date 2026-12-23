@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import GameManager from "./GameManager.svelte"
 import toaster from "../Toaster.svelte"
-import type { GameSession } from "./gameSession"
+import { reveal } from "./reveal"
+import { loadSavedPlay, type GameSession } from "./gameSession"
+import type { SavedGameState } from "$lib/session"
 
 const LETTERS = ["c", "a", "t", "s", "e", "r", "q", "n", "o"]
 const WORDS = ["cat", "tea", "sea", "ten", "net", "rat", "tar", "quern", "at"]
@@ -64,10 +66,14 @@ describe("input", () => {
         expect(getTrace(game)).toBe("")
     })
 
-    it("hides the toast while typing", () => {
+    it("hides the toast as soon as a new word is started, by typing or tapping", () => {
         const game = startGame()
         toaster.showToast = true
         typeText(game, "c")
+        expect(toaster.showToast).toBe(false)
+
+        toaster.showToast = true
+        tapTiles(game, 1)
         expect(toaster.showToast).toBe(false)
     })
 })
@@ -159,5 +165,64 @@ describe("timer", () => {
         submitWord(started)
         started.dispatch({ type: "enable-hard-mode" })
         expect(started.isHardMode).toBe(false)
+    })
+})
+
+describe("reveal", () => {
+    it("sorts missed words longest first, then alphabetically", () => {
+        const result = reveal({
+            session: createSession({
+                totalPossibleWords: ["cat", "quern", "tea", "sear", "rat"],
+                match: {
+                    opponentWords: ["cat"],
+                    seedWord: null,
+                    boardDate: "2026-12-01",
+                    fairFight: false,
+                },
+            }),
+            foundWords: [],
+            isHardMode: false,
+        })
+
+        expect(result.missedWords).toEqual(["quern", "sear", "rat", "tea"])
+    })
+})
+
+describe("challenge comparison", () => {
+    it("reuses a completed daily game when opening a challenge for that date", () => {
+        const states: Record<string, SavedGameState> = {
+            "2026-12-01": {
+                foundWords: ["cat", "quern"],
+                secondsLeft: 0,
+                gameOver: true,
+            },
+            "2026-12-02": {
+                foundWords: ["cat"],
+                secondsLeft: 45,
+                gameOver: false,
+            },
+        }
+        const load = (key: string) => states[key] ?? null
+
+        const completed = loadSavedPlay(
+            {
+                dateKey: "2026-12-01",
+                saveKey: "2026-12-01_challenge_friend123",
+                challengedBy: "friend123",
+            },
+            load
+        )
+        const unfinished = loadSavedPlay(
+            {
+                dateKey: "2026-12-02",
+                saveKey: "2026-12-02_challenge_friend123",
+                challengedBy: "friend123",
+            },
+            load
+        )
+
+        expect(completed?.gameOver).toBe(true)
+        expect(completed?.foundWords).toEqual(["cat", "quern"])
+        expect(unfinished).toBeNull()
     })
 })

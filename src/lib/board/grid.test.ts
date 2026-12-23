@@ -6,6 +6,8 @@ import {
     getNeighbours,
     getSquareNeighbours,
     getTileAtPoint,
+    rotateGrid,
+    rotateIndex,
     splitIntoTiles,
 } from "./grid"
 import { solve } from "../dictionary/solver"
@@ -96,5 +98,20 @@ describe("gaps", () => {
 
     it("skips gaps when solving", () => {
         expect([...solve(holed.letters, 3)].sort()).toEqual(["cat", "net", "tea", "ten"])
+    })
+})
+
+describe("rotation", () => {
+    it("turns the board clockwise and back again", () => {
+        expect(rotateIndex(0, 3, 1)).toBe(2)
+        expect(rotateIndex(2, 3, 1)).toBe(8)
+        expect(rotateIndex(4, 3, 1)).toBe(4)
+        expect(rotateIndex(rotateIndex(5, 4, 1), 4, -1)).toBe(5)
+        expect(rotateIndex(7, 4, 4)).toBe(7)
+    })
+
+    it("moves letters and gaps together", () => {
+        const holed = { size: 2, letters: ["a", "b", null, "d"] }
+        expect(rotateGrid(holed, 1).letters).toEqual([null, "a", "d", "b"])
     })
 })

@@ -26,21 +26,17 @@
     rect {
         fill: var(--color-board);
         stroke: var(--color-surface);
-        transition: fill 100ms;
-    }
-    /*
-    rect:hover {
-        fill: var(--color-muted);
-    } */
+        transition: fill var(--duration-fast);
 
-    rect.selected {
-        fill: var(--color-muted);
+        &.selected {
+            fill: var(--color-muted);
+        }
     }
 
     text {
         pointer-events: none;
         user-select: none;
         fill: var(--color-tile-letter);
-        font-family: var(--default-font-family);
+        font-family: var(--font-body);
     }
 </style>

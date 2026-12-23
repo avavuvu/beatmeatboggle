@@ -32,6 +32,30 @@ export const getCell = (index: number, size: number) => ({
     y: Math.floor(index / size),
 })
 
+const getQuarterTurns = (turns: number) => ((turns % 4) + 4) % 4
+
+export const rotateIndex = (index: number, size: number, turns: number) => {
+    let { x, y } = getCell(index, size)
+
+    for (let turn = 0; turn < getQuarterTurns(turns); turn++) {
+        const rotatedX = size - 1 - y
+        y = x
+        x = rotatedX
+    }
+
+    return y * size + x
+}
+
+export const rotateGrid = (grid: Grid, turns: number): Grid => {
+    const letters = Array<Letter>(grid.letters.length).fill(null)
+
+    for (const [index, letter] of grid.letters.entries()) {
+        letters[rotateIndex(index, grid.size, turns)] = letter
+    }
+
+    return { size: grid.size, letters }
+}
+
 const isOnGrid = (grid: Grid, index: number) =>
     Number.isInteger(index) && index >= 0 && index < grid.size * grid.size
 

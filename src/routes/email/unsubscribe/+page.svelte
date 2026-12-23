@@ -14,7 +14,7 @@
         <p>You can turn them back on anytime in <a href="/account">your account</a>.</p>
     {:else if data.valid}
         <form method="POST">
-            <button type="submit" class="underline cursor-pointer">Unsubscribe</button>
+            <button type="submit" class="link">Unsubscribe</button>
         </form>
     {:else}
         <p>That unsubscribe link isn't valid.</p>

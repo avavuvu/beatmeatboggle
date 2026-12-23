@@ -2,9 +2,10 @@ import toaster from "../Toaster.svelte"
 import { scoreWord } from "./scoring"
 import { describeWordProblem } from "./checkWord"
 import { getTraceWord } from "../board/trace"
-import { saveGameState, loadGameState } from "$lib/session"
+import { saveGameState } from "$lib/session"
 import { getStoredAccount, hasSignedInCookie } from "$lib/account"
-import type { GameSession } from "./gameSession"
+import { getSavedCountry, saveCountry } from "$lib/patreonPrice"
+import { loadSavedPlay, type GameSession } from "./gameSession"
 import {
     createInitialState,
     createSavedGame,
@@ -22,6 +23,7 @@ class GameManager {
     #rules: Rules
     #state: TimedState = $state.raw(createInitialState(0))
     #averageGameScore: number | undefined = $state()
+    #country: string | null = $state(getSavedCountry())
     #timerHandle: ReturnType<typeof setInterval> | undefined = undefined
 
     constructor(session: GameSession) {
@@ -68,6 +70,10 @@ class GameManager {
 
     get averageGameScore(): number | undefined {
         return this.#averageGameScore
+    }
+
+    get country(): string | null {
+        return this.#country
     }
 
     set averageGameScore(score: number) {
@@ -156,7 +162,12 @@ class GameManager {
                 return
             }
 
-            const data: { average?: number } = await response.json()
+            const data: { average?: number; country?: string | null } =
+                await response.json()
+            if (data.country) {
+                this.#country = data.country
+                saveCountry(data.country)
+            }
             this.averageGameScore = data.average ?? 0
         } catch {
             this.averageGameScore = 0
@@ -186,7 +197,7 @@ class GameManager {
             return false
         }
 
-        const saved = loadGameState(this.session.saveKey)
+        const saved = loadSavedPlay(this.session)
         if (!saved) {
             return false
         }

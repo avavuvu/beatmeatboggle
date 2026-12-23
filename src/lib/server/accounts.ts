@@ -41,6 +41,16 @@ export type AccountSummary = {
 
 const SESSION_RECHECK_MS = 60 * 60 * 1000
 const UNIQUE_VIOLATION = "23505"
+const MAX_NAME_LENGTH = 40
+
+export const parseAccountName = (value: unknown): string | null | undefined => {
+    if (value === null) return null
+    if (typeof value !== "string") return undefined
+    const trimmed = value.trim().replace(/\s+/g, " ")
+    if (trimmed.length === 0) return null
+    if (trimmed.length > MAX_NAME_LENGTH) return undefined
+    return trimmed
+}
 
 const isUniqueViolation = (error: unknown): boolean => {
     if (typeof error !== "object" || error === null) return false
@@ -122,7 +132,7 @@ export const accountFromPatreonPending = async (
                     .set({
                         patreonUserId: pending.patreonUserId,
                         tier: pending.tier,
-                        name: pending.name ?? byEmail.name,
+                        name: byEmail.name ?? pending.name,
                     })
                     .where(eq(accounts.playerId, byEmail.playerId))
                     .returning()
@@ -159,7 +169,7 @@ export const accountFromPatreonPending = async (
         .update(accounts)
         .set({
             tier: pending.tier,
-            name: pending.name ?? existing.name,
+            name: existing.name ?? pending.name,
             ...(emailToSet ? { email: emailToSet } : {}),
         })
         .where(eq(accounts.playerId, existing.playerId))
@@ -208,6 +218,19 @@ export const adoptSettings = async (account: Account, browserSettings: unknown):
         .update(accounts)
         .set({ settings })
         .where(and(eq(accounts.playerId, account.playerId), isNull(accounts.settings)))
+        .returning()
+    return updated ?? (await findAccount(account.playerId)) ?? account
+}
+
+export const adoptName = async (account: Account, browserName: unknown): Promise<Account> => {
+    if (account.name) return account
+    const name = parseAccountName(browserName)
+    if (!name) return account
+
+    const [updated] = await db
+        .update(accounts)
+        .set({ name })
+        .where(and(eq(accounts.playerId, account.playerId), isNull(accounts.name)))
         .returning()
     return updated ?? (await findAccount(account.playerId)) ?? account
 }

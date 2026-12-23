@@ -57,11 +57,10 @@
     }
 </script>
 
-<div class="relative">
-    <label class="block">
+<div class="place-search">
+    <label>
         {label}
         <input
-            class="w-full border border-border bg-surface px-2 py-1"
             type="search"
             autocomplete="off"
             bind:value={query}
@@ -81,21 +80,17 @@
     </label>
 
     {#if showDropdown}
-        <div
-            class="absolute left-0 right-0 top-full z-20 border border-t-0 bg-surface max-h-60 overflow-y-auto"
-        >
+        <div class="dropdown">
             {#if loading}
-                <div class="px-2 py-1.5 text-sm">Loading…</div>
+                <div class="status">Loading…</div>
             {:else if results.length === 0}
-                <div class="px-2 py-1.5 text-sm">No matches found</div>
+                <div class="status">No matches found</div>
             {:else}
                 {#each results as place, index (placeName(place))}
                     <button
                         type="button"
-                        class="block w-full text-left px-2 py-1.5 cursor-pointer {index ===
-                        highlighted
-                            ? 'bg-foreground text-surface'
-                            : 'hover:bg-foreground hover:text-surface'}"
+                        class="option"
+                        class:highlighted={index === highlighted}
                         onmousedown={(event) => {
                             event.preventDefault()
                         }}
@@ -113,3 +108,50 @@
         </div>
     {/if}
 </div>
+
+<style>
+    .place-search {
+        position: relative;
+    }
+
+    label {
+        display: block;
+    }
+
+    input {
+        inline-size: 100%;
+    }
+
+    .dropdown {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: 100%;
+        z-index: var(--z-dropdown);
+        max-block-size: 15rem;
+        overflow-y: auto;
+        border: var(--border-width) solid var(--color-border);
+        border-block-start: 0;
+        background-color: var(--color-surface);
+    }
+
+    .status,
+    .option {
+        padding: 0.375rem var(--space-2);
+    }
+
+    .status {
+        font-size: var(--text-sm);
+    }
+
+    .option {
+        display: block;
+        inline-size: 100%;
+        text-align: start;
+
+        &:hover,
+        &.highlighted {
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+        }
+    }
+</style>

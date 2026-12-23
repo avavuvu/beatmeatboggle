@@ -1,5 +1,4 @@
 <svg
-    class="max-w-3xl mx-auto"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="-6 -6 716 288"
     width="100%"
@@ -18,6 +17,11 @@
 >
 
 <style>
+    svg {
+        max-inline-size: var(--measure-prose);
+        margin-inline: auto;
+    }
+
     path {
         fill: transparent;
         stroke: var(--color-foreground);

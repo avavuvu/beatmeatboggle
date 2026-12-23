@@ -4,7 +4,9 @@
     import { encodeChallenge } from "$lib/challenge/challengeToken"
     import type GameManager from "$lib/game/GameManager.svelte"
     import { onDestroy, onMount } from "svelte"
-    import { wipeDown } from "$lib/transitions"
+    import { getStoredAccount, saveAccountName } from "$lib/account"
+    import Sheet from "./ui/Sheet.svelte"
+    import MessageBubble from "./ui/MessageBubble.svelte"
 
     const { game }: { game: GameManager } = $props()
 
@@ -52,7 +54,8 @@
     onMount(() => {
         canShare = typeof navigator.share === "function"
 
-        const savedName = localStorage.getItem("playerName")
+        const savedName =
+            getStoredAccount()?.name || localStorage.getItem("playerName")
         if (savedName) {
             name = savedName
         } else {
@@ -70,7 +73,12 @@
             return
         }
 
-        localStorage.setItem("playerName", name.trim())
+        const trimmed = name.trim()
+        localStorage.setItem("playerName", trimmed)
+        const storedAccount = getStoredAccount()
+        if (storedAccount && storedAccount.name !== trimmed) {
+            void saveAccountName(trimmed)
+        }
 
         const shareData = {
             title: "Beat Me at Boggle",
@@ -93,72 +101,78 @@
     }
 </script>
 
-<div
-    in:wipeDown
-    class="bg-surface w-full h-full overflow-y-auto flex flex-col p-2"
+<Sheet
+    title="Challenge a friend"
+    onclose={() => (challengeManager.showChallenge = false)}
 >
-    <div class="flex justify-between items-baseline">
-        <h2 class="font-bold">Challenge a friend</h2>
-        <button
-            class="underline cursor-pointer"
-            type="button"
-            onclick={() => (challengeManager.showChallenge = false)}
-        >
-            Close
-        </button>
-    </div>
-
-    <form class="flex-1 flex flex-col justify-center gap-6 py-4" {onsubmit}>
-        <label class="flex flex-col gap-1">
+    <form class="stack" {onsubmit}>
+        <label class="stack">
             <input
                 bind:this={nameInput}
                 bind:value={name}
                 oninput={clearFeedback}
-                class="border border-border bg-surface text-foreground px-2 py-1"
                 autocomplete="nickname"
                 placeholder="Your name"
                 type="text"
             />
         </label>
 
-        <div class="flex flex-col gap-1">
-            <div class="bubble-container flex flex-col [align-items:end]">
-                <div class="imessage-bubble min-w-0">
+        <div class="preview">
+            <MessageBubble>
+                <span class="bubble-text">
                     {#if hasName}
-                        {name} has challenged<br />you to a game of Boggle
+                        <span class="name">{name}</span>
                     {:else}
                         <button
                             type="button"
-                            class="blank cursor-pointer"
+                            class="name blank"
                             onclick={focusName}
                         >
                             your name
                         </button>
-                        has challenged<br />you to a game of Boggle
                     {/if}
-
-                    <div class="bubble-tail"></div>
-                </div>
-            </div>
+                    has challenged<br />you to a game of Boggle
+                </span>
+            </MessageBubble>
         </div>
 
-        <button
-            type="submit"
-            aria-disabled={!hasName}
-            class="self-end border px-3 py-1 bg-foreground text-surface transition-all cursor-pointer"
-            class:opacity-45={!hasName}
-            class:hover:bg-surface={hasName}
-            class:hover:text-foreground={hasName}
-        >
+        <button type="submit" aria-disabled={!hasName} class="button primary">
             {buttonText}
         </button>
     </form>
-</div>
+</Sheet>
 
 <style>
+    form {
+        --stack-space: var(--space-5);
+        inline-size: min(100%, var(--measure-narrow));
+        margin-inline: auto;
+    }
+
+    .preview {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        block-size: 5rem;
+        padding: var(--space-2);
+    }
+
+    .bubble-text {
+        display: block;
+        min-inline-size: 14rem;
+    }
+
+    .name {
+        display: inline;
+        border-block-end: var(--border-width) solid transparent;
+    }
+
     .blank {
-        padding: 0 0.25rem;
-        border: 1px dashed var(--color-surface);
+        border-block-end: var(--border-width) dashed var(--color-surface);
         font-style: italic;
+    }
+
+    .button {
+        align-self: flex-end;
     }
 </style>

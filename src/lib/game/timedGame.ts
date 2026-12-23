@@ -101,13 +101,10 @@ const applyTraceAction = ({ grid }: Rules, state: TimedState, action: TraceActio
         return createStep(state)
     }
 
-    const next = { ...state, trace: reduceTrace(grid, state.trace, action) }
-
-    if (action.type === "letter") {
-        return createStep(next, { type: "hide-toast" })
-    }
-
-    return createStep(next)
+    return createStep(
+        { ...state, trace: reduceTrace(grid, state.trace, action) },
+        { type: "hide-toast" }
+    )
 }
 
 const submitWord = ({ grid, words }: Rules, state: TimedState): Step => {

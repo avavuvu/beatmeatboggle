@@ -1,4 +1,5 @@
 import type { WordScore } from "./game/scoring"
+import { pickToastWord } from "./game/toastWords"
 
 export type Toast = {
     content: string[]
@@ -8,17 +9,6 @@ export type Toast = {
 class Toaster {
     toasts = $state<Toast[]>([])
     showToast = $state(false)
-
-    GOOD_WORDS = [
-        "Nice",
-        "Awesome",
-        "Good",
-        "Wowza",
-        "Yup",
-        "Wow",
-        "Cool",
-        "Sick",
-    ]
 
     addError = (content: string) => {
         this.toasts.push({
@@ -36,8 +26,7 @@ class Toaster {
         score: WordScore
         opponentName: string
     }) => {
-        const goodWord =
-            this.GOOD_WORDS[Math.floor(this.GOOD_WORDS.length * Math.random())]
+        const goodWord = pickToastWord(word)
 
         const content = [
             `${goodWord}! +${score.points}`,

@@ -12,6 +12,7 @@ import { parseAccountSettings, SYNCED_SETTINGS, type AccountSettings } from "$li
 import preferences from "$lib/Preferences.svelte"
 
 export const ACCOUNT_KEY = "account"
+const PLAYER_NAME_KEY = "playerName"
 const SIGNED_IN_COOKIE = "signed_in"
 const SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000
 const CHECKED_KEY = "accountChecked"
@@ -100,7 +101,11 @@ const requestAccount = async (): Promise<StoredAccount | null> => {
     const response = await fetch("/auth/me", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ playerId: previousPlayerId, settings: currentSettings() }),
+        body: JSON.stringify({
+            playerId: previousPlayerId,
+            settings: currentSettings(),
+            name: localStorage.getItem(PLAYER_NAME_KEY),
+        }),
     })
 
     if (response.status === 401) {
@@ -125,6 +130,7 @@ const requestAccount = async (): Promise<StoredAccount | null> => {
 
     const stored: StoredAccount = { ...account, settings, syncedAt: Date.now() }
     writeStoredAccount(stored)
+    if (account.name) localStorage.setItem(PLAYER_NAME_KEY, account.name)
     return stored
 }
 
@@ -146,6 +152,21 @@ export const hydrateAccount = async (serverHasAccount = false): Promise<StoredAc
         return syncAccount()
     }
     return stored
+}
+
+export const saveAccountName = async (name: string | null): Promise<string | null | undefined> => {
+    const response = await fetch("/auth/account", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+    })
+    if (!response.ok) return undefined
+    const body = (await response.json()) as { name: string | null }
+    const stored = getStoredAccount()
+    if (stored) writeStoredAccount({ ...stored, name: body.name })
+    if (body.name) localStorage.setItem(PLAYER_NAME_KEY, body.name)
+    else localStorage.removeItem(PLAYER_NAME_KEY)
+    return body.name
 }
 
 export const setMarketingOptIn = async (marketingOptIn: boolean): Promise<boolean> => {

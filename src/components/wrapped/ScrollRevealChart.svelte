@@ -27,7 +27,7 @@
 </script>
 
 <div
-    class="flex gap-1 w-full h-48 mt-4"
+    class="chart"
     role="img"
     aria-label={bars.map((bar) => `${bar.name} ${Math.floor(bar.score)}`).join(", ")}
     style="--total: {total};"
@@ -35,13 +35,13 @@
 >
     {#each bars as bar, index (bar.name)}
         {@const ratio = bar.score / topScore}
-        <div class="flex flex-col w-full min-w-0 justify-end text-sm text-center relative">
+        <div class="column">
             <div
-                class="label appear text-center w-full text-surface absolute"
+                class="label appear"
                 class:move={ratio < 0.35}
                 style="--bar-start: {index * STEP_MS};"
             >
-                <p class="truncate px-1">{bar.name}</p>
+                <p class="name">{bar.name}</p>
                 <p>{Math.floor(bar.score)}</p>
             </div>
             <div
@@ -54,31 +54,57 @@
 </div>
 
 <style>
+    .chart {
+        display: flex;
+        gap: var(--space-1);
+        inline-size: 100%;
+        block-size: 12rem;
+        margin-block-start: var(--space-4);
+    }
+
+    .column {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        inline-size: 100%;
+        min-inline-size: 0;
+        font-size: var(--text-sm);
+        text-align: center;
+    }
+
+    .label {
+        position: absolute;
+        inline-size: 100%;
+        padding-block-end: var(--space-1);
+        color: var(--color-surface);
+        text-align: center;
+    }
+
+    .name {
+        overflow: hidden;
+        padding-inline: var(--space-1);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     .move {
         position: unset;
         color: var(--color-foreground);
     }
 
-    .label {
-        padding-bottom: 0.25rem;
-    }
-
-    .label p {
-        padding-bottom: 0;
-    }
-
     .bar {
         background-color: var(--color-foreground);
-    }
 
-    .bar.player {
-        background-color: var(--color-muted);
+        &.player {
+            background-color: var(--color-muted);
+        }
     }
 
     .appear,
     .rise {
-        animation-duration: 500ms;
-        animation-timing-function: ease-out;
+        animation-duration: var(--duration-slow);
+        animation-timing-function: var(--ease-out);
         animation-fill-mode: both;
         animation-play-state: paused;
         animation-delay: calc(

@@ -17,7 +17,7 @@
     const total = $derived(ROW_STEP_MS * Math.max(0, rows.length - 1) + ROW_MS)
 </script>
 
-<table class="w-full text-sm" style="--total: {total};" {@attach scrub}>
+<table style="--total: {total};" {@attach scrub}>
     <thead>
         <tr>
             {#if ranked}
@@ -43,20 +43,25 @@
 </table>
 
 <style>
+    table {
+        inline-size: 100%;
+        font-size: var(--text-sm);
+    }
+
     th,
     td {
-        padding: 0.25em 0.5em 0.25em 0;
-        text-align: left;
+        padding: var(--space-1) var(--space-2) var(--space-1) 0;
+        text-align: start;
         vertical-align: top;
     }
 
     th:nth-child(n + 3),
     td:nth-child(n + 3) {
-        text-align: right;
+        text-align: end;
     }
 
     tbody tr {
-        animation: appear 500ms ease-out both paused;
+        animation: appear var(--duration-slow) var(--ease-out) both paused;
         animation-delay: calc(-1ms * clamp(0, var(--p) * var(--total) - var(--start), 499));
     }
 

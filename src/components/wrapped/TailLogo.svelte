@@ -229,7 +229,7 @@
     }
 
     .wordmark text {
-        font-family: var(--default-font-family);
+        font-family: var(--font-body);
         font-size: 165px;
         fill: var(--color-foreground);
         stroke: var(--color-surface);
@@ -243,7 +243,7 @@
     }
 
     .wordmark.drawn text {
-        animation: letter-in 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        animation: letter-in 350ms var(--ease-spring) both;
     }
 
     @keyframes letter-in {

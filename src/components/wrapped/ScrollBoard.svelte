@@ -81,8 +81,8 @@
 
 <style>
     .board {
-        width: min(100%, 500px);
-        margin: 0 auto;
+        inline-size: min(100%, 31.25rem);
+        margin-inline: auto;
         display: block;
         user-select: none;
     }

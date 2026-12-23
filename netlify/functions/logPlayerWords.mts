@@ -36,6 +36,7 @@ export default async function logPlayerWords(req: Request, context: Context) {
                     mode: play.mode,
                     recorded: play.recorded,
                     average: await dailyAverage(body.dateKey as string),
+                    country: context.geo?.country?.code ?? null,
                 },
                 { status: 201 }
             )

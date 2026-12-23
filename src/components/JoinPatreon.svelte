@@ -3,7 +3,7 @@
 </script>
 
 <a
-    class="underline"
+    class="link"
     href="https://www.patreon.com/2722716/join"
     target="_blank"
     rel="noopener"
@@ -11,7 +11,7 @@
     Join on Patreon
 </a>
 {#if tier}
-    <span class="text-muted">
-        (<a class="underline" href="/auth/login">already subscribed?</a>)
+    <span class="muted">
+        (<a class="link" href="/auth/login">already subscribed?</a>)
     </span>
 {/if}

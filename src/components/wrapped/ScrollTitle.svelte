@@ -51,13 +51,14 @@
     .floating-title {
         position: relative;
         container-type: inline-size;
-        margin-top: 40vh;
+        margin-block-start: 40vh;
         text-align: center;
         user-select: none;
     }
 
     .headline {
-        font-family: var(--default-font-family);
+        font-family: var(--font-body);
+        font-weight: normal;
         font-size: min(5.5rem, 15cqw, calc(96cqw / (var(--longest) * 0.64)));
         line-height: 1.1;
         color: var(--color-foreground);
@@ -72,18 +73,18 @@
 
     .letter {
         display: inline-block;
-        animation: letter-in 350ms cubic-bezier(0.34, 1.56, 0.64, 1) paused both;
+        animation: letter-in 350ms var(--ease-spring) paused both;
         animation-delay: calc(-1ms * clamp(0, var(--p) * var(--total) - var(--start), 349));
     }
 
     .detail {
-        margin-top: 0.75rem;
+        margin-block-start: var(--space-3);
         font-size: clamp(1.1rem, 3.5cqw, 1.5rem);
         line-height: 1.4;
         color: var(--color-foreground);
         -webkit-text-stroke: 0.28em var(--color-surface);
         paint-order: stroke fill;
-        animation: detail-in 350ms ease-out paused both;
+        animation: detail-in 350ms var(--ease-out) paused both;
         animation-delay: calc(-1ms * clamp(0, var(--p) * var(--total) - var(--start), 349));
     }
 

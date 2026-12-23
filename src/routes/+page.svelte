@@ -27,7 +27,7 @@
 </svelte:head>
 
 <svg
-    class="max-w-3xl mx-auto mt-4"
+    class="signature"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="-6 -6 716 288"
     width="100%"
@@ -44,17 +44,17 @@
     /></svg
 >
 
-<div class="text-foreground max-w-4xl mx-auto px-4">
-    <h1 class="px-2">
+<div class="page">
+    <h1 class="title">
         <span> Beat </span>
         <span> Me </span>
         <span> at </span>
         <span> Boggle </span>
     </h1>
 
-    <main class="border">
-        <div class="p-4 *>py-2">
-            <h2 class="font-bold">My name is Ava and I like Boggle</h2>
+    <main class="intro">
+        <div class="intro-text">
+            <h2>My name is Ava and I like Boggle</h2>
             <p>So much so, I decided to make this online version.</p>
             <p>
                 Every day, I play a game of Boggle. The next day, you try and
@@ -66,76 +66,103 @@
                 me.
             </p>
         </div>
-        <div class="w-full bg-foreground grid grid-cols-2 text-surface gap-2">
-            <a class="text-center" href="/play"> Play Today's Game! </a>
-            <a class="bg-surface text-foreground w-full text-center border border-b-0" href="/wrapped">Boggle Wrapped 2026 </a>
-        </div>
-        <div class="w-full  flex justify-center">
+        <div class="choice-bar">
+            <a href="/play"> Play Today's Game! </a>
+            <a href="/wrapped">Boggle Wrapped 2026 </a>
         </div>
     </main>
 
-    <aside class="border p-4 my-4">
-        <ul
-            class="flex gap-2 md:gap-6 flex-wrap justify-between sm:justify-start"
-        >
+    <aside class="panel">
+        <ul class="cluster primary-links">
             <li>
-                <a class="underline" href="/stats"> stats </a>
+                <a class="link" href="/stats"> stats </a>
             </li>
             <li>
-                <a class="underline" href="/settings"> settings </a>
+                <a class="link" href="/settings"> settings </a>
             </li>
             <li>
-                <a class="underline" href="/account"> account </a>
+                <a class="link" href="/account"> account </a>
             </li>
 
             <li>
-                <a class="underline" href="/archive"> archive </a>
+                <a class="link" href="/archive"> archive </a>
             </li>
             <li>
-                <a class="underline" href="/practice"> practice </a>
+                <a class="link" href="/practice"> practice </a>
             </li>
         </ul>
     </aside>
 
-    <aside class="border p-4 my-4">
-        <ul class="flex gap-3 gap-y-4 flex-wrap justify-between">
+    <aside class="panel">
+        <ul class="cluster secondary-links">
             <li>
-                <a class="underline" href="/howtoplay"> how to play</a>
+                <a class="link" href="/howtoplay"> how to play</a>
             </li>
             <li>
-                <a class="underline" href="/about"> about </a>
+                <a class="link" href="/about"> about </a>
             </li>
             <li>
-                <a class="underline" href="/about/words">
+                <a class="link" href="/about/words">
                     about the dictionary
                 </a>
             </li>
             <li>
-                <a class="underline" href="/about/boards"> about the boards </a>
+                <a class="link" href="/about/boards"> about the boards </a>
             </li>
             <li>
-                <a class="underline" href="/checker"> word checker </a>
+                <a class="link" href="/checker"> word checker </a>
             </li>
             <li>
-                <a class="underline" href="/solver"> solver </a>
+                <a class="link" href="/solver"> solver </a>
             </li>
         </ul>
     </aside>
 </div>
 
 <style>
-    /*.new {
-        position: relative;
+    .signature {
+        max-inline-size: var(--measure-prose);
+        margin: var(--space-4) auto 0;
     }
 
-    .new::after {
-        content: "new!";
-        position: absolute;
-        font-size: xx-small;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -10px;
-    }*/
+    .page {
+        --page-margin: 0;
+    }
+
+    .title {
+        padding-inline: var(--space-2);
+        font-weight: normal;
+    }
+
+    .intro {
+        border: var(--border-width) solid var(--color-border);
+    }
+
+    .intro-text {
+        padding: var(--space-4);
+    }
+
+    aside {
+        margin-block: var(--space-4);
+    }
+
+    .primary-links {
+        --cluster-justify: space-between;
+        --cluster-space: var(--space-2);
+
+        @media (width >= 40rem) {
+            --cluster-justify: flex-start;
+        }
+
+        @media (width >= 48rem) {
+            --cluster-space: var(--space-5);
+        }
+    }
+
+    .secondary-links {
+        --cluster-justify: space-between;
+        --cluster-space: var(--space-4) var(--space-3);
+    }
 
     h1 span,
     main,
@@ -157,10 +184,7 @@
         animation-delay: 5s;
     }
 
-    main {
-        animation-delay: 0s;
-    }
-
+    main,
     aside {
         animation-delay: 0s;
     }

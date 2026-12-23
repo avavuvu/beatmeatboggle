@@ -4,9 +4,11 @@
     const {
         isEnabled,
         ondispatch,
+        onrotate,
     }: {
         isEnabled: boolean
         ondispatch: (action: InputAction) => void
+        onrotate: (turns: number) => void
     } = $props()
 
     const handleKeydown = (event: KeyboardEvent) => {
@@ -20,6 +22,12 @@
         }
 
         event.preventDefault()
+
+        if (action.type === "rotate") {
+            onrotate(action.turns)
+            return
+        }
+
         ondispatch(action)
     }
 </script>

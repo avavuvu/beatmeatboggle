@@ -1,5 +1,5 @@
 <script lang="ts">
-    import "./layout.css"
+    import "../styles/index.css"
     import { onMount } from "svelte"
     import { hydrateAccount } from "$lib/account"
     import { startSettingsSync } from "$lib/account/settingsSync.svelte"

@@ -22,7 +22,7 @@
     } = $props()
 </script>
 
-<ul class="flex flex-wrap gap-x-2 gap-y-3 h-min">
+<ul class="cluster">
     {#each words as word}
         {@const isSelected = selectedWord === word}
         {@const wordMarks = marks?.(word)}
@@ -47,12 +47,16 @@
 </ul>
 
 <style>
+    ul {
+        --cluster-space: var(--space-3) var(--space-2);
+        --cluster-align: baseline;
+        block-size: min-content;
+    }
+
     li {
         position: relative;
         display: flex;
-        interpolate-size: allow-keywords;
-        width: max-content;
-        transition: all 200ms ease;
+        inline-size: max-content;
     }
 
     .found {
@@ -67,10 +71,10 @@
 
     .label {
         position: absolute;
-        font-size: xx-small;
-        left: 50%;
+        inset-inline-start: 50%;
+        inset-block-end: -8px;
         transform: translateX(-50%);
-        bottom: -6px;
+        font-size: 0.625rem;
         white-space: nowrap;
         pointer-events: none;
         color: var(--color-foreground);

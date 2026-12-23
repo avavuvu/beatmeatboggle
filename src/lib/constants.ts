@@ -19,6 +19,8 @@ export const title = "Beat Me at Boggle"
 
 export const siteUrl = "https://beatmeatboggle.com"
 
+export const contactEmail = "hello@avavu.au"
+
 export const HARD_MODE_OFFER = {
     window: 7,
     minAttempts: 5,

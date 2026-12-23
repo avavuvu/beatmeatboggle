@@ -1,6 +1,5 @@
 <script lang="ts">
     import Head from "@/styling/Head.svelte"
-    import TextBlock from "@/styling/TextBlock.svelte"
     import Stats from "@/stats/Stats.svelte"
     import type { PageData } from "./$types"
     import { formatDateKey } from "$lib/dates"
@@ -12,6 +11,13 @@
 
 <Head title={`Stats for ${dateFormatted}`} />
 
-<TextBlock title={`Stats for ${dateFormatted}`}>
-    <Stats {data} />
-</TextBlock>
+<div class="page" data-width="prose">
+    <header class="page-header">
+        <h1>Stats for {dateFormatted}</h1>
+        <a href="/" class="link">Return Home</a>
+    </header>
+
+    <main class="panel">
+        <Stats {data} />
+    </main>
+</div>

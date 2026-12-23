@@ -21,6 +21,19 @@ export type GameSession = {
     match: Match
 }
 
+export const loadSavedPlay = (
+    session: Pick<GameSession, "saveKey" | "dateKey" | "challengedBy">,
+    load = loadGameState
+) => {
+    const saved = load(session.saveKey)
+    if (saved) return saved
+    if (session.challengedBy) {
+        const daily = load(session.dateKey)
+        if (daily?.gameOver) return daily
+    }
+    return null
+}
+
 export const createGameSession = ({
     dateKey,
     playerState,
@@ -43,7 +56,10 @@ export const createGameSession = ({
         ? `${dateKey}_challenge_${challengedBy}`
         : dateKey
 
-    const saved = playerState === "ava" ? null : loadGameState(saveKey)
+    const saved =
+        playerState === "ava"
+            ? null
+            : loadSavedPlay({ saveKey, dateKey, challengedBy })
     const startsInHardMode =
         playerState !== "ava" &&
         (saved ? saved.hardMode === true : preferences.settings.hardMode.value)

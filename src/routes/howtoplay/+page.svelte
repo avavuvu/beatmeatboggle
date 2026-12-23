@@ -36,8 +36,6 @@
         which I <a href="/about/words">discussed here</a>.
     </p>
 
-    <br />
-
     <h2>Winning Strategies</h2>
 
     <p>
@@ -45,7 +43,7 @@
         heuristics that I personally use when playing every day.
     </p>
 
-    <section class="ml-4">
+    <section>
         <h3>Don't stop a chain after you find a word</h3>
         <p>
             If you find a short word like RAVE, don't just stop and start again
@@ -82,12 +80,7 @@
 </TextBlock>
 
 <style>
-    h2,
-    h3 {
-        font-weight: bold;
-    }
-
-    section > p {
-        padding-bottom: 1em;
+    section {
+        margin-inline-start: var(--space-4);
     }
 </style>

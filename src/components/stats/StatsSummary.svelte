@@ -11,6 +11,7 @@
         getPercentile,
         getRank,
     } from "$lib/stats/calculations"
+    import StatsBoard from "@/stats/StatsBoard.svelte"
     import StatsHistogram from "@/stats/StatsHistogram.svelte"
 
     const {
@@ -60,74 +61,113 @@
     )
 </script>
 
-<p>
-    {dateFormatted} was a <strong>{weekday}</strong> board; a
-    <strong>{data.size}x{data.size}</strong>
-    grid using
-    <strong>
-        {#if dice === "classic"}
-            classic boggle dice generation
-        {:else if dice === "word"}
-            word-based generation
-        {:else}
-            other generation
-        {/if}
-    </strong>.
-</p>
+<section class="board-stage stack">
+    <div class="board">
+        <StatsBoard size={data.size} letters={data.letters} />
+    </div>
 
-{#if playerScore !== null}
-    <p>
-        You found {playerWordCount} words, achieving a score of {playerScore}.
-
-        {#if scoreDifference !== null}
-            {#if didWin}
-                You beat Ava by {scoreDifference} points.
+    <p class="caption">
+        {dateFormatted} was a <strong>{weekday}</strong> board; a
+        <strong>{data.size}x{data.size}</strong>
+        grid using
+        <strong>
+            {#if dice === "classic"}
+                classic boggle dice generation
+            {:else if dice === "word"}
+                word-based generation
             {:else}
-                You didn't beat Ava by {scoreDifference} points.
+                other generation
             {/if}
-        {/if}
+        </strong>.
     </p>
+</section>
 
-    {#if playerPercentile !== null && playerRank !== null}
-        <p>
-            You scored more than <strong
-                >{formatPercentage(playerPercentile)}</strong
-            >
-            of players, and placed <strong>#{playerRank}</strong>.
-        </p>
+<hr />
+
+<section class="scores stack">
+    {#if playerScore !== null}
+        <div class="player-summary flow">
+            <p>
+                You found <strong>{playerWordCount}</strong> words, achieving a
+                score of <strong>{playerScore}</strong>.
+                {#if scoreDifference !== null}
+                    {#if didWin}
+                        You beat Ava by {scoreDifference} points.
+                    {:else}
+                        You didn't beat Ava by {scoreDifference} points.
+                    {/if}
+                {/if}
+            </p>
+            {#if playerPercentile !== null && playerRank !== null}
+                <p>
+                    You scored more than
+                    <strong>{formatPercentage(playerPercentile)}</strong>
+                    of players, and placed
+                    <strong>#{playerRank}</strong>.
+                </p>
+            {/if}
+        </div>
     {/if}
-{/if}
 
-{#if averageScore !== null}
-    <p>
-        The average score was <strong>{Math.round(averageScore)} points</strong
-        >.
-    </p>
-{/if}
+    <StatsHistogram {distribution} {avasScore} {playerScore} {averageScore} />
 
-{#if topPlayer}
-    <p>
-        The best score was
-        {#if topPlayer.country}
-            a player from
-            <strong>
-                {formatCountry(topPlayer.country)}
-            </strong>,
-        {/if}
-        with <strong> {topPlayer.score} points</strong>, finding
-        <strong>{topPlayer.words} words</strong>.
-
+    <div class="flow">
         {#if averageScore !== null}
-            It was <strong>{Math.round(topPlayer.score - averageScore)}</strong> points
-            better than the average.
+            <p>
+                The average score was
+                <strong>{Math.round(averageScore)} points</strong>.
+            </p>
         {/if}
-    </p>
-{/if}
 
-{#if beatAvaPercentage !== null}
-    <p>
-        <strong>{formatPercentage(beatAvaPercentage)}</strong> of players beat Ava.
-    </p>
-{/if}
+        {#if topPlayer}
+            <p>
+                The best score was
+                {#if topPlayer.country}
+                    a player from
+                    <strong>{formatCountry(topPlayer.country)}</strong>,
+                {/if}
+                with <strong>{topPlayer.score} points</strong>, finding
+                <strong>{topPlayer.words} words</strong>.
+                {#if averageScore !== null}
+                    It was
+                    <strong>{Math.round(topPlayer.score - averageScore)}</strong>
+                    points better than the average.
+                {/if}
+            </p>
+        {/if}
 
-<StatsHistogram {distribution} {avasScore} {playerScore} {averageScore} />
+        {#if beatAvaPercentage !== null}
+            <p>
+                <strong>{formatPercentage(beatAvaPercentage)}</strong> of
+                players beat Ava.
+            </p>
+        {/if}
+    </div>
+</section>
+
+<style>
+    .board-stage {
+        --stack-space: var(--space-5);
+        align-items: center;
+        padding-block: var(--space-4);
+    }
+
+    .board {
+        inline-size: min(100%, 22rem);
+    }
+
+    .caption {
+        text-align: center;
+    }
+
+    .scores {
+        --stack-space: var(--space-5);
+    }
+
+    .player-summary {
+        --flow-space: var(--space-2);
+        padding: var(--space-4);
+        background-color: var(--color-foreground);
+        color: var(--color-surface);
+    }
+</style>

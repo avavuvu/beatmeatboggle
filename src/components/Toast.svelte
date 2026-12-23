@@ -31,9 +31,9 @@
         class:word={type === "word"}
         class:error={type === "error"}
         transition:fade={{ duration: 100 }}
-        class="w-full h-full bg-surface border border-border text-foreground"
+        class="toast"
     >
-        <h1 class="text-center">
+        <h1>
             {content[0]}
         </h1>
         {#each content.slice(1) as line}
@@ -45,13 +45,40 @@
 {/if}
 
 <style>
-    .word > h1 {
-        font-size: xx-large;
-    }
+    .toast {
+        inline-size: 100%;
+        block-size: 100%;
+        padding: var(--space-2);
+        background-color: var(--color-surface);
+        color: var(--color-foreground);
 
-    .error {
-        background-color: var(--color-foreground);
-        color: var(--color-surface);
-        font-size: large;
+        & h1 {
+            font-weight: normal;
+            text-align: center;
+        }
+
+        &.word > h1 {
+            font-size: var(--text-xl);
+        }
+
+        &.error {
+            background-color: var(--color-foreground);
+            color: var(--color-surface);
+            font-size: var(--text-lg);
+        }
+
+        @media (width <= 37.5rem) {
+            &.word > h1 {
+                font-size: var(--text-lg);
+            }
+
+            &.word > p {
+                font-size: var(--text-sm);
+            }
+
+            &.error {
+                font-size: var(--text-base);
+            }
+        }
     }
 </style>

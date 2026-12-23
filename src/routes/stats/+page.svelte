@@ -1,6 +1,5 @@
 <script lang="ts">
     import Head from "@/styling/Head.svelte"
-    import TextBlock from "@/styling/TextBlock.svelte"
     import Stats from "@/stats/Stats.svelte"
     import type { PageData } from "./$types"
     import { page } from "$app/state"
@@ -12,10 +11,18 @@
 
 <Head title="Yesterday's Stats" />
 
-<TextBlock title="Yesterday's Stats">
-    {#if kickback}
-        <p>Only subscribers can access past stats.</p>
-    {/if}
+<div class="page" data-width="prose">
+    <header class="page-header">
+        <h1>Yesterday's Stats</h1>
+        <a href="/" class="link">Return Home</a>
+    </header>
 
-    <Stats {data} />
-</TextBlock>
+    <main class="panel stack">
+        {#if kickback}
+            <p>Only subscribers can access past stats.</p>
+            <hr />
+        {/if}
+
+        <Stats {data} />
+    </main>
+</div>

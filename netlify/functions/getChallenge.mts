@@ -1,6 +1,6 @@
 import type { Config, Context } from "@netlify/functions"
 import { db } from "../../db"
-import { playerWords } from "../../db/schema"
+import { accounts, playerWords } from "../../db/schema"
 import { and, desc, eq } from "drizzle-orm"
 import { decodeChallenge } from "../../src/lib/challenge/challengeToken"
 import { getOrCreateBoard } from "../../src/lib/server/board"
@@ -30,17 +30,24 @@ export default async function getChallenge(req: Request, context: Context) {
         return Response.json({ error: "Board not available yet" }, { status: 404 })
     }
 
-    const [challenger] = await db
-        .select({ words: playerWords.words })
-        .from(playerWords)
-        .where(
-            and(
-                eq(playerWords.dateKey, dateKey),
-                eq(playerWords.playerId, playerId)
+    const [[challenger], [challengerAccount]] = await Promise.all([
+        db
+            .select({ words: playerWords.words })
+            .from(playerWords)
+            .where(
+                and(
+                    eq(playerWords.dateKey, dateKey),
+                    eq(playerWords.playerId, playerId)
+                )
             )
-        )
-        .orderBy(desc(playerWords.createdAt))
-        .limit(1)
+            .orderBy(desc(playerWords.createdAt))
+            .limit(1),
+        db
+            .select({ name: accounts.name })
+            .from(accounts)
+            .where(eq(accounts.playerId, playerId))
+            .limit(1),
+    ])
 
     if (!challenger) {
         return Response.json({ error: "Challenge not found" }, { status: 404 })
@@ -54,7 +61,7 @@ export default async function getChallenge(req: Request, context: Context) {
             date: dateKey,
             board: { size, letters, time, totalWords, seedWord, ladder: ladder ?? [] },
             opponentWords: challenger.words,
-            opponentName: name || "Your friend",
+            opponentName: challengerAccount?.name || name || "Your friend",
             challengedBy: playerId,
         },
         { status: 200 }

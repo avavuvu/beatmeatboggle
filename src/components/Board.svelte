@@ -1,6 +1,26 @@
+<script module lang="ts">
+    const getShownAngle = (element: SVGGElement) => {
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(element).transform)
+        return (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI
+    }
+
+    const getShortestTurn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180
+
+    const turnToNearestUpright = (element: SVGGElement, target: number) => {
+        const shown = getShownAngle(element)
+
+        element.style.transition = "none"
+        element.style.transform = `rotate(${shown}deg)`
+        element.getBoundingClientRect()
+        element.style.transition = ""
+        element.style.transform = `rotate(${shown + getShortestTurn(shown, target)}deg)`
+    }
+</script>
+
 <script lang="ts">
+    import type { Attachment } from "svelte/attachments"
     import Tile from "./Tile.svelte"
-    import { getCell, type Grid } from "$lib/board/grid"
+    import { getCell, rotateGrid, rotateIndex, type Grid } from "$lib/board/grid"
     import { createPointerInput } from "$lib/board/pointerInput"
 
     const {
@@ -13,6 +33,7 @@
         ontile,
         onslideend,
         highlightPath = null,
+        turns = 0,
     }: {
         canAnimate: boolean
         grid: Grid
@@ -23,12 +44,29 @@
         ontile: (index: number) => void
         onslideend: () => void
         highlightPath?: Array<number> | null
+        turns?: number
     } = $props()
 
+    const displayGrid = $derived(rotateGrid(grid, turns))
+
+    const boardRotation = $derived(turns * 90)
+
+    const keepUpright: Attachment<SVGGElement> = (element) => {
+        const target = -boardRotation
+
+        if (!element.style.transform) {
+            element.style.transform = `rotate(${target}deg)`
+            return
+        }
+
+        turnToNearestUpright(element, target)
+    }
+
+
     const pointer = createPointerInput({
-        getGrid: () => grid,
+        getGrid: () => displayGrid,
         isEnabled: () => isInteractive,
-        ontile: (index) => ontile(index),
+        ontile: (displayIndex) => ontile(rotateIndex(displayIndex, grid.size, -turns)),
         onslideend: () => onslideend(),
     })
 
@@ -45,6 +83,8 @@
     )
 
     const tileAnimationDuration = 200
+
+    const MAXIMUM_UPRIGHT_OFFSET = 150
 
     const cells = $derived.by(() => {
         let tileOrder = 0
@@ -72,6 +112,7 @@
                     index,
                     firstAnimationDelay,
                     secondAnimationDelay,
+                    uprightDelay: Math.random() * MAXIMUM_UPRIGHT_OFFSET,
                 },
             ]
         })
@@ -118,73 +159,103 @@
     onpointerup={releaseCapture}
     onpointercancel={releaseCapture}
 >
-    {#each cells as { x, y, letter, index, firstAnimationDelay, secondAnimationDelay }}
-        <!-- svelte-ignore attribute_global_event_reference -->
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <g
-            transform={`translate(${x}, ${y})`}
-            style="--board-delay: {secondAnimationDelay}ms;"
-            class:can-animate={canAnimate}
-        >
+    <g class="board-turn" style="transform: rotate({boardRotation}deg);">
+        {#each cells as { x, y, letter, index, firstAnimationDelay, secondAnimationDelay, uprightDelay } (index)}
+            <!-- svelte-ignore attribute_global_event_reference -->
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <!-- svelte-ignore a11y_click_events_have_key_events -->
             <g
-                style="--r: {Math.random() * 72 -
-                    36}deg; --tile-delay: {firstAnimationDelay}ms;"
+                transform={`translate(${x}, ${y})`}
+                style="--board-delay: {secondAnimationDelay}ms;"
+                class:can-animate={canAnimate}
             >
-                <Tile char={letter} selected={path.includes(index)} />
-            </g>
-        </g>
-    {/each}
-
-    {#key highlightPath}
-        {#each highlightPath ?? [] as position, order}
-            {@const { x, y } = getCell(position, grid.size)}
-            <g transform={`translate(${x}, ${y})`}>
-                <g class="path-tile" style="--order: {order};">
-                    <Tile
-                        char={(grid.letters[position] ?? "").toUpperCase()}
-                        selected
-                    />
+                <g
+                    style="--r: {Math.random() * 72 -
+                        36}deg; --tile-delay: {firstAnimationDelay}ms;"
+                >
+                    <g
+                        class="tile-upright"
+                        style:--upright-delay="{uprightDelay}ms"
+                        {@attach keepUpright}
+                    >
+                        <Tile char={letter} selected={path.includes(index)} />
+                    </g>
                 </g>
             </g>
         {/each}
 
-        {#if line.length > 0}
-            {@const end = line.at(-1)!}
-            <circle
-                class="draw-pointer"
-                class:fade-in={highlightPath !== null}
-                style="--order: {line.length - 1};"
-                cx={end.x}
-                cy={end.y}
-                r="0.1"
-            >
-            </circle>
-        {/if}
+        {#key highlightPath}
+            {#each highlightPath ?? [] as position, order}
+                {@const { x, y } = getCell(position, grid.size)}
+                <g transform={`translate(${x}, ${y})`}>
+                    <g class="path-tile" style="--order: {order};">
+                        <g
+                            class="tile-upright"
+                            style:--upright-delay="{Math.random() * MAXIMUM_UPRIGHT_OFFSET}ms"
+                            {@attach keepUpright}
+                        >
+                            <Tile
+                                char={(grid.letters[position] ?? "").toUpperCase()}
+                                selected
+                            />
+                        </g>
+                    </g>
+                </g>
+            {/each}
 
-        {#each lineWindows as [{ x: x1, y: y1 }, { x: x2, y: y2 }], segment}
-            <line
-                class="draw-line"
-                class:drawing={highlightPath !== null}
-                style="--order: {segment};"
-                pathLength="1"
-                stroke-width="0.002rem"
-                {x1}
-                {y1}
-                {x2}
-                {y2}
-            >
-            </line>
-        {/each}
-    {/key}
+            {#if line.length > 0}
+                {@const end = line.at(-1)!}
+                <circle
+                    class="draw-pointer"
+                    class:fade-in={highlightPath !== null}
+                    style="--order: {line.length - 1};"
+                    cx={end.x}
+                    cy={end.y}
+                    r="0.1"
+                >
+                </circle>
+            {/if}
+
+            {#each lineWindows as [{ x: x1, y: y1 }, { x: x2, y: y2 }], segment}
+                <line
+                    class="draw-line"
+                    class:drawing={highlightPath !== null}
+                    style="--order: {segment};"
+                    pathLength="1"
+                    stroke-width="0.002rem"
+                    {x1}
+                    {y1}
+                    {x2}
+                    {y2}
+                >
+                </line>
+            {/each}
+        {/key}
+    </g>
 </svg>
 
 <style>
     svg {
         --path-step: 75ms;
         touch-action: none;
-        width: 100%;
-        height: 100%;
+        inline-size: 100%;
+        block-size: 100%;
+
+        &.game-over {
+            opacity: 0.4;
+            pointer-events: none;
+            transition: opacity var(--duration-slow) ease;
+
+            &.showing-path {
+                opacity: 1;
+            }
+        }
+
+        &.paused {
+            filter: blur(24px);
+            pointer-events: none;
+            transition: filter 300ms ease;
+        }
     }
 
     .draw-pointer {
@@ -223,6 +294,19 @@
         pointer-events: none;
     }
 
+    .board-turn {
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transition: transform 300ms ease;
+    }
+
+    .tile-upright {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+        transition: transform var(--duration-slow) var(--ease-spring)
+            calc(250ms + var(--upright-delay, 0ms));
+    }
+
     g {
         cursor: pointer;
         user-select: none;
@@ -241,7 +325,7 @@
 
     g.can-animate > g {
         opacity: 0;
-        animation: tile-fade-in 350ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation: tile-fade-in 350ms var(--ease-spring) forwards;
         transform-origin: center;
         transform-box: fill-box;
         animation-delay: var(--tile-delay);
@@ -273,21 +357,5 @@
             opacity: 1;
             transform: rotate(0deg);
         }
-    }
-
-    svg.game-over {
-        opacity: 0.4;
-        pointer-events: none;
-        transition: opacity 0.5s ease;
-    }
-
-    svg.game-over.showing-path {
-        opacity: 1;
-    }
-
-    svg.paused {
-        filter: blur(24px);
-        pointer-events: none;
-        transition: filter 0.3s ease;
     }
 </style>

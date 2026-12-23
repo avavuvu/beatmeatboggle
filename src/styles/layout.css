@@ -1,0 +1,43 @@
+@layer layout {
+    .flow > * + * {
+        margin-block-start: var(--flow-space, 1em);
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--stack-space, var(--space-4));
+    }
+
+    .cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: var(--cluster-align, center);
+        justify-content: var(--cluster-justify, flex-start);
+        gap: var(--cluster-space, var(--space-4));
+    }
+
+    .center {
+        max-inline-size: var(--center-width, var(--measure-form));
+        margin-inline: auto;
+    }
+
+    .page {
+        max-inline-size: var(--page-width, var(--measure-page));
+        margin-block: var(--page-margin, var(--space-7));
+        margin-inline: auto;
+        padding-inline: var(--space-4);
+
+        &[data-width="narrow"] {
+            --page-width: var(--measure-narrow);
+        }
+
+        &[data-width="form"] {
+            --page-width: var(--measure-form);
+        }
+
+        &[data-width="prose"] {
+            --page-width: var(--measure-prose);
+        }
+    }
+}

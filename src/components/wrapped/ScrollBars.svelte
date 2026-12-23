@@ -17,7 +17,7 @@
 
 <figure>
     <div
-        class="bars flex gap-1 w-full h-48"
+        class="bars"
         class:has-axis={axis.length > 0}
         role="img"
         aria-label={label}
@@ -25,7 +25,7 @@
         {@attach scrub}
     >
         {#each values as value, index}
-            <div class="flex flex-col w-full h-full justify-end">
+            <div class="column">
                 <div
                     class="bar"
                     style="--height: {(value / top) * 100}%; --bar-start: {START_MS + index * STEP_MS};"
@@ -43,13 +43,28 @@
 </figure>
 
 <style>
-    .bars.has-axis {
-        border-bottom: 1px solid var(--color-muted);
+    .bars {
+        display: flex;
+        gap: var(--space-1);
+        inline-size: 100%;
+        block-size: 12rem;
+
+        &.has-axis {
+            border-block-end: var(--border-width) solid var(--color-muted);
+        }
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        inline-size: 100%;
+        block-size: 100%;
     }
 
     .bar {
         background-color: var(--color-foreground);
-        animation: bar-grow 500ms ease-out paused both;
+        animation: bar-grow var(--duration-slow) var(--ease-out) paused both;
         animation-delay: calc(
             -1ms * clamp(0, var(--p) * var(--total) - var(--bar-start), 499)
         );
@@ -58,8 +73,8 @@
     .axis {
         display: flex;
         justify-content: space-between;
-        margin-top: 0.25rem;
-        font-size: 0.75rem;
+        margin-block-start: var(--space-1);
+        font-size: var(--text-xs);
         color: var(--color-muted);
     }
 

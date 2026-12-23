@@ -98,7 +98,7 @@
 
     pre {
         margin: 0;
-        font-family: var(--default-font-family);
+        font-family: var(--font-body);
         font-size: calc(100cqw / var(--columns) / 0.62);
         line-height: 1.24;
         color: var(--color-muted);
