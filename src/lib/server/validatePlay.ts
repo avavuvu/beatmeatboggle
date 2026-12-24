@@ -72,7 +72,7 @@ export const validatePlay = (
                 )
             ),
         ],
-        fairFight: fairFight === true,
+        fairFight: hardMode || fairFight === true,
         hardMode,
         playerId: typeof playerId === "string" ? playerId : null,
         challengedBy: typeof challengedBy === "string" ? challengedBy : null,

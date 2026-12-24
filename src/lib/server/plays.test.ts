@@ -22,7 +22,7 @@ describe("validatePlay", () => {
         expect(play.mode).toBe("daily")
     })
 
-    it("drops three letter words in hard mode", () => {
+    it("drops three letter words and forces fair fight in hard mode", () => {
         const play = validatePlay(
             { ...ok, words: ["tea", "team", "steam"], hardMode: true },
             today,
@@ -30,7 +30,10 @@ describe("validatePlay", () => {
         )
         expect(play.words).toEqual(["team", "steam"])
         expect(play.hardMode).toBe(true)
-        expect(validatePlay(ok, today, board).hardMode).toBe(false)
+        expect(play.fairFight).toBe(true)
+        const standard = validatePlay(ok, today, board)
+        expect(standard.hardMode).toBe(false)
+        expect(standard.fairFight).toBe(false)
     })
 
     it("classifies archive and challenge plays", () => {

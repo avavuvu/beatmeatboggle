@@ -180,12 +180,17 @@ export const reduce = (rules: Rules, state: TimedState, action: Action): Step =>
 
 export const createSavedGame = (
     state: TimedState,
-    extras: { average: number | undefined, isCached: boolean }
+    extras: {
+        average: number | undefined
+        hardModeAverage?: boolean
+        isCached: boolean
+    }
 ): SavedGameState => ({
     foundWords: Array.from(state.found),
     secondsLeft: state.secondsLeft,
     gameOver: state.status === "gameOver",
     average: extras.average,
     hardMode: state.isHardMode,
+    ...(extras.hardModeAverage ? { hardModeAverage: true } : {}),
     ...(extras.isCached ? { cached: true } : {}),
 })

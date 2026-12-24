@@ -30,10 +30,10 @@
         align-items: center;
         min-block-size: 100dvh;
         padding-block: var(--space-7);
-        padding-inline: var(--space-4);
     }
 
     .tool-column {
-        inline-size: min(100%, var(--measure-form));
+        inline-size: min(100%, var(--measure-page));
+        padding-inline: var(--space-4);
     }
 </style>

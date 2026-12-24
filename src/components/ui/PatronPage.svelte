@@ -9,7 +9,6 @@
         title,
         tier,
         fullName,
-        thumbUrl,
         kickback,
         featureAction,
         featureNoun,
@@ -18,7 +17,6 @@
         title: string
         tier: PatronTier | null
         fullName: string | null
-        thumbUrl: string | null
         kickback: boolean
         featureAction: string
         featureNoun: string
@@ -46,15 +44,7 @@
 
     <div class="stack">
         {#if fullName}
-            <div class="greeting">
-                <p>Hi {fullName}!</p>
-                {#if thumbUrl}
-                    <img
-                        src={thumbUrl}
-                        alt="{fullName}'s profile picture"
-                    />
-                {/if}
-            </div>
+            <p class="greeting">Hi {fullName}!</p>
         {/if}
 
         {#if kickback || tier !== "paid"}
@@ -64,7 +54,7 @@
                     <p><JoinPatreon {tier} /></p>
                 {:else if tier === "free"}
                     <p>
-                        You're connected but not yet a member.
+                        {featureNoun} are available to Patreon supporters.
                         <JoinPatreon {tier} /> to {featureAction}.
                     </p>
                 {:else if !tier}
@@ -74,7 +64,8 @@
                         would mean a lot.
                     </p>
                     <p>
-                        <a class="link" href="/auth/login">Connect with Patreon</a>
+                        <JoinPatreon {tier} /> or
+                        <a class="link" href="/auth/login">connect with Patreon</a>.
                     </p>
                 {/if}
             </div>
@@ -88,20 +79,7 @@
 
 <style>
     .greeting {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: var(--space-4);
-
-        & p {
-            font-weight: bold;
-        }
-
-        & img {
-            block-size: var(--space-8);
-            border: var(--border-width) solid var(--color-border);
-            padding: var(--space-2);
-        }
+        font-weight: bold;
     }
 
     .locked {

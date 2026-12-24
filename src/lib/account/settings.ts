@@ -12,5 +12,6 @@ export const parseAccountSettings = (value: unknown): AccountSettings | null => 
         if (typeof record[key] !== "boolean") return null
         settings[key] = record[key]
     }
+    if (settings.hardMode) settings.fairFight = true
     return settings
 }

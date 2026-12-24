@@ -40,7 +40,15 @@ export default async function getMyPlay(req: Request) {
         return Response.json({ play: null }, { headers: NO_STORE })
     }
 
-    return Response.json({ play, average: await dailyAverage(dateKey) }, { headers: NO_STORE })
+    const { average, hardModeAverage } = await dailyAverage(
+        dateKey,
+        play.hardMode
+    )
+
+    return Response.json(
+        { play, average, hardModeAverage },
+        { headers: NO_STORE }
+    )
 }
 
 export const config: Config = {

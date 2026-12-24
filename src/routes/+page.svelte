@@ -127,6 +127,7 @@
 
     .page {
         --page-margin: 0;
+        --page-width: 56rem;
     }
 
     .title {

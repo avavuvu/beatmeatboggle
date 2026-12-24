@@ -13,6 +13,8 @@ export type Setting = {
 
 export type SettingKey = "fairFight" | "hardMode" | "extraTime" | "darkMode"
 
+export type Difficulty = "standard" | "fairFight" | "hard"
+
 class Preferences {
     settings: Record<SettingKey, Setting> = $state({
         hardMode: {
@@ -52,6 +54,17 @@ class Preferences {
         },
     })
 
+    get difficulty(): Difficulty {
+        if (this.settings.hardMode.value) return "hard"
+        if (this.settings.fairFight.value) return "fairFight"
+        return "standard"
+    }
+
+    set difficulty(level: Difficulty) {
+        this.settings.hardMode.value = level === "hard"
+        this.settings.fairFight.value = level !== "standard"
+    }
+
     constructor() {
         if (!browser) return
 
@@ -64,13 +77,20 @@ class Preferences {
                         this.settings[key].value = parsed[key] as boolean
                     }
                 }
-            } catch {
-                // ignore malformed storage
-            }
+                if (this.settings.hardMode.value) {
+                    this.settings.fairFight.value = true
+                }
+            } catch {}
         }
 
         $effect.root(() => {
             $effect(() => {
+                if (
+                    this.settings.hardMode.value &&
+                    !this.settings.fairFight.value
+                ) {
+                    this.settings.fairFight.value = true
+                }
                 const persisted: Record<string, boolean> = {}
                 for (const [key, setting] of Object.entries(
                     this.settings

@@ -25,6 +25,7 @@
 
     let playerScore = $state<number | null>(null)
     let foundWords = $state<string[] | null>(null)
+    let playerHardMode = $state(false)
     let inspectedWord = $state<WordStat | null>(null)
 
     const playerWordSet = $derived(foundWords ? new Set(foundWords) : null)
@@ -89,6 +90,7 @@
 
         playerScore = null
         foundWords = null
+        playerHardMode = false
 
         let cancelled = false
 
@@ -96,6 +98,7 @@
             if (cancelled || !saved?.gameOver || saved.foundWords.length === 0) return
 
             foundWords = saved.foundWords
+            playerHardMode = saved.hardMode === true
 
             loadDirtyWords().then(() => {
                 if (cancelled) return
@@ -104,7 +107,9 @@
                     words: saved.foundWords,
                     match: {
                         opponentWords: avasWords,
-                        fairFight: preferences.settings.fairFight.value,
+                        fairFight:
+                            saved.hardMode === true ||
+                            preferences.settings.fairFight.value,
                         seedWord: data.seedWord,
                         boardDate: data.dateKey,
                     },
@@ -154,22 +159,22 @@
 {/snippet}
 
 <div class="stats stack">
-    {#if data.previousHref || data.nextHref}
-        <nav class="day-nav" aria-label="Other days">
-            {#if data.previousHref}
-                <a href={data.previousHref} class="link">← Previous</a>
-            {/if}
-            {#if data.nextHref}
-                <a href={data.nextHref} class="link next">Next →</a>
-            {/if}
-        </nav>
-    {/if}
+    <section class="panel stack">
+        {#if data.previousHref || data.nextHref}
+            <nav class="day-nav" aria-label="Other days">
+                {#if data.previousHref}
+                    <a href={data.previousHref} class="link">← Previous</a>
+                {/if}
+                {#if data.nextHref}
+                    <a href={data.nextHref} class="link next">Next →</a>
+                {/if}
+            </nav>
+        {/if}
 
-    <StatsSummary {data} {playerScore} {playerWordCount} />
+        <StatsSummary {data} {playerScore} {playerWordCount} {playerHardMode} />
+    </section>
 
-    <hr />
-
-    <section class="stack">
+    <section class="panel stack">
         {#if seedWordStat}
             <p>
                 <strong class="lead">
@@ -221,61 +226,63 @@
         {/if}
     </section>
 
-    {#if foundWords}
-        <hr />
+    {#if foundWords || data.scores.avasWords}
+        <div class="panel stack">
+            {#if foundWords}
+                <section class="stack">
+                    {#if playerFoundPercentage !== null}
+                        <p>
+                            <strong>
+                                You found {formatPercentage(playerFoundPercentage)} of
+                                all possible words.
+                            </strong>
+                        </p>
+                    {/if}
 
-        <section class="stack">
-            {#if playerFoundPercentage !== null}
-                <p>
-                    <strong>
-                        You found {formatPercentage(playerFoundPercentage)} of
-                        all possible words.
-                    </strong>
-                </p>
+                    {#if playerRarestWord}
+                        <p>
+                            <strong class="lead">
+                                Your rarest word was {@render proseWord(playerRarestWord)}.
+                            </strong>
+                            Only {formatPercentage(playerRarestWord.percentage)} of
+                            players found it.
+                        </p>
+                    {/if}
+
+                    {#if playerMissedWords.length > 0}
+                        <div class="subsection stack">
+                            <h2>Common words you missed:</h2>
+                            {@render wordList(playerMissedWords)}
+                        </div>
+                    {/if}
+                </section>
             {/if}
 
-            {#if playerRarestWord}
-                <p>
-                    <strong class="lead">
-                        Your rarest word was {@render proseWord(playerRarestWord)}.
-                    </strong>
-                    Only {formatPercentage(playerRarestWord.percentage)} of
-                    players found it.
-                </p>
+            {#if foundWords && data.scores.avasWords}
+                <hr />
             {/if}
 
-            {#if playerMissedWords.length > 0}
-                <div class="subsection stack">
-                    <h2>Common words you missed:</h2>
-                    {@render wordList(playerMissedWords)}
-                </div>
+            {#if data.scores.avasWords}
+                <section class="stack">
+                    {#if avaRareWords.length > 0}
+                        <div class="subsection stack">
+                            <h2>Ava's rarest words:</h2>
+                            {@render wordList(avaRareWords)}
+                        </div>
+                    {/if}
+
+                    {#if avaMissedWords.length > 0}
+                        <div class="subsection stack">
+                            <h2>Common words Ava missed:</h2>
+                            {@render wordList(avaMissedWords)}
+                        </div>
+                    {/if}
+                </section>
             {/if}
-        </section>
+        </div>
     {/if}
 
-    {#if data.scores.avasWords}
-        <hr />
-
-        <section class="stack">
-            {#if avaRareWords.length > 0}
-                <div class="subsection stack">
-                    <h2>Ava's rarest words:</h2>
-                    {@render wordList(avaRareWords)}
-                </div>
-            {/if}
-
-            {#if avaMissedWords.length > 0}
-                <div class="subsection stack">
-                    <h2>Common words Ava missed:</h2>
-                    {@render wordList(avaMissedWords)}
-                </div>
-            {/if}
-        </section>
-    {/if}
-
-    <hr />
-
-    <section>
+    <section class="panel">
         <StatsWordTable
             words={data.words}
             playerWords={playerWordSet}
@@ -293,7 +300,7 @@
 
 <style>
     .stats {
-        --stack-space: var(--space-6);
+        --stack-space: var(--space-4);
     }
 
     .day-nav {

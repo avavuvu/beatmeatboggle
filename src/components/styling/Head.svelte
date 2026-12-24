@@ -15,7 +15,7 @@
     } = $props()
 
     const fullTitle = $derived(
-        title ? `${title} – ${siteTitle}` : `${siteTitle} – a daily word game`
+        title ? `${title} – ${siteTitle}` : `${siteTitle} – a daily word challenge`
     )
     const metaDescription = $derived(description ?? fallbackDescription)
     // query params (?scrabble, ?letters=…) produce duplicates of the same page

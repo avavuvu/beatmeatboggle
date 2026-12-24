@@ -51,7 +51,7 @@ export const fetchHardModeOffer = async (
 }
 
 export const acceptHardModeOffer = () => {
-    preferences.settings.hardMode.value = true
+    preferences.difficulty = "hard"
 }
 
 export const dismissHardModeOffer = (today: string) => {

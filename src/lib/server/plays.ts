@@ -27,9 +27,18 @@ export type RecordedPlay = {
     words: string[]
     score: number
     recorded: boolean
+    hardMode: boolean
 }
 
-export const dailyAverage = async (dateKey: string): Promise<number> => {
+export type DailyAverage = {
+    average: number
+    hardModeAverage: boolean
+}
+
+const queryDailyAverage = async (
+    dateKey: string,
+    onlyHardMode: boolean
+): Promise<number | null> => {
     const [{ average }] = await db
         .select({ average: avg(playerWords.score) })
         .from(playerWords)
@@ -37,10 +46,27 @@ export const dailyAverage = async (dateKey: string): Promise<number> => {
             and(
                 eq(playerWords.dateKey, dateKey),
                 eq(playerWords.mode, "daily"),
-                gte(playerWords.score, 0)
+                gte(playerWords.score, 0),
+                ...(onlyHardMode ? [eq(playerWords.hardMode, true)] : [])
             )
         )
-    return Number(average ?? 0)
+    return average === null ? null : Number(average)
+}
+
+export const dailyAverage = async (
+    dateKey: string,
+    hardMode = false
+): Promise<DailyAverage> => {
+    if (hardMode) {
+        const hardAverage = await queryDailyAverage(dateKey, true)
+        if (hardAverage !== null) {
+            return { average: hardAverage, hardModeAverage: true }
+        }
+    }
+    return {
+        average: (await queryDailyAverage(dateKey, false)) ?? 0,
+        hardModeAverage: false,
+    }
 }
 
 export const recentRecord = async (playerId: string): Promise<RecentRecord> => {
@@ -105,7 +131,7 @@ export const recordPlay = async (
     })
 
     if (words.length === 0 && playerId === null) {
-        return { mode, words, score, recorded: false }
+        return { mode, words, score, recorded: false, hardMode }
     }
 
     if (mode === "daily" && playerId !== null) {
@@ -121,7 +147,7 @@ export const recordPlay = async (
             )
             .limit(1)
         if (existing) {
-            return { mode, words, score, recorded: false }
+            return { mode, words, score, recorded: false, hardMode }
         }
     }
 
@@ -138,5 +164,5 @@ export const recordPlay = async (
         mode,
     })
 
-    return { mode, words, score, recorded: true }
+    return { mode, words, score, recorded: true, hardMode }
 }

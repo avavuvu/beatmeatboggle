@@ -23,6 +23,7 @@ class GameManager {
     #rules: Rules
     #state: TimedState = $state.raw(createInitialState(0))
     #averageGameScore: number | undefined = $state()
+    #hardModeAverage = $state(false)
     #country: string | null = $state(getSavedCountry())
     #timerHandle: ReturnType<typeof setInterval> | undefined = undefined
 
@@ -72,6 +73,10 @@ class GameManager {
         return this.#averageGameScore
     }
 
+    get isHardModeAverage(): boolean {
+        return this.#hardModeAverage
+    }
+
     get country(): string | null {
         return this.#country
     }
@@ -79,6 +84,11 @@ class GameManager {
     set averageGameScore(score: number) {
         this.#averageGameScore = score
         this.save()
+    }
+
+    enableHardMode = () => {
+        this.session.match.fairFight = true
+        this.dispatch({ type: "enable-hard-mode" })
     }
 
     dispatch = (action: Action) => {
@@ -162,12 +172,16 @@ class GameManager {
                 return
             }
 
-            const data: { average?: number; country?: string | null } =
-                await response.json()
+            const data: {
+                average?: number
+                hardModeAverage?: boolean
+                country?: string | null
+            } = await response.json()
             if (data.country) {
                 this.#country = data.country
                 saveCountry(data.country)
             }
+            this.#hardModeAverage = data.hardModeAverage === true
             this.averageGameScore = data.average ?? 0
         } catch {
             this.averageGameScore = 0
@@ -187,6 +201,7 @@ class GameManager {
             this.session.saveKey,
             createSavedGame(this.#state, {
                 average: this.#averageGameScore,
+                hardModeAverage: this.#hardModeAverage,
                 isCached: Boolean(getStoredAccount() || hasSignedInCookie()),
             })
         )
@@ -204,8 +219,13 @@ class GameManager {
 
         this.dispatch({ type: "restore", saved })
 
+        if (saved.hardMode) {
+            this.session.match.fairFight = true
+        }
+
         if (saved.average !== undefined) {
             this.#averageGameScore = saved.average
+            this.#hardModeAverage = saved.hardModeAverage === true
         }
 
         return true

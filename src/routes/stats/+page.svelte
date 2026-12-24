@@ -17,10 +17,11 @@
         <a href="/" class="link">Return Home</a>
     </header>
 
-    <main class="panel stack">
+    <main class="stack">
         {#if kickback}
-            <p>Only subscribers can access past stats.</p>
-            <hr />
+            <div class="panel">
+                <p>Only subscribers can access past stats.</p>
+            </div>
         {/if}
 
         <Stats {data} />

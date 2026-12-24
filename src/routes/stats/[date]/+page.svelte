@@ -17,7 +17,7 @@
         <a href="/" class="link">Return Home</a>
     </header>
 
-    <main class="panel">
+    <main>
         <Stats {data} />
     </main>
 </div>

@@ -7,6 +7,7 @@ const TIMEOUT_MS = 5000
 type MyPlayResponse = {
     play: { words: string[]; hardMode: boolean } | null
     average?: number
+    hardModeAverage?: boolean
 }
 
 export const restoreSavedPlay = async (dateKey: string): Promise<SavedGameState | null> => {
@@ -20,7 +21,8 @@ export const restoreSavedPlay = async (dateKey: string): Promise<SavedGameState 
         })
         if (!response.ok) return null
 
-        const { play, average }: MyPlayResponse = await response.json()
+        const { play, average, hardModeAverage }: MyPlayResponse =
+            await response.json()
         if (!play || loadGameState(dateKey)) return null
 
         const state: SavedGameState = {
@@ -28,6 +30,7 @@ export const restoreSavedPlay = async (dateKey: string): Promise<SavedGameState 
             secondsLeft: 0,
             gameOver: true,
             hardMode: play.hardMode,
+            ...(hardModeAverage ? { hardModeAverage: true } : {}),
             average,
             cached: true,
         }

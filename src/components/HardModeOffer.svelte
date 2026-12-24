@@ -21,7 +21,10 @@
         You are an exceptional Boggler. You've beaten me at Boggle {record.wins} of your last {record.attempts}
         attempts, would you like to enable hard mode?
     </p>
-    <p>In hard mode, only words with four or more letters are accepted.</p>
+    <p>
+        In hard mode, only words with four or more letters are accepted and
+        unique word bonuses are distributed fairly.
+    </p>
 
     {#snippet actions()}
         <button type="button" class="link" onclick={() => onanswer(false)}>

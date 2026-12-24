@@ -18,21 +18,30 @@
         data,
         playerScore,
         playerWordCount,
+        playerHardMode = false,
     }: {
         data: DayStats
         playerScore: number | null
         playerWordCount: number | null
+        playerHardMode?: boolean
     } = $props()
 
-    const { distribution, players, avasScore, topPlayer } = $derived(
-        data.scores
-    )
+    const { distribution, players, avasScore, topPlayer, hardModeAverage } =
+        $derived(data.scores)
 
     const dateFormatted = $derived(formatDateKey(data.dateKey))
     const weekday = $derived(WEEKDAYS[dateFromKey(data.dateKey).getUTCDay()])
     const dice = $derived(weekDayMap[weekday].dice)
 
-    const averageScore = $derived(getAverageScore(distribution, players))
+    const isHardModeAverage = $derived(
+        playerHardMode && hardModeAverage !== null
+    )
+    const overallAverageScore = $derived(
+        getAverageScore(distribution, players)
+    )
+    const averageScore = $derived(
+        isHardModeAverage ? hardModeAverage : overallAverageScore
+    )
 
     const scoreDifference = $derived(
         playerScore !== null && avasScore !== null
@@ -114,8 +123,13 @@
     <div class="flow">
         {#if averageScore !== null}
             <p>
-                The average score was
+                {#if isHardModeAverage}
+                    The average score for <em>Hard Mode</em> players was
+                    <strong>{Math.round(averageScore)} points</strong>.
+                {:else}
+                    The average score was
                 <strong>{Math.round(averageScore)} points</strong>.
+                {/if}
             </p>
         {/if}
 
@@ -128,9 +142,9 @@
                 {/if}
                 with <strong>{topPlayer.score} points</strong>, finding
                 <strong>{topPlayer.words} words</strong>.
-                {#if averageScore !== null}
+                {#if overallAverageScore !== null}
                     It was
-                    <strong>{Math.round(topPlayer.score - averageScore)}</strong>
+                    <strong>{Math.round(topPlayer.score - overallAverageScore)}</strong>
                     points better than the average.
                 {/if}
             </p>

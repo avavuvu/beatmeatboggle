@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, sql } from "drizzle-orm"
+import { and, asc, avg, desc, eq, gte, sql } from "drizzle-orm"
 import { db } from "../../../db"
 import { avasWords, boards, playerWords } from "../../../db/schema"
 import { scoreSolo } from "../game/scoring"
@@ -27,28 +27,35 @@ export const totalPlayers = (distribution: ScoreCount[]) =>
     distribution.reduce((total, { count }) => total + count, 0)
 
 export const getDayScores = async (dateKey: string): Promise<DayScores> => {
-    const [distribution, [ava], [board], [topPlayer]] = await Promise.all([
-        getScoreDistribution(dateKey),
-        db
-            .select({ words: avasWords.words })
-            .from(avasWords)
-            .where(eq(avasWords.dateKey, dateKey)),
-        db
-            .select({ seedWord: boards.seedWord })
-            .from(boards)
-            .where(eq(boards.dateKey, dateKey)),
-        db
-            .select({
-                score: playerWords.score,
-                words: sql<number>`jsonb_array_length(${playerWords.words})::int`,
-                country: playerWords.country,
-            })
-            .from(playerWords)
-            .where(scoredOnDay(dateKey))
-            .orderBy(desc(playerWords.score), asc(playerWords.createdAt))
-            .limit(1),
-        loadDirtyWordsFromDisk(),
-    ])
+    const [distribution, [ava], [board], [topPlayer], [hardModeAvg]] =
+        await Promise.all([
+            getScoreDistribution(dateKey),
+            db
+                .select({ words: avasWords.words })
+                .from(avasWords)
+                .where(eq(avasWords.dateKey, dateKey)),
+            db
+                .select({ seedWord: boards.seedWord })
+                .from(boards)
+                .where(eq(boards.dateKey, dateKey)),
+            db
+                .select({
+                    score: playerWords.score,
+                    words: sql<number>`jsonb_array_length(${playerWords.words})::int`,
+                    country: playerWords.country,
+                })
+                .from(playerWords)
+                .where(scoredOnDay(dateKey))
+                .orderBy(desc(playerWords.score), asc(playerWords.createdAt))
+                .limit(1),
+            db
+                .select({ average: avg(playerWords.score) })
+                .from(playerWords)
+                .where(
+                    and(scoredOnDay(dateKey), eq(playerWords.hardMode, true))
+                ),
+            loadDirtyWordsFromDisk(),
+        ])
 
     return {
         players: totalPlayers(distribution),
@@ -64,5 +71,9 @@ export const getDayScores = async (dateKey: string): Promise<DayScores> => {
             : null,
         avasWords: ava?.words ?? null,
         topPlayer: topPlayer ?? null,
+        hardModeAverage:
+            hardModeAvg?.average === null || hardModeAvg?.average === undefined
+                ? null
+                : Number(hardModeAvg.average),
     }
 }

@@ -12,6 +12,7 @@ export type DayScores = {
     avasScore: number | null
     avasWords: string[] | null
     topPlayer: { score: number; words: number; country: string | null } | null
+    hardModeAverage: number | null
 }
 
 export type DayStats = {

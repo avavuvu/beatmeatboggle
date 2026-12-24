@@ -81,7 +81,9 @@ export const createGameSession = ({
             seedWord,
             boardDate: isValidDateKey(dateKey) ? dateKey : null,
             fairFight:
-                challengedBy !== null || preferences.settings.fairFight.value,
+                challengedBy !== null ||
+                startsInHardMode ||
+                preferences.settings.fairFight.value,
         },
     }
 }

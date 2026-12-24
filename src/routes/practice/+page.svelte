@@ -13,7 +13,6 @@
         data: {
             tier: PatronTier | null
             fullName: string | null
-            thumbUrl: string | null
             error: string | null
         }
     } = $props()
@@ -31,7 +30,6 @@
     title="Practice"
     tier={data.tier}
     fullName={data.fullName}
-    thumbUrl={data.thumbUrl}
     {kickback}
     featureAction="play practice games"
     featureNoun="Practice games"

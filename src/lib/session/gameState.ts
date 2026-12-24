@@ -9,6 +9,7 @@ export type SavedGameState = {
     gameOver: boolean
     average?: number
     hardMode?: boolean
+    hardModeAverage?: boolean
     cached?: boolean
 }
 

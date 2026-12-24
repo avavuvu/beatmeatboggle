@@ -1,41 +1,51 @@
 import type { RequestEvent } from "@sveltejs/kit"
 import { db } from "../../../db"
-import { avasWords, playerWords } from "../../../db/schema"
-import { and, desc, eq, inArray } from "drizzle-orm"
-import { toISODateKey } from "$lib/constants"
+import { avasWords, boards, playerWords } from "../../../db/schema"
+import { and, asc, desc, eq, inArray, lte } from "drizzle-orm"
+import { getAllDateKeys } from "$lib/server/archive"
+import { getGameDateKey } from "$lib/server/gameDate"
+import { loadDirtyWordsFromDisk } from "$lib/server/dictionary"
+import { summariseHistory, type HistorySummary } from "$lib/server/record"
 
-let cachedDateKeys: string[] | null = null
-let cachedAt = 0
-
-async function getAllDateKeys(): Promise<string[]> {
-    const now = Date.now()
-    if (cachedDateKeys && now - cachedAt < 60 * 60 * 1000) {
-        return cachedDateKeys
-    }
+const getHistory = async (
+    playerId: string | undefined,
+    today: string
+): Promise<HistorySummary | null> => {
+    if (!playerId) return null
 
     const rows = await db
-        .select({ dateKey: avasWords.dateKey })
-        .from(avasWords)
-        .orderBy(desc(avasWords.dateKey))
-
-    cachedDateKeys = rows.map((r) => r.dateKey)
-    cachedAt = now
-
-    return cachedDateKeys
-}
-
-const getPlayedDates = async (playerId: string | undefined): Promise<string[]> => {
-    if (!playerId) return []
-    const rows = await db
-        .selectDistinct({ dateKey: playerWords.dateKey })
+        .selectDistinctOn([playerWords.dateKey], {
+            dateKey: playerWords.dateKey,
+            words: playerWords.words,
+            fairFight: playerWords.fairFight,
+            mode: playerWords.mode,
+            avasWords: avasWords.words,
+            seedWord: boards.seedWord,
+        })
         .from(playerWords)
+        .innerJoin(avasWords, eq(avasWords.dateKey, playerWords.dateKey))
+        .leftJoin(boards, eq(boards.dateKey, playerWords.dateKey))
         .where(
             and(
                 eq(playerWords.playerId, playerId),
-                inArray(playerWords.mode, ["daily", "archive"])
+                inArray(playerWords.mode, ["daily", "archive"]),
+                lte(playerWords.dateKey, today)
             )
         )
-    return rows.map((row) => row.dateKey)
+        .orderBy(
+            desc(playerWords.dateKey),
+            desc(playerWords.mode),
+            asc(playerWords.createdAt)
+        )
+
+    await loadDirtyWordsFromDisk()
+    return summariseHistory(
+        rows.map((row) => ({
+            ...row,
+            mode: row.mode === "archive" ? "archive" : "daily",
+        })),
+        today
+    )
 }
 
 export const load = async ({ locals, url }: RequestEvent) => {
@@ -43,25 +53,28 @@ export const load = async ({ locals, url }: RequestEvent) => {
     const account = locals.account
     const tier = account?.tier ?? locals.pendingTier
     const fullName = account?.name ?? null
-    const thumbUrl = null
-    const HOUR = 60 * 60 * 1000
-    const today = toISODateKey(new Date(Date.now() + 10 * HOUR))
-    const tomorrow = toISODateKey(new Date(Date.now() + 10 * HOUR + 24 * HOUR))
+    const today = getGameDateKey()
+    const currentMonthStart = `${today.slice(0, 7)}-01`
 
-    const [dateKeys, playedDates] = await Promise.all([
+    const [dateKeys, history] = await Promise.all([
         getAllDateKeys(),
-        getPlayedDates(account?.playerId),
+        getHistory(account?.playerId, today),
     ])
+
+    const pastMonths = new Set(
+        dateKeys
+            .filter((d) => d < currentMonthStart)
+            .map((d) => d.slice(0, 7))
+    )
 
     return {
         account,
         tier,
         fullName,
-        thumbUrl,
         error,
-        playedDates,
-        dates: dateKeys
-            .filter((d) => d !== today)
-            .filter((d) => d !== tomorrow),
+        today,
+        history,
+        dates: dateKeys.filter((d) => d >= currentMonthStart && d <= today),
+        pastMonthCount: pastMonths.size,
     }
 }

@@ -212,7 +212,7 @@
     const answerHardModeOffer = (enable: boolean) => {
         if (enable) {
             acceptHardModeOffer()
-            game.dispatch({ type: "enable-hard-mode" })
+            game.enableHardMode()
         } else {
             dismissHardModeOffer(session.dateKey)
         }
