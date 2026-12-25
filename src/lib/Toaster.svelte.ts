@@ -10,6 +10,13 @@ class Toaster {
     toasts = $state<Toast[]>([])
     showToast = $state(false)
 
+    addMessage = (content: Array<string>) => {
+        this.toasts.push({
+            content,
+            type: "word",
+        })
+    }
+
     addError = (content: string) => {
         this.toasts.push({
             content: [content],

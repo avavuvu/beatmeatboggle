@@ -1,0 +1,48 @@
+import type { Puzzle } from "./puzzle"
+
+export const SAMPLE_PUZZLE: Puzzle = {
+    id: "sample",
+    grid: {
+        size: 5,
+        letters: [null, "h", "e", "a", null, "s", "t", "r", "i", "n", "g", "a", "o", "l", "e", "n", "p", "d", "r", "e", "c", "t", null, "m", "a", null],
+    },
+    keyWord: "railroad",
+    targets: [
+        "area", "dare", "dash", "date", "drop", "gate", "hear", "heir", "hero", "liar", "line",
+        "load", "loan", "lord", "mere", "nail", "oath", "part", "past", "path", "pole", "port",
+        "rail", "rain", "rang", "rate", "riot", "road", "roar", "role", "sang", "star", "stop",
+        "tear", "told", "tore", "trap", "trio", "adopt", "adore", "arena", "dream", "earth",
+        "heart", "liner", "other", "paste", "roast", "stare", "stole", "store", "storm",
+        "strap", "their", "trail", "train", "trash", "gather", "heroin", "parole", "pastor",
+        "patrol", "shrine", "stolen", "strain", "earlier", "trailer", "trainer", "railroad",
+    ],
+    bonusWords: [
+        "aerator", "aerie", "ameliorate", "angst", "ardor", "aria", "ariel", "arts", "aster",
+        "asteria", "atop", "atria", "dags", "dang", "dart", "darts", "dasher", "dole", "dorm",
+        "dote", "doth", "dots", "dram", "earl", "earths", "emdash", "eras", "etoile", "gaol",
+        "gaoler", "garth", "gash", "gator", "gnarl", "gnarlier", "gnash", "gnat", "gnats",
+        "hearts", "heroine", "iota", "iotas", "irate", "leer", "liane", "lien", "lira", "liras",
+        "lire", "loath", "loathe", "loin", "lore", "loth", "lots", "mare", "marlin", "meld",
+        "merle", "merlin", "merlot", "merlots", "nags", "nerd", "oaths", "oats", "oiler",
+        "orate", "padre", "pang", "pangs", "pant", "para", "pare", "parlor", "parolee", "parts",
+        "pate", "pater", "paths", "pats", "pore", "ports", "potash", "pots", "rags", "ranee",
+        "rani", "rant", "rapt", "rash", "rats", "ream", "reel", "rein", "reline", "reload",
+        "retag", "retags", "retold", "rhea", "rile", "riots", "roan", "roaster", "roil", "rort",
+        "rorts", "rota", "rotas", "rote", "rots", "saran", "sari", "sarin", "sate", "shear",
+        "stag", "stein", "sterile", "strainer", "strop", "tadpole", "tags", "tang", "tare",
+        "taro", "tearier", "toad", "toil", "toile", "toiler", "trad", "trainee", "trainload",
+        "trier", "trod", "tsar", "tsarina",
+    ],
+    dirtyWords: [],
+    ranks: [
+        { name: "Rank 1", points: 0 },
+        { name: "Rank 2", points: 15 },
+        { name: "Rank 3", points: 35 },
+        { name: "Rank 4", points: 64 },
+        { name: "Rank 5", points: 102 },
+        { name: "Rank 6", points: 145 },
+        { name: "Rank 7", points: 203 },
+        { name: "Rank 8", points: 290 },
+        { name: "Rank 9", points: 394 },
+    ],
+}

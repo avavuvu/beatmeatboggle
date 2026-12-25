@@ -7,8 +7,7 @@ It is written in Typescript and SvelteKit with Tailwind
 |folder|contents|
 |-|-|
 |`src/`, `netlify/`, `db/` | the site |
-|`scripts/`| word list build, data vis |
-|`docs/`|graphs and videos|
+|`scripts/`| word list, seed pool, and wrapped scripts |
 
 
 ### Note

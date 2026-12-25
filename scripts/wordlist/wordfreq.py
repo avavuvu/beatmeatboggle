@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["wordfreq>=3.1"]
+# ///
+
 from pathlib import Path
 
 from wordfreq import zipf_frequency

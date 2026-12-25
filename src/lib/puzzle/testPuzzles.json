@@ -1,0 +1,1395 @@
+[
+    {
+        "id": "test-deeoycntexeefllo",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "d",
+                "e",
+                "e",
+                "o",
+                "y",
+                "c",
+                "n",
+                "t",
+                "e",
+                "x",
+                "e",
+                "e",
+                "f",
+                "l",
+                "l",
+                "o"
+            ]
+        },
+        "keyWord": "excellent",
+        "targets": [
+            "cell",
+            "cent",
+            "dent",
+            "exec",
+            "eyed",
+            "fell",
+            "flee",
+            "flex",
+            "lent",
+            "need",
+            "note",
+            "once",
+            "teen",
+            "tell",
+            "tone",
+            "yell",
+            "cello",
+            "excel",
+            "fleet",
+            "needy",
+            "toned",
+            "decent",
+            "denote",
+            "exceed",
+            "excellent"
+        ],
+        "bonusWords": [
+            "teed",
+            "lento",
+            "telex",
+            "yente",
+            "eyelet"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 6
+            },
+            {
+                "name": "Rank 3",
+                "points": 14
+            },
+            {
+                "name": "Rank 4",
+                "points": 24
+            },
+            {
+                "name": "Rank 5",
+                "points": 39
+            },
+            {
+                "name": "Rank 6",
+                "points": 56
+            },
+            {
+                "name": "Rank 7",
+                "points": 78
+            },
+            {
+                "name": "Rank 8",
+                "points": 111
+            },
+            {
+                "name": "Rank 9",
+                "points": 150
+            }
+        ]
+    },
+    {
+        "id": "test-aenhpgtieivbweni",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "a",
+                "e",
+                "n",
+                "h",
+                "p",
+                "g",
+                "t",
+                "i",
+                "e",
+                "i",
+                "v",
+                "b",
+                "w",
+                "e",
+                "n",
+                "i"
+            ]
+        },
+        "keyWord": "inviting",
+        "targets": [
+            "bite",
+            "gent",
+            "give",
+            "hint",
+            "hive",
+            "page",
+            "pine",
+            "thin",
+            "vein",
+            "view",
+            "vine",
+            "weep",
+            "wine",
+            "wipe",
+            "with",
+            "agent",
+            "binge",
+            "given",
+            "hinge",
+            "thine",
+            "thing",
+            "engine",
+            "ignite",
+            "invite",
+            "within",
+            "inviting"
+        ],
+        "bonusWords": [
+            "epee",
+            "gape",
+            "pith",
+            "tine",
+            "veep",
+            "evite",
+            "tepee",
+            "tinge",
+            "peewit",
+            "genitive"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 6
+            },
+            {
+                "name": "Rank 3",
+                "points": 14
+            },
+            {
+                "name": "Rank 4",
+                "points": 24
+            },
+            {
+                "name": "Rank 5",
+                "points": 40
+            },
+            {
+                "name": "Rank 6",
+                "points": 56
+            },
+            {
+                "name": "Rank 7",
+                "points": 79
+            },
+            {
+                "name": "Rank 8",
+                "points": 112
+            },
+            {
+                "name": "Rank 9",
+                "points": 152
+            }
+        ]
+    },
+    {
+        "id": "test-trrwomotscfndikd",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "t",
+                "r",
+                "r",
+                "w",
+                "o",
+                "m",
+                "o",
+                "t",
+                "s",
+                "c",
+                "f",
+                "n",
+                "d",
+                "i",
+                "k",
+                "d"
+            ]
+        },
+        "keyWord": "discomfort",
+        "targets": [
+            "disc",
+            "fond",
+            "font",
+            "form",
+            "fort",
+            "icon",
+            "kids",
+            "knot",
+            "know",
+            "mock",
+            "monk",
+            "norm",
+            "rock",
+            "sick",
+            "sift",
+            "sock",
+            "sort",
+            "toms",
+            "tort",
+            "trot",
+            "wont",
+            "worm",
+            "disco",
+            "forms",
+            "moron",
+            "norms",
+            "worms",
+            "morrow",
+            "sorrow",
+            "comfort",
+            "discomfort"
+        ],
+        "bonusWords": [
+            "conk",
+            "corm",
+            "foci",
+            "nowt",
+            "rort",
+            "wonk",
+            "corms",
+            "smock",
+            "toros"
+        ],
+        "dirtyWords": [
+            "dick"
+        ],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 7
+            },
+            {
+                "name": "Rank 3",
+                "points": 16
+            },
+            {
+                "name": "Rank 4",
+                "points": 28
+            },
+            {
+                "name": "Rank 5",
+                "points": 46
+            },
+            {
+                "name": "Rank 6",
+                "points": 65
+            },
+            {
+                "name": "Rank 7",
+                "points": 92
+            },
+            {
+                "name": "Rank 8",
+                "points": 131
+            },
+            {
+                "name": "Rank 9",
+                "points": 177
+            }
+        ]
+    },
+    {
+        "id": "test-cdoaioqimncaoeoe",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "c",
+                "d",
+                "o",
+                "a",
+                "i",
+                "o",
+                "q",
+                "i",
+                "m",
+                "n",
+                "c",
+                "a",
+                "o",
+                "e",
+                "o",
+                "e"
+            ]
+        },
+        "keyWord": "economic",
+        "targets": [
+            "acne",
+            "aqua",
+            "coin",
+            "come",
+            "cone",
+            "dime",
+            "dine",
+            "dome",
+            "done",
+            "doom",
+            "icon",
+            "mine",
+            "mono",
+            "mood",
+            "omen",
+            "once",
+            "cocoa",
+            "comic",
+            "mince",
+            "domino",
+            "iconic",
+            "income",
+            "iodine",
+            "economic"
+        ],
+        "bonusWords": [
+            "aeon",
+            "ciao",
+            "conic"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 6
+            },
+            {
+                "name": "Rank 3",
+                "points": 13
+            },
+            {
+                "name": "Rank 4",
+                "points": 22
+            },
+            {
+                "name": "Rank 5",
+                "points": 36
+            },
+            {
+                "name": "Rank 6",
+                "points": 51
+            },
+            {
+                "name": "Rank 7",
+                "points": 72
+            },
+            {
+                "name": "Rank 8",
+                "points": 103
+            },
+            {
+                "name": "Rank 9",
+                "points": 139
+            }
+        ]
+    },
+    {
+        "id": "test-aioientbxcixarhe",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "a",
+                "i",
+                "o",
+                "i",
+                "e",
+                "n",
+                "t",
+                "b",
+                "x",
+                "c",
+                "i",
+                "x",
+                "a",
+                "r",
+                "h",
+                "e"
+            ]
+        },
+        "keyWord": "exhibition",
+        "targets": [
+            "ache",
+            "acne",
+            "anti",
+            "arch",
+            "bone",
+            "cent",
+            "chin",
+            "chit",
+            "crib",
+            "exit",
+            "heir",
+            "hint",
+            "inch",
+            "into",
+            "itch",
+            "nice",
+            "once",
+            "race",
+            "rice",
+            "rich",
+            "tone",
+            "birch",
+            "china",
+            "exact",
+            "ionic",
+            "niche",
+            "notch",
+            "rhino",
+            "tonic",
+            "action",
+            "notice",
+            "exhibit",
+            "exhibition"
+        ],
+        "bonusWords": [
+            "obit",
+            "tine",
+            "actin",
+            "aitch",
+            "antic",
+            "bonce",
+            "botch",
+            "chino",
+            "bionic",
+            "biotic",
+            "heinie",
+            "inexact"
+        ],
+        "dirtyWords": [
+            "bitch"
+        ],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 8
+            },
+            {
+                "name": "Rank 3",
+                "points": 18
+            },
+            {
+                "name": "Rank 4",
+                "points": 31
+            },
+            {
+                "name": "Rank 5",
+                "points": 51
+            },
+            {
+                "name": "Rank 6",
+                "points": 72
+            },
+            {
+                "name": "Rank 7",
+                "points": 101
+            },
+            {
+                "name": "Rank 8",
+                "points": 144
+            },
+            {
+                "name": "Rank 9",
+                "points": 195
+            }
+        ]
+    },
+    {
+        "id": "test-pegeahnaeorrbwad",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "p",
+                "e",
+                "g",
+                "e",
+                "a",
+                "h",
+                "n",
+                "a",
+                "e",
+                "o",
+                "r",
+                "r",
+                "b",
+                "w",
+                "a",
+                "d"
+            ]
+        },
+        "keyWord": "wardrobe",
+        "targets": [
+            "boar",
+            "bone",
+            "bong",
+            "born",
+            "darn",
+            "drag",
+            "draw",
+            "earn",
+            "gear",
+            "gene",
+            "heap",
+            "hone",
+            "horn",
+            "near",
+            "phew",
+            "rage",
+            "rang",
+            "road",
+            "roar",
+            "robe",
+            "ward",
+            "warn",
+            "word",
+            "worn",
+            "arrow",
+            "board",
+            "borne",
+            "drone",
+            "hoard",
+            "phone",
+            "range",
+            "wrong",
+            "narrow",
+            "nephew",
+            "orange",
+            "arrange",
+            "wardrobe"
+        ],
+        "bonusWords": [
+            "aeon",
+            "rhea",
+            "genoa",
+            "wonga",
+            "borage",
+            "enrage",
+            "enrobe"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 8
+            },
+            {
+                "name": "Rank 3",
+                "points": 18
+            },
+            {
+                "name": "Rank 4",
+                "points": 32
+            },
+            {
+                "name": "Rank 5",
+                "points": 53
+            },
+            {
+                "name": "Rank 6",
+                "points": 75
+            },
+            {
+                "name": "Rank 7",
+                "points": 106
+            },
+            {
+                "name": "Rank 8",
+                "points": 150
+            },
+            {
+                "name": "Rank 9",
+                "points": 203
+            }
+        ]
+    },
+    {
+        "id": "test-erhesintgnyayigo",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "e",
+                "r",
+                "h",
+                "e",
+                "s",
+                "i",
+                "n",
+                "t",
+                "g",
+                "n",
+                "y",
+                "a",
+                "y",
+                "i",
+                "g",
+                "o"
+            ]
+        },
+        "keyWord": "anything",
+        "targets": [
+            "ante",
+            "gate",
+            "gigs",
+            "goat",
+            "hint",
+            "hire",
+            "hiya",
+            "inns",
+            "nine",
+            "oath",
+            "rein",
+            "rigs",
+            "ring",
+            "rise",
+            "sign",
+            "sine",
+            "sing",
+            "sire",
+            "then",
+            "thin",
+            "this",
+            "yoga",
+            "yogi",
+            "aging",
+            "hires",
+            "ninth",
+            "reign",
+            "reins",
+            "resin",
+            "rings",
+            "rinse",
+            "thine",
+            "thing",
+            "tying",
+            "innate",
+            "ninety",
+            "reigns",
+            "resign",
+            "tennis",
+            "things",
+            "thingy",
+            "anything"
+        ],
+        "bonusWords": [
+            "gins",
+            "hies",
+            "anise",
+            "seine",
+            "thins",
+            "yogini",
+            "henries",
+            "tennies"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 10
+            },
+            {
+                "name": "Rank 3",
+                "points": 22
+            },
+            {
+                "name": "Rank 4",
+                "points": 39
+            },
+            {
+                "name": "Rank 5",
+                "points": 63
+            },
+            {
+                "name": "Rank 6",
+                "points": 89
+            },
+            {
+                "name": "Rank 7",
+                "points": 125
+            },
+            {
+                "name": "Rank 8",
+                "points": 178
+            },
+            {
+                "name": "Rank 9",
+                "points": 241
+            }
+        ]
+    },
+    {
+        "id": "test-noutnanhvechogto",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "n",
+                "o",
+                "u",
+                "t",
+                "n",
+                "a",
+                "n",
+                "h",
+                "v",
+                "e",
+                "c",
+                "h",
+                "o",
+                "g",
+                "t",
+                "o"
+            ]
+        },
+        "keyWord": "announce",
+        "targets": [
+            "acne",
+            "anon",
+            "aunt",
+            "cane",
+            "cant",
+            "cave",
+            "cent",
+            "each",
+            "echo",
+            "gent",
+            "hunt",
+            "nave",
+            "none",
+            "noun",
+            "once",
+            "oven",
+            "tech",
+            "tent",
+            "tuna",
+            "tune",
+            "vane",
+            "vent",
+            "veto",
+            "canon",
+            "enact",
+            "hunch",
+            "ocean",
+            "ounce",
+            "teach",
+            "tenth",
+            "cannon",
+            "techno",
+            "tenant",
+            "announce"
+        ],
+        "bonusWords": [
+            "etch",
+            "ancho",
+            "genoa",
+            "nacho",
+            "nonce",
+            "nonet",
+            "tench",
+            "tenon",
+            "vaunt",
+            "vetch",
+            "cotenant"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 7
+            },
+            {
+                "name": "Rank 3",
+                "points": 16
+            },
+            {
+                "name": "Rank 4",
+                "points": 29
+            },
+            {
+                "name": "Rank 5",
+                "points": 47
+            },
+            {
+                "name": "Rank 6",
+                "points": 67
+            },
+            {
+                "name": "Rank 7",
+                "points": 94
+            },
+            {
+                "name": "Rank 8",
+                "points": 134
+            },
+            {
+                "name": "Rank 9",
+                "points": 181
+            }
+        ]
+    },
+    {
+        "id": "test-natoenceeaonirig",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "n",
+                "a",
+                "t",
+                "o",
+                "e",
+                "n",
+                "c",
+                "e",
+                "e",
+                "a",
+                "o",
+                "n",
+                "i",
+                "r",
+                "i",
+                "g"
+            ]
+        },
+        "keyWord": "ignorance",
+        "targets": [
+            "acne",
+            "anon",
+            "ante",
+            "cane",
+            "cant",
+            "care",
+            "coin",
+            "cone",
+            "core",
+            "giro",
+            "gone",
+            "gore",
+            "iron",
+            "nana",
+            "near",
+            "neat",
+            "neon",
+            "noir",
+            "none",
+            "once",
+            "onto",
+            "race",
+            "rain",
+            "rant",
+            "rent",
+            "ring",
+            "taco",
+            "arena",
+            "canoe",
+            "canon",
+            "eaten",
+            "enact",
+            "giant",
+            "gonna",
+            "react",
+            "tenor",
+            "airing",
+            "cannon",
+            "caring",
+            "encore",
+            "ignore",
+            "octane",
+            "orient",
+            "tanner",
+            "nearing",
+            "ignorant",
+            "ignorance"
+        ],
+        "bonusWords": [
+            "coir",
+            "roan",
+            "canto",
+            "goner",
+            "nonce",
+            "nonet",
+            "ranee",
+            "tenon",
+            "careen",
+            "coring",
+            "neaten",
+            "neocon",
+            "reenact"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 11
+            },
+            {
+                "name": "Rank 3",
+                "points": 26
+            },
+            {
+                "name": "Rank 4",
+                "points": 46
+            },
+            {
+                "name": "Rank 5",
+                "points": 74
+            },
+            {
+                "name": "Rank 6",
+                "points": 106
+            },
+            {
+                "name": "Rank 7",
+                "points": 149
+            },
+            {
+                "name": "Rank 8",
+                "points": 212
+            },
+            {
+                "name": "Rank 9",
+                "points": 286
+            }
+        ]
+    },
+    {
+        "id": "test-mrealahrifmtnori",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "m",
+                "r",
+                "e",
+                "a",
+                "l",
+                "a",
+                "h",
+                "r",
+                "i",
+                "f",
+                "m",
+                "t",
+                "n",
+                "o",
+                "r",
+                "i"
+            ]
+        },
+        "keyWord": "informal",
+        "targets": [
+            "area",
+            "earl",
+            "fail",
+            "fare",
+            "farm",
+            "film",
+            "foil",
+            "form",
+            "fort",
+            "from",
+            "hail",
+            "half",
+            "hare",
+            "harm",
+            "hart",
+            "heal",
+            "hear",
+            "imam",
+            "info",
+            "iron",
+            "liar",
+            "lion",
+            "mail",
+            "main",
+            "mare",
+            "norm",
+            "omit",
+            "rail",
+            "rain",
+            "real",
+            "rear",
+            "trim",
+            "armor",
+            "earth",
+            "flare",
+            "forth",
+            "heart",
+            "north",
+            "realm",
+            "formal",
+            "hermit",
+            "inform",
+            "marlin",
+            "normal",
+            "thermal",
+            "informal"
+        ],
+        "bonusWords": [
+            "fain",
+            "lain",
+            "lino",
+            "ream",
+            "rhea",
+            "roil",
+            "mirth",
+            "mitre",
+            "rearm",
+            "therm",
+            "norther"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 10
+            },
+            {
+                "name": "Rank 3",
+                "points": 22
+            },
+            {
+                "name": "Rank 4",
+                "points": 40
+            },
+            {
+                "name": "Rank 5",
+                "points": 64
+            },
+            {
+                "name": "Rank 6",
+                "points": 91
+            },
+            {
+                "name": "Rank 7",
+                "points": 128
+            },
+            {
+                "name": "Rank 8",
+                "points": 183
+            },
+            {
+                "name": "Rank 9",
+                "points": 247
+            }
+        ]
+    },
+    {
+        "id": "test-jncegoinvntueigo",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "j",
+                "n",
+                "c",
+                "e",
+                "g",
+                "o",
+                "i",
+                "n",
+                "v",
+                "n",
+                "t",
+                "u",
+                "e",
+                "i",
+                "g",
+                "o"
+            ]
+        },
+        "keyWord": "cognitive",
+        "targets": [
+            "cent",
+            "coin",
+            "cone",
+            "cove",
+            "give",
+            "gone",
+            "gong",
+            "gout",
+            "icon",
+            "into",
+            "join",
+            "nice",
+            "nine",
+            "none",
+            "once",
+            "onto",
+            "oven",
+            "tone",
+            "tune",
+            "unit",
+            "unto",
+            "vein",
+            "vent",
+            "vine",
+            "coven",
+            "given",
+            "going",
+            "joint",
+            "ounce",
+            "tonic",
+            "tunic",
+            "union",
+            "voice",
+            "citing",
+            "entice",
+            "notice",
+            "noting",
+            "outing",
+            "tuning",
+            "voting",
+            "invoice",
+            "uniting",
+            "venting",
+            "nicotine",
+            "cognitive",
+            "incentive",
+            "incognito"
+        ],
+        "bonusWords": [
+            "tine",
+            "vino",
+            "congo",
+            "ingot",
+            "nonce",
+            "ovine",
+            "untie",
+            "coning",
+            "intone",
+            "toning",
+            "unitive",
+            "continuo",
+            "jointing",
+            "tonguing"
+        ],
+        "dirtyWords": [],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 13
+            },
+            {
+                "name": "Rank 3",
+                "points": 30
+            },
+            {
+                "name": "Rank 4",
+                "points": 53
+            },
+            {
+                "name": "Rank 5",
+                "points": 86
+            },
+            {
+                "name": "Rank 6",
+                "points": 122
+            },
+            {
+                "name": "Rank 7",
+                "points": 172
+            },
+            {
+                "name": "Rank 8",
+                "points": 245
+            },
+            {
+                "name": "Rank 9",
+                "points": 331
+            }
+        ]
+    },
+    {
+        "id": "test-edetcihyhrsaceit",
+        "grid": {
+            "size": 4,
+            "letters": [
+                "e",
+                "d",
+                "e",
+                "t",
+                "c",
+                "i",
+                "h",
+                "y",
+                "h",
+                "r",
+                "s",
+                "a",
+                "c",
+                "e",
+                "i",
+                "t"
+            ]
+        },
+        "keyWord": "cherished",
+        "targets": [
+            "airs",
+            "chic",
+            "dice",
+            "diet",
+            "dire",
+            "dish",
+            "hair",
+            "hats",
+            "heir",
+            "hers",
+            "hide",
+            "hire",
+            "iced",
+            "iris",
+            "rest",
+            "rice",
+            "rich",
+            "ride",
+            "rise",
+            "shed",
+            "side",
+            "sire",
+            "stay",
+            "stir",
+            "that",
+            "they",
+            "this",
+            "tier",
+            "ties",
+            "tire",
+            "aside",
+            "chest",
+            "crest",
+            "cried",
+            "cries",
+            "ethic",
+            "hairs",
+            "heirs",
+            "heist",
+            "hires",
+            "shire",
+            "stair",
+            "taser",
+            "their",
+            "tiers",
+            "tires",
+            "reside",
+            "riches",
+            "satire",
+            "stayed",
+            "theirs",
+            "thirst",
+            "thrice",
+            "cherish",
+            "richest",
+            "cherished"
+        ],
+        "bonusWords": [
+            "cede",
+            "chid",
+            "hast",
+            "hied",
+            "astir",
+            "chide",
+            "deice",
+            "deist",
+            "dishy",
+            "resat",
+            "resit",
+            "riced",
+            "rishi",
+            "shied",
+            "direst",
+            "theist",
+            "decries",
+            "hastier",
+            "satiric",
+            "christie"
+        ],
+        "dirtyWords": [
+            "shat"
+        ],
+        "ranks": [
+            {
+                "name": "Rank 1",
+                "points": 0
+            },
+            {
+                "name": "Rank 2",
+                "points": 13
+            },
+            {
+                "name": "Rank 3",
+                "points": 29
+            },
+            {
+                "name": "Rank 4",
+                "points": 52
+            },
+            {
+                "name": "Rank 5",
+                "points": 85
+            },
+            {
+                "name": "Rank 6",
+                "points": 121
+            },
+            {
+                "name": "Rank 7",
+                "points": 170
+            },
+            {
+                "name": "Rank 8",
+                "points": 242
+            },
+            {
+                "name": "Rank 9",
+                "points": 327
+            }
+        ]
+    }
+]

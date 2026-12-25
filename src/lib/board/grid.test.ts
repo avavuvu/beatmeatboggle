@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import {
     areAdjacent,
     findPath,
+    getUsedTiles,
     findTilePath,
     getNeighbours,
     getSquareNeighbours,
@@ -113,5 +114,21 @@ describe("rotation", () => {
     it("moves letters and gaps together", () => {
         const holed = { size: 2, letters: ["a", "b", null, "d"] }
         expect(rotateGrid(holed, 1).letters).toEqual([null, "a", "d", "b"])
+    })
+})
+
+describe("used tiles", () => {
+    const grid = { size: 2, letters: ["a", "t", "t", "q"] }
+
+    it("includes every path a word can take", () => {
+        expect(getUsedTiles(grid, ["at"])).toEqual(new Set([0, 1, 2]))
+    })
+
+    it("treats qu as one tile", () => {
+        expect(getUsedTiles(grid, ["qua"])).toEqual(new Set([3, 0]))
+    })
+
+    it("uses nothing when no words are left", () => {
+        expect(getUsedTiles(grid, []).size).toBe(0)
     })
 })

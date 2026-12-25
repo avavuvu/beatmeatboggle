@@ -113,6 +113,20 @@
       "when": 1798073846793,
       "tag": "0015_hard_mode_requires_fair_fight",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798084579789,
+      "tag": "0016_word_decisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798084590429,
+      "tag": "0017_seed_word_decisions",
+      "breakpoints": true
     }
   ]
 }
