@@ -64,4 +64,24 @@
         --color-tile-letter: var(--color-foreground);
         --color-error: oklch(70.4% 0.191 22.216);
     }
+
+    body:has([data-mode="puzzle"]) {
+        --color-surface: #fffbf7;
+        --color-foreground: #4a4f5b;
+        --color-border: var(--color-foreground);
+        --color-muted: gray;
+        --color-board: var(--color-foreground);
+        --color-tile-letter: var(--color-surface);
+        --focus-ring-color: var(--color-foreground);
+    }
+
+    body[data-theme="dark"]:has([data-mode="puzzle"]) {
+        --color-surface: #4a4f5b;
+        --color-foreground: #fffbf7;
+        --color-muted: #80838a;
+        --color-border: #9b9ca2;
+        --color-board: #6b6e77;
+        --color-tile-letter: var(--color-foreground);
+        --focus-ring-color: var(--color-foreground);
+    }
 }

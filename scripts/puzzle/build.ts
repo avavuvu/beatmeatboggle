@@ -19,7 +19,19 @@ const BOARD_COUNT = Number(getArgument("boards", "40000"))
 const SEED = getArgument("seed", "puzzle-test-1")
 const PUZZLES_PER_BAND = 4
 const KEY_WORD_MINIMUM_ZIPF = 3.3
-const RANK_SHARES = [0, 0.04, 0.09, 0.16, 0.26, 0.37, 0.52, 0.74, 1]
+const RANK_NAMES = [
+    "Bambino",
+    "Newbie",
+    "Rookie",
+    "Up-and-comer",
+    "Hotshot",
+    "Expert",
+    "Maven",
+    "Guru",
+    "Icon",
+    "Grandmaster",
+] as const
+const RANK_SHARES = [0, 0.03, 0.07, 0.13, 0.21, 0.31, 0.44, 0.6, 0.79, 1]
 const LISTED_BONUS_WORDS = 20
 const OUTPUT_PATH = resolve(ROOT_DIR, "src/lib/puzzle/testPuzzles.json")
 const REVIEW_PATH = dataPath("puzzle_review.txt")
@@ -51,7 +63,7 @@ const createPuzzle = (candidate: Candidate): Puzzle => {
     return {
         ...puzzle,
         ranks: RANK_SHARES.map((share, index) => ({
-            name: `Rank ${index + 1}`,
+            name: RANK_NAMES[index],
             points: Math.round(share * maximum),
         })),
     }

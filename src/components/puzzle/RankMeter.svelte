@@ -1,33 +1,47 @@
 <script lang="ts">
-    import type { Rank } from "$lib/puzzle/puzzle"
+    import { PERFECTIONIST_RANK_NAME, type Rank } from "$lib/puzzle/puzzle"
 
     const {
         ranks,
         score,
         rankIndex,
+        isPerfectionist = false,
     }: {
         ranks: ReadonlyArray<Rank>
         score: number
         rankIndex: number
+        isPerfectionist?: boolean
     } = $props()
+
+    const currentName = $derived(
+        isPerfectionist ? PERFECTIONIST_RANK_NAME : (ranks[rankIndex]?.name ?? "")
+    )
 </script>
 
 <div class="rank-meter">
     <p class="rank-line">
-        <span>{ranks[rankIndex]?.name ?? ""}</span>
+        <span>{currentName}</span>
         <span class="score">{score}</span>
     </p>
     <ol class="track">
         {#each ranks as rank, index (rank.name)}
             <li
                 class="step"
-                class:reached={index <= rankIndex}
-                class:current={index === rankIndex}
+                class:reached={isPerfectionist || index <= rankIndex}
+                class:current={!isPerfectionist && index === rankIndex}
                 title="{rank.name}: {rank.points}"
             >
                 <span class="sr-only">{rank.name}</span>
             </li>
         {/each}
+        {#if isPerfectionist}
+            <li
+                class="step reached current"
+                title={PERFECTIONIST_RANK_NAME}
+            >
+                <span class="sr-only">{PERFECTIONIST_RANK_NAME}</span>
+            </li>
+        {/if}
     </ol>
 </div>
 

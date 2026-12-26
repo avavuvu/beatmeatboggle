@@ -3,18 +3,30 @@
     import { fade } from "svelte/transition"
 
     let latestToast: Toast | undefined = $state()
-
-    let timeOut: ReturnType<typeof setTimeout>
+    let seenCount = toaster.toasts.length
 
     $effect(() => {
-        latestToast = toaster.toasts.at(-1)
+        const count = toaster.toasts.length
+        if (count === seenCount) {
+            return
+        }
+        seenCount = count
+
+        const next = toaster.toasts.at(-1)
+        if (!next) {
+            latestToast = undefined
+            toaster.showToast = false
+            return
+        }
+
+        latestToast = next
         toaster.showToast = true
 
-        clearTimeout(timeOut)
-
-        timeOut = setTimeout(() => {
+        const timeout = setTimeout(() => {
             toaster.showToast = false
         }, 3000)
+
+        return () => clearTimeout(timeout)
     })
 </script>
 

@@ -60,42 +60,73 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 6
+                "name": "Newbie",
+                "points": 4
             },
             {
-                "name": "Rank 3",
-                "points": 14
+                "name": "Rookie",
+                "points": 11
             },
             {
-                "name": "Rank 4",
-                "points": 24
+                "name": "Up-and-comer",
+                "points": 20
             },
             {
-                "name": "Rank 5",
-                "points": 39
+                "name": "Hotshot",
+                "points": 32
             },
             {
-                "name": "Rank 6",
-                "points": 56
+                "name": "Expert",
+                "points": 46
             },
             {
-                "name": "Rank 7",
-                "points": 78
+                "name": "Maven",
+                "points": 66
             },
             {
-                "name": "Rank 8",
-                "points": 111
+                "name": "Guru",
+                "points": 90
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 118
+            },
+            {
+                "name": "Grandmaster",
                 "points": 150
             }
-        ]
+        ],
+        "clues": {
+            "cell": "An amoeba has one",
+            "cent": "Penny",
+            "dent": "Fender flaw",
+            "exec": "Suit",
+            "eyed": "Looked over",
+            "fell": "Took a tumble",
+            "flee": "Run away",
+            "flex": "Show off one's muscles",
+            "lent": "Gave temporarily",
+            "need": "Requirement",
+            "note": "Memo",
+            "once": "A single time",
+            "teen": "Adolescent",
+            "tell": "Spill the beans",
+            "tone": "Muscle quality",
+            "yell": "Holler",
+            "cello": "Yo-Yo Ma's instrument",
+            "excel": "Shine",
+            "fleet": "Armada",
+            "needy": "Impoverished",
+            "toned": "In shape",
+            "decent": "Respectable",
+            "denote": "Indicate",
+            "exceed": "Go over",
+            "excellent": "Wonderful"
+        }
     },
     {
         "id": "test-aenhpgtieivbweni",
@@ -164,42 +195,74 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 6
+                "name": "Newbie",
+                "points": 5
             },
             {
-                "name": "Rank 3",
-                "points": 14
+                "name": "Rookie",
+                "points": 11
             },
             {
-                "name": "Rank 4",
-                "points": 24
+                "name": "Up-and-comer",
+                "points": 20
             },
             {
-                "name": "Rank 5",
-                "points": 40
+                "name": "Hotshot",
+                "points": 32
             },
             {
-                "name": "Rank 6",
-                "points": 56
+                "name": "Expert",
+                "points": 47
             },
             {
-                "name": "Rank 7",
-                "points": 79
+                "name": "Maven",
+                "points": 67
             },
             {
-                "name": "Rank 8",
-                "points": 112
+                "name": "Guru",
+                "points": 91
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 120
+            },
+            {
+                "name": "Grandmaster",
                 "points": 152
             }
-        ]
+        ],
+        "clues": {
+            "bite": "Take the bait",
+            "gent": "Fellow",
+            "give": "Donate",
+            "hint": "Clue",
+            "hive": "Bee's home",
+            "page": "Part of a book",
+            "pine": "Air freshener scent",
+            "thin": "Slender",
+            "vein": "Blood vessel",
+            "view": "Opinion",
+            "vine": "Climbing plant",
+            "weep": "Shed tears",
+            "wine": "Cellar stock",
+            "wipe": "Erase",
+            "with": "Accompanying",
+            "agent": "Representative",
+            "binge": "Spree",
+            "given": "Donated",
+            "hinge": "Door part",
+            "thine": "Biblical possessive",
+            "thing": "Object",
+            "engine": "Motor",
+            "ignite": "Set off",
+            "invite": "Ask",
+            "within": "Word before reason or reach",
+            "inviting": "Warm"
+        }
     },
     {
         "id": "test-trrwomotscfndikd",
@@ -274,42 +337,79 @@
         ],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 7
+                "name": "Newbie",
+                "points": 5
             },
             {
-                "name": "Rank 3",
-                "points": 16
+                "name": "Rookie",
+                "points": 12
             },
             {
-                "name": "Rank 4",
-                "points": 28
+                "name": "Up-and-comer",
+                "points": 23
             },
             {
-                "name": "Rank 5",
-                "points": 46
+                "name": "Hotshot",
+                "points": 37
             },
             {
-                "name": "Rank 6",
-                "points": 65
+                "name": "Expert",
+                "points": 55
             },
             {
-                "name": "Rank 7",
-                "points": 92
+                "name": "Maven",
+                "points": 78
             },
             {
-                "name": "Rank 8",
-                "points": 131
+                "name": "Guru",
+                "points": 106
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 140
+            },
+            {
+                "name": "Grandmaster",
                 "points": 177
             }
-        ]
+        ],
+        "clues": {
+            "disc": "Frisbee, e.g.",
+            "fond": "Like some memories",
+            "font": "Helvetica, e.g.",
+            "form": "Shape",
+            "fort": "Stronghold",
+            "icon": "Desktop image",
+            "kids": "Youngsters",
+            "knot": "Shoelace problem",
+            "know": "Be aware of",
+            "mock": "Make fun of",
+            "monk": "Brother",
+            "norm": "Standard",
+            "rock": "It beats scissors",
+            "sick": "Under the weather",
+            "sift": "Winnow",
+            "sock": "Punch",
+            "sort": "Kind",
+            "toms": "Male turkeys",
+            "tort": "Legal wrong",
+            "trot": "Horse's gait",
+            "wont": "Refuses to",
+            "worm": "Early bird's reward",
+            "disco": "\"Saturday Night Fever\" music",
+            "forms": "Much paperwork",
+            "moron": "Idiot",
+            "norms": "Standards",
+            "worms": "Some bait",
+            "morrow": "Rob of \"Numb3rs\"",
+            "sorrow": "Sadness",
+            "comfort": "Solace",
+            "discomfort": "Absence of ease"
+        }
     },
     {
         "id": "test-cdoaioqimncaoeoe",
@@ -369,42 +469,72 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 6
+                "name": "Newbie",
+                "points": 4
             },
             {
-                "name": "Rank 3",
-                "points": 13
+                "name": "Rookie",
+                "points": 10
             },
             {
-                "name": "Rank 4",
-                "points": 22
+                "name": "Up-and-comer",
+                "points": 18
             },
             {
-                "name": "Rank 5",
-                "points": 36
+                "name": "Hotshot",
+                "points": 29
             },
             {
-                "name": "Rank 6",
-                "points": 51
+                "name": "Expert",
+                "points": 43
             },
             {
-                "name": "Rank 7",
-                "points": 72
+                "name": "Maven",
+                "points": 61
             },
             {
-                "name": "Rank 8",
-                "points": 103
+                "name": "Guru",
+                "points": 83
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 110
+            },
+            {
+                "name": "Grandmaster",
                 "points": 139
             }
-        ]
+        ],
+        "clues": {
+            "acne": "Clearasil target",
+            "aqua": "Blue hue",
+            "coin": "Nickel or dime",
+            "come": "Show up",
+            "cone": "Ice cream holder",
+            "dime": "Thin coin",
+            "dine": "Eat in style",
+            "dome": "Rounded roof",
+            "done": "Finished",
+            "doom": "Dire fate",
+            "icon": "Desktop image",
+            "mine": "\"Dibs!\"",
+            "mono": "Not stereo",
+            "mood": "State of mind",
+            "omen": "Sign of things to come",
+            "once": "A single time",
+            "cocoa": "Drink served with marshmallows",
+            "comic": "Stand-up performer",
+            "mince": "Chop finely",
+            "domino": "Spotted tile",
+            "iconic": "Widely recognized",
+            "income": "Earnings",
+            "iodine": "Antiseptic element",
+            "economic": "Money-related"
+        }
     },
     {
         "id": "test-aioientbxcixarhe",
@@ -484,42 +614,81 @@
         ],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 8
+                "name": "Newbie",
+                "points": 6
             },
             {
-                "name": "Rank 3",
-                "points": 18
+                "name": "Rookie",
+                "points": 14
             },
             {
-                "name": "Rank 4",
-                "points": 31
+                "name": "Up-and-comer",
+                "points": 25
             },
             {
-                "name": "Rank 5",
-                "points": 51
+                "name": "Hotshot",
+                "points": 41
             },
             {
-                "name": "Rank 6",
-                "points": 72
+                "name": "Expert",
+                "points": 60
             },
             {
-                "name": "Rank 7",
-                "points": 101
+                "name": "Maven",
+                "points": 86
             },
             {
-                "name": "Rank 8",
-                "points": 144
+                "name": "Guru",
+                "points": 117
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 154
+            },
+            {
+                "name": "Grandmaster",
                 "points": 195
             }
-        ]
+        ],
+        "clues": {
+            "ache": "Dull pain",
+            "acne": "Clearasil target",
+            "anti": "Against",
+            "arch": "St. Louis landmark",
+            "bone": "Femur or fibula",
+            "cent": "Penny",
+            "chin": "Goatee site",
+            "chit": "Voucher",
+            "crib": "Baby's bed",
+            "exit": "Way out",
+            "heir": "Next in line",
+            "hint": "Clue",
+            "inch": "Part of a foot",
+            "into": "Digging",
+            "itch": "Hankering",
+            "nice": "Pleasant",
+            "once": "A single time",
+            "race": "Speed contest",
+            "rice": "Paella ingredient",
+            "rich": "Loaded",
+            "tone": "Muscle quality",
+            "birch": "Canoe material",
+            "china": "Fine dinnerware",
+            "exact": "Precise",
+            "ionic": "Greek column style",
+            "niche": "Specialized market",
+            "notch": "V-shaped cut",
+            "rhino": "Zoo heavyweight",
+            "tonic": "Gin mixer",
+            "action": "Director's cry",
+            "notice": "Catch sight of",
+            "exhibit": "Show",
+            "exhibition": "Public display"
+        }
     },
     {
         "id": "test-pegeahnaeorrbwad",
@@ -596,42 +765,85 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 8
+                "name": "Newbie",
+                "points": 6
             },
             {
-                "name": "Rank 3",
-                "points": 18
+                "name": "Rookie",
+                "points": 14
             },
             {
-                "name": "Rank 4",
-                "points": 32
+                "name": "Up-and-comer",
+                "points": 26
             },
             {
-                "name": "Rank 5",
-                "points": 53
+                "name": "Hotshot",
+                "points": 43
             },
             {
-                "name": "Rank 6",
-                "points": 75
+                "name": "Expert",
+                "points": 63
             },
             {
-                "name": "Rank 7",
-                "points": 106
+                "name": "Maven",
+                "points": 89
             },
             {
-                "name": "Rank 8",
-                "points": 150
+                "name": "Guru",
+                "points": 122
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 160
+            },
+            {
+                "name": "Grandmaster",
                 "points": 203
             }
-        ]
+        ],
+        "clues": {
+            "boar": "Wild pig",
+            "bone": "Femur or fibula",
+            "bong": "Sound from Big Ben",
+            "born": "Brought into the world",
+            "darn": "\"Rats!\"",
+            "drag": "Bummer",
+            "draw": "Sketch",
+            "earn": "Deserve",
+            "gear": "Equipment",
+            "gene": "Trait carrier",
+            "heap": "Pile",
+            "hone": "Sharpen",
+            "horn": "Rhino feature",
+            "near": "Close by",
+            "phew": "\"That was a close one!\"",
+            "rage": "Fury",
+            "rang": "Called up",
+            "road": "Way to go",
+            "roar": "Lion's warning",
+            "robe": "Judge's garment",
+            "ward": "Hospital section",
+            "warn": "Alert",
+            "word": "Dictionary entry",
+            "worn": "Threadbare",
+            "arrow": "Cupid's projectile",
+            "board": "Get on",
+            "borne": "Carried",
+            "drone": "Pilotless plane",
+            "hoard": "Stockpile",
+            "phone": "Call",
+            "range": "Mountain chain",
+            "wrong": "Incorrect",
+            "narrow": "Not wide",
+            "nephew": "Sister's son",
+            "orange": "Halloween hue",
+            "arrange": "Put in order",
+            "wardrobe": "Clothing collection"
+        }
     },
     {
         "id": "test-erhesintgnyayigo",
@@ -714,42 +926,90 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 10
+                "name": "Newbie",
+                "points": 7
             },
             {
-                "name": "Rank 3",
-                "points": 22
+                "name": "Rookie",
+                "points": 17
             },
             {
-                "name": "Rank 4",
-                "points": 39
+                "name": "Up-and-comer",
+                "points": 31
             },
             {
-                "name": "Rank 5",
-                "points": 63
+                "name": "Hotshot",
+                "points": 51
             },
             {
-                "name": "Rank 6",
-                "points": 89
+                "name": "Expert",
+                "points": 75
             },
             {
-                "name": "Rank 7",
-                "points": 125
+                "name": "Maven",
+                "points": 106
             },
             {
-                "name": "Rank 8",
-                "points": 178
+                "name": "Guru",
+                "points": 145
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 190
+            },
+            {
+                "name": "Grandmaster",
                 "points": 241
             }
-        ]
+        ],
+        "clues": {
+            "ante": "Pay to play",
+            "gate": "Airport area",
+            "gigs": "Band's bookings",
+            "goat": "Bearded farm animal",
+            "hint": "Clue",
+            "hire": "Bring on board",
+            "hiya": "Informal greeting",
+            "inns": "Quaint hotels",
+            "nine": "Supreme Court count",
+            "oath": "Pledge",
+            "rein": "Jockey's strap",
+            "rigs": "Fixes",
+            "ring": "Wedding band",
+            "rise": "Get up",
+            "sign": "Omen",
+            "sine": "Trig function",
+            "sing": "Warble",
+            "sire": "Father",
+            "then": "Subsequently",
+            "thin": "Slender",
+            "this": "Not that",
+            "yoga": "Meditative exercise",
+            "yogi": "Jellystone Park bear",
+            "aging": "Getting older",
+            "hires": "Brings on board",
+            "ninth": "Last inning, usually",
+            "reign": "Rule",
+            "reins": "Jockey's handful",
+            "resin": "Pine product",
+            "rings": "Saturn features",
+            "rinse": "Washer cycle",
+            "thine": "Biblical possessive",
+            "thing": "Object",
+            "tying": "Evening up, as a score",
+            "innate": "Present from birth",
+            "ninety": "Degrees in a right angle",
+            "reigns": "Rules",
+            "resign": "Quit",
+            "tennis": "Court sport",
+            "things": "Stuff",
+            "thingy": "Doohickey",
+            "anything": "Whatever"
+        }
     },
     {
         "id": "test-noutnanhvechogto",
@@ -827,42 +1087,82 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 7
+                "name": "Newbie",
+                "points": 5
             },
             {
-                "name": "Rank 3",
-                "points": 16
+                "name": "Rookie",
+                "points": 13
             },
             {
-                "name": "Rank 4",
-                "points": 29
+                "name": "Up-and-comer",
+                "points": 24
             },
             {
-                "name": "Rank 5",
-                "points": 47
+                "name": "Hotshot",
+                "points": 38
             },
             {
-                "name": "Rank 6",
-                "points": 67
+                "name": "Expert",
+                "points": 56
             },
             {
-                "name": "Rank 7",
-                "points": 94
+                "name": "Maven",
+                "points": 80
             },
             {
-                "name": "Rank 8",
-                "points": 134
+                "name": "Guru",
+                "points": 109
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 143
+            },
+            {
+                "name": "Grandmaster",
                 "points": 181
             }
-        ]
+        ],
+        "clues": {
+            "acne": "Clearasil target",
+            "anon": "Shortly",
+            "aunt": "Em, to Dorothy",
+            "cane": "Walking stick",
+            "cant": "Is unable to",
+            "cave": "Give in",
+            "cent": "Penny",
+            "each": "Apiece",
+            "echo": "Reverberate",
+            "gent": "Fellow",
+            "hunt": "Search",
+            "nave": "Church area",
+            "none": "Zilch",
+            "noun": "Person, place or thing",
+            "once": "A single time",
+            "oven": "Pizzeria fixture",
+            "tech": "Kind of support",
+            "tent": "Camper's shelter",
+            "tuna": "Sushi fish",
+            "tune": "Melody",
+            "vane": "Barn topper",
+            "vent": "Blow off steam",
+            "veto": "Presidential power",
+            "canon": "Church law",
+            "enact": "Make into law",
+            "hunch": "Gut feeling",
+            "ocean": "Atlantic or Pacific",
+            "ounce": "1/16 of a pound",
+            "teach": "Instruct",
+            "tenth": "First extra inning",
+            "cannon": "Civil War weapon",
+            "techno": "Electronic dance music",
+            "tenant": "Rent payer",
+            "announce": "State"
+        }
     },
     {
         "id": "test-natoenceeaonirig",
@@ -955,42 +1255,95 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 11
+                "name": "Newbie",
+                "points": 9
             },
             {
-                "name": "Rank 3",
-                "points": 26
+                "name": "Rookie",
+                "points": 20
             },
             {
-                "name": "Rank 4",
-                "points": 46
+                "name": "Up-and-comer",
+                "points": 37
             },
             {
-                "name": "Rank 5",
-                "points": 74
+                "name": "Hotshot",
+                "points": 60
             },
             {
-                "name": "Rank 6",
-                "points": 106
+                "name": "Expert",
+                "points": 89
             },
             {
-                "name": "Rank 7",
-                "points": 149
+                "name": "Maven",
+                "points": 126
             },
             {
-                "name": "Rank 8",
-                "points": 212
+                "name": "Guru",
+                "points": 172
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 226
+            },
+            {
+                "name": "Grandmaster",
                 "points": 286
             }
-        ]
+        ],
+        "clues": {
+            "acne": "Clearasil target",
+            "anon": "Shortly",
+            "ante": "Pay to play",
+            "cane": "Walking stick",
+            "cant": "Is unable to",
+            "care": "Give a hoot",
+            "coin": "Nickel or dime",
+            "cone": "Ice cream holder",
+            "core": "Heart",
+            "giro": "Copter's forerunner",
+            "gone": "No longer here",
+            "gore": "Clinton's veep",
+            "iron": "Wrinkle remover",
+            "nana": "Granny",
+            "near": "Close by",
+            "neat": "Tidy",
+            "neon": "Light gas",
+            "noir": "Dark film genre",
+            "none": "Zilch",
+            "once": "A single time",
+            "onto": "Not fooled by",
+            "race": "Speed contest",
+            "rain": "Drops from the sky",
+            "rant": "Tirade",
+            "rent": "Monopoly payment",
+            "ring": "Wedding band",
+            "taco": "Snack in a shell",
+            "arena": "Sports venue",
+            "canoe": "Camp craft",
+            "canon": "Church law",
+            "eaten": "Consumed",
+            "enact": "Make into law",
+            "giant": "Humongous",
+            "gonna": "Fixin' to",
+            "react": "Respond",
+            "tenor": "Voice above baritone",
+            "airing": "Broadcasting",
+            "cannon": "Civil War weapon",
+            "caring": "Compassionate",
+            "encore": "\"Play another song!\"",
+            "ignore": "Pay no attention to",
+            "octane": "Pump figure",
+            "orient": "Point in the right direction",
+            "tanner": "Leather worker",
+            "nearing": "Getting closer to",
+            "ignorant": "Uninformed",
+            "ignorance": "Lack of knowledge"
+        }
     },
     {
         "id": "test-mrealahrifmtnori",
@@ -1080,42 +1433,94 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 10
+                "name": "Newbie",
+                "points": 7
             },
             {
-                "name": "Rank 3",
-                "points": 22
+                "name": "Rookie",
+                "points": 17
             },
             {
-                "name": "Rank 4",
-                "points": 40
+                "name": "Up-and-comer",
+                "points": 32
             },
             {
-                "name": "Rank 5",
-                "points": 64
+                "name": "Hotshot",
+                "points": 52
             },
             {
-                "name": "Rank 6",
-                "points": 91
+                "name": "Expert",
+                "points": 77
             },
             {
-                "name": "Rank 7",
-                "points": 128
+                "name": "Maven",
+                "points": 109
             },
             {
-                "name": "Rank 8",
-                "points": 183
+                "name": "Guru",
+                "points": 148
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 195
+            },
+            {
+                "name": "Grandmaster",
                 "points": 247
             }
-        ]
+        ],
+        "clues": {
+            "area": "Vicinity",
+            "earl": "Viscount's superior",
+            "fail": "Flunk",
+            "fare": "Cost of a ride",
+            "farm": "Work the land",
+            "film": "Movie",
+            "foil": "Thwart",
+            "form": "Shape",
+            "fort": "Stronghold",
+            "from": "Gift tag word",
+            "hail": "Icy precipitation",
+            "half": "50%",
+            "hare": "Rabbit relative",
+            "harm": "Damage",
+            "hart": "Male deer",
+            "heal": "Get better",
+            "hear": "Get wind of",
+            "imam": "Mosque leader",
+            "info": "Deets",
+            "iron": "Wrinkle remover",
+            "liar": "Pinocchio, at times",
+            "lion": "Pride member",
+            "mail": "Postal delivery",
+            "main": "Primary",
+            "mare": "Female horse",
+            "norm": "Standard",
+            "omit": "Leave out",
+            "rail": "Commuting option",
+            "rain": "Drops from the sky",
+            "real": "Genuine",
+            "rear": "Bring up",
+            "trim": "Quick haircut",
+            "armor": "Knight's protection",
+            "earth": "You are here",
+            "flare": "Emergency signal",
+            "forth": "Onward",
+            "heart": "Valentine symbol",
+            "north": "Up, on a map",
+            "realm": "Kingdom",
+            "formal": "Not casual",
+            "hermit": "Recluse",
+            "inform": "Notify",
+            "marlin": "Swordfish relative",
+            "normal": "Routine",
+            "thermal": "Like some underwear",
+            "informal": "Casual"
+        }
     },
     {
         "id": "test-jncegoinvntueigo",
@@ -1209,42 +1614,95 @@
         "dirtyWords": [],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 13
+                "name": "Newbie",
+                "points": 10
             },
             {
-                "name": "Rank 3",
-                "points": 30
+                "name": "Rookie",
+                "points": 23
             },
             {
-                "name": "Rank 4",
-                "points": 53
+                "name": "Up-and-comer",
+                "points": 43
             },
             {
-                "name": "Rank 5",
-                "points": 86
+                "name": "Hotshot",
+                "points": 70
             },
             {
-                "name": "Rank 6",
-                "points": 122
+                "name": "Expert",
+                "points": 103
             },
             {
-                "name": "Rank 7",
-                "points": 172
+                "name": "Maven",
+                "points": 146
             },
             {
-                "name": "Rank 8",
-                "points": 245
+                "name": "Guru",
+                "points": 199
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 261
+            },
+            {
+                "name": "Grandmaster",
                 "points": 331
             }
-        ]
+        ],
+        "clues": {
+            "cent": "Penny",
+            "coin": "Nickel or dime",
+            "cone": "Ice cream holder",
+            "cove": "Sheltered bay",
+            "give": "Donate",
+            "gone": "No longer here",
+            "gong": "Percussion instrument",
+            "gout": "Joint ailment",
+            "icon": "Desktop image",
+            "into": "Digging",
+            "join": "Become a member",
+            "nice": "Pleasant",
+            "nine": "Supreme Court count",
+            "none": "Zilch",
+            "once": "A single time",
+            "onto": "Not fooled by",
+            "oven": "Pizzeria fixture",
+            "tone": "Muscle quality",
+            "tune": "Melody",
+            "unit": "Military group",
+            "unto": "Golden Rule preposition",
+            "vein": "Blood vessel",
+            "vent": "Blow off steam",
+            "vine": "Climbing plant",
+            "coven": "Group of witches",
+            "given": "Donated",
+            "going": "On the way out",
+            "joint": "Elbow or knee",
+            "ounce": "1/16 of a pound",
+            "tonic": "Gin mixer",
+            "tunic": "Roman garment",
+            "union": "Labor group",
+            "voice": "Express",
+            "citing": "Referring to",
+            "entice": "Lure",
+            "notice": "Catch sight of",
+            "noting": "Observing",
+            "outing": "Excursion",
+            "tuning": "Harpist's ritual",
+            "voting": "Tribal Council climax",
+            "invoice": "Bill",
+            "uniting": "Bringing together",
+            "venting": "Escape route",
+            "nicotine": "Alkaloid in tomatoes",
+            "cognitive": "Involving the intellect",
+            "incentive": "Carrot",
+            "incognito": "Undercover"
+        }
     },
     {
         "id": "test-edetcihyhrsaceit",
@@ -1355,41 +1813,103 @@
         ],
         "ranks": [
             {
-                "name": "Rank 1",
+                "name": "Bambino",
                 "points": 0
             },
             {
-                "name": "Rank 2",
-                "points": 13
+                "name": "Newbie",
+                "points": 10
             },
             {
-                "name": "Rank 3",
-                "points": 29
+                "name": "Rookie",
+                "points": 23
             },
             {
-                "name": "Rank 4",
-                "points": 52
+                "name": "Up-and-comer",
+                "points": 43
             },
             {
-                "name": "Rank 5",
-                "points": 85
+                "name": "Hotshot",
+                "points": 69
             },
             {
-                "name": "Rank 6",
-                "points": 121
+                "name": "Expert",
+                "points": 101
             },
             {
-                "name": "Rank 7",
-                "points": 170
+                "name": "Maven",
+                "points": 144
             },
             {
-                "name": "Rank 8",
-                "points": 242
+                "name": "Guru",
+                "points": 196
             },
             {
-                "name": "Rank 9",
+                "name": "Icon",
+                "points": 258
+            },
+            {
+                "name": "Grandmaster",
                 "points": 327
             }
-        ]
+        ],
+        "clues": {
+            "airs": "Broadcasts",
+            "chic": "Stylish",
+            "dice": "Casino cubes",
+            "diet": "What you eat",
+            "dire": "Urgent",
+            "dish": "Gossip",
+            "hair": "\"Aquarius\" musical",
+            "hats": "Boaters and bowlers",
+            "heir": "Next in line",
+            "hers": "That woman's",
+            "hide": "Conceal",
+            "hire": "Bring on board",
+            "iced": "On the rocks",
+            "iris": "Colored part of the eye",
+            "rest": "Take a break",
+            "rice": "Paella ingredient",
+            "rich": "Loaded",
+            "ride": "Carnival attraction",
+            "rise": "Get up",
+            "shed": "Get rid of",
+            "side": "Team",
+            "sire": "Father",
+            "stay": "Stick around",
+            "stir": "Use a swizzle stick",
+            "that": "Not this",
+            "they": "Gender-neutral pronoun",
+            "this": "Not that",
+            "tier": "Level",
+            "ties": "Connections",
+            "tire": "Grow weary",
+            "aside": "Out of the way",
+            "chest": "Treasure holder",
+            "crest": "Top of a wave",
+            "cried": "Wept",
+            "cries": "Weeps",
+            "ethic": "Moral principle",
+            "hairs": "Nitpickers split them",
+            "heirs": "They get what's coming to them",
+            "heist": "Bank job",
+            "hires": "Brings on board",
+            "shire": "English county",
+            "stair": "Part of a flight",
+            "taser": "Stun gun",
+            "their": "His and her",
+            "tiers": "Levels",
+            "tires": "Runs out of steam",
+            "reside": "Dwell",
+            "riches": "Wealth",
+            "satire": "Lampoon",
+            "stayed": "Hung around",
+            "theirs": "Not ours",
+            "thirst": "Craving",
+            "thrice": "Three times",
+            "cherish": "Hold dear",
+            "richest": "Most wealthy",
+            "cherished": "Held dear"
+        }
     }
 ]

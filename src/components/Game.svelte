@@ -418,53 +418,6 @@
 <Input isEnabled={game.isPlayingGame} ondispatch={game.dispatch} onrotate={rotateBoard} />
 
 <style>
-    .game-container {
-        --cols: 7;
-        --rows: 4;
-        --pad: var(--space-8);
-        display: grid;
-        place-items: center;
-        block-size: 100dvh;
-        padding: var(--pad);
-    }
-
-    .edge {
-        position: relative;
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-block-start: 2px solid var(--color-border);
-            border-inline-start: 2px solid var(--color-border);
-            pointer-events: none;
-        }
-    }
-
-    .game-grid {
-        position: relative;
-        display: grid;
-        inline-size: min(
-            calc(100vw - 2 * var(--pad)),
-            calc((100dvh - 2 * var(--pad)) * var(--cols) / var(--rows))
-        );
-        block-size: min(
-            calc(100dvh - 2 * var(--pad)),
-            calc((100vw - 2 * var(--pad)) * var(--rows) / var(--cols))
-        );
-        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: var(--z-dropdown);
-            border: 2px solid var(--color-border);
-            pointer-events: none;
-        }
-    }
-
     .board {
         grid-area: 1 / 2 / 5 / 6;
         overflow: hidden;
@@ -563,13 +516,7 @@
     }
 
     .controls {
-        touch-action: manipulation;
-        background-color: var(--color-surface);
         grid-area: 4 / 6 / 5 / 8;
-        display: grid;
-        min-block-size: 0;
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: 1fr;
         grid-template-areas: "pause rotate submit backspace";
 
         &.paused .control:not(.control-pause) {
@@ -577,38 +524,8 @@
         }
     }
 
-    .control {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-block-size: 0;
-        container-type: size;
-    }
-
-    .control-icon {
-        inline-size: min(80cqw, 60cqh);
-        block-size: min(80cqw, 60cqh);
-
-        & :global(svg) {
-            inline-size: 100%;
-            block-size: 100%;
-        }
-    }
-
     .control-pause {
         grid-area: pause;
-    }
-
-    .control-rotate {
-        grid-area: rotate;
-    }
-
-    .control-submit {
-        grid-area: submit;
-    }
-
-    .control-backspace {
-        grid-area: backspace;
     }
 
     .reveal {
@@ -620,13 +537,6 @@
     }
 
     @media (width <= 37.5rem) {
-        .game-container {
-            --cols: 4;
-            --rows: 7;
-            --pad: 0px;
-            align-content: start;
-        }
-
         .game-grid {
             transition: grid-template-rows var(--duration);
             grid-template-areas:
@@ -649,8 +559,6 @@
 
         .controls {
             grid-area: controls;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
             grid-template-areas:
                 "pause rotate"
                 "submit backspace";
