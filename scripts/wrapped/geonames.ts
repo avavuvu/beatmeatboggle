@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
-import { dataPath } from "../lib/paths"
+import { resolve } from "node:path"
+import { SCRIPTS_DIR } from "../lib/paths"
 
 const COUNTRY_ALIASES: Record<string, string> = { Türkiye: "Turkey", Palestine: "Palestinian Territory" }
 
@@ -16,9 +17,9 @@ const normalise = (name: string) =>
         .trim()
 
 export const loadGeocoder = () => {
-    const folder = dataPath("geonames")
-    const citiesFile = `${folder}/cities1000.txt`
-    const countriesFile = `${folder}/countryInfo.txt`
+    const folder = resolve(SCRIPTS_DIR, "wrapped/sources")
+    const citiesFile = resolve(folder, "cities1000.txt")
+    const countriesFile = resolve(folder, "countryInfo.txt")
     if (!existsSync(citiesFile) || !existsSync(countriesFile))
         throw new Error(`GeoNames data missing in ${folder}, see scripts/wrapped/geonames.ts`)
 

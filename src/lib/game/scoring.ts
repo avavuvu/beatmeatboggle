@@ -33,9 +33,9 @@ type Bonus = {
 
 export const HIDDEN_WORD_AND_RARE_LETTER_BONUSES_SINCE = "2026-10-24"
 
-const HIDDEN_WORD_POINTS = 4
-const RARE_LETTER_POINTS = 1
-const RARE_LETTERS = /[qjxz]/
+export const HIDDEN_WORD_POINTS = 4
+export const RARE_LETTER_POINTS = 1
+export const RARE_LETTERS = /[qjxz]/
 
 const newBonusesApply = (boardDate: string | null) =>
     boardDate === null || boardDate >= HIDDEN_WORD_AND_RARE_LETTER_BONUSES_SINCE

@@ -34,6 +34,7 @@
         onslideend,
         highlightPath = null,
         turns = 0,
+        usedTiles = null,
     }: {
         canAnimate: boolean
         grid: Grid
@@ -45,6 +46,7 @@
         onslideend: () => void
         highlightPath?: Array<number> | null
         turns?: number
+        usedTiles?: ReadonlySet<number> | null
     } = $props()
 
     const displayGrid = $derived(rotateGrid(grid, turns))
@@ -168,6 +170,7 @@
                 transform={`translate(${x}, ${y})`}
                 style="--board-delay: {secondAnimationDelay}ms;"
                 class:can-animate={canAnimate}
+                class:spent={usedTiles !== null && !usedTiles.has(index) && !path.includes(index)}
             >
                 <g
                     style="--r: {Math.random() * 72 -
@@ -321,6 +324,11 @@
     :global(.can-animate text) {
         animation: text-click-in 300ms ease backwards;
         animation-delay: var(--board-delay);
+    }
+
+    .spent {
+        --color-board: color-mix(in srgb, var(--color-foreground) 10%, var(--color-surface));
+        --color-tile-letter: color-mix(in srgb, var(--color-foreground) 45%, var(--color-surface));
     }
 
     g.can-animate > g {

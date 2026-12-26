@@ -127,6 +127,36 @@ export const findTilePath = (
 export const findPath = (grid: Grid, word: string): Array<number> | null =>
     findTilePath(grid, splitIntoTiles(word))
 
+export const getUsedTiles = (grid: Grid, words: ReadonlyArray<string>) => {
+    const used = new Set<number>()
+
+    const walk = (tiles: ReadonlyArray<string>, path: ReadonlyArray<number>) => {
+        if (path.length === tiles.length) {
+            for (const index of path) {
+                used.add(index)
+            }
+            return
+        }
+
+        for (const next of getNeighbours(grid, path[path.length - 1])) {
+            if (grid.letters[next] === tiles[path.length] && !path.includes(next)) {
+                walk(tiles, [...path, next])
+            }
+        }
+    }
+
+    for (const word of words) {
+        const tiles = splitIntoTiles(word)
+        for (const [index, letter] of grid.letters.entries()) {
+            if (letter === tiles[0]) {
+                walk(tiles, [index])
+            }
+        }
+    }
+
+    return used
+}
+
 export const getTileAtPoint = (grid: Grid, x: number, y: number): number => {
     const column = Math.floor(x)
     const row = Math.floor(y)

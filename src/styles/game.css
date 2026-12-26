@@ -1,0 +1,104 @@
+@layer components {
+    .game-container {
+        --cols: 7;
+        --rows: 4;
+        --pad: var(--space-8);
+
+        display: grid;
+        place-items: center;
+        block-size: 100svh;
+        padding: var(--pad);
+        touch-action: manipulation;
+    }
+
+    .edge {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-block-start: 2px solid var(--color-border);
+            border-inline-start: 2px solid var(--color-border);
+            pointer-events: none;
+        }
+    }
+
+    .game-grid {
+        position: relative;
+        display: grid;
+        inline-size: min(
+            calc(100vw - 2 * var(--pad)),
+            calc((100svh - 2 * var(--pad)) * var(--cols) / var(--rows))
+        );
+        block-size: min(
+            calc(100svh - 2 * var(--pad)),
+            calc((100vw - 2 * var(--pad)) * var(--rows) / var(--cols))
+        );
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: var(--z-dropdown);
+            border: 2px solid var(--color-border);
+            pointer-events: none;
+        }
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 1fr;
+        min-block-size: 0;
+        background-color: var(--color-surface);
+        touch-action: manipulation;
+    }
+
+    .control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 0;
+        container-type: size;
+    }
+
+    .control-icon {
+        inline-size: min(80cqw, 60cqh);
+        block-size: min(80cqw, 60cqh);
+
+        & svg {
+            inline-size: 100%;
+            block-size: 100%;
+        }
+    }
+
+    .control-rotate {
+        grid-area: rotate;
+    }
+
+    .control-submit {
+        grid-area: submit;
+    }
+
+    .control-backspace {
+        grid-area: backspace;
+    }
+
+    @media (width <= 37.5rem) {
+        .game-container {
+            --cols: 4;
+            --rows: 7;
+            --pad: 0px;
+
+            align-content: start;
+        }
+
+        .controls {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+    }
+}
