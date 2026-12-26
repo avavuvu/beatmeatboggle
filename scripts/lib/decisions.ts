@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { SCRIPTS_DIR } from "./paths"
-import { WORD_DECISIONS, type WordDecision } from "../../db/schema"
+
+export const WORD_DECISIONS = ["target", "bonus", "dirty", "remove"] as const
+export type WordDecision = (typeof WORD_DECISIONS)[number]
 
 export interface DecisionRow { word: string, decision: WordDecision, note: string }
 

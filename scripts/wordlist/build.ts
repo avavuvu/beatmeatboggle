@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, resolve } from "node:path"
-import { readDecisions, ROOT_DIR, SCRIPTS_DIR } from "../lib"
-import type { WordDecision } from "../../db/schema"
+import { readDecisions, ROOT_DIR, SCRIPTS_DIR, type WordDecision } from "../lib"
 
 const SOURCES_DIR = resolve(SCRIPTS_DIR, "wordlist/sources")
 const STATIC_DIR = resolve(ROOT_DIR, "static")

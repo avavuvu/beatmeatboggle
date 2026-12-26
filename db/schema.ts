@@ -7,9 +7,7 @@ import {
     timestamp,
     index,
     primaryKey,
-    check,
 } from "drizzle-orm/pg-core"
-import { sql } from "drizzle-orm"
 import type { AccountSettings } from "../src/lib/account/settings"
 
 export const boards = pgTable("boards", {
@@ -83,16 +81,3 @@ export const loginCodes = pgTable("login_codes", {
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 })
-
-export const WORD_DECISIONS = ["target", "bonus", "dirty", "remove"] as const
-export type WordDecision = (typeof WORD_DECISIONS)[number]
-
-export const wordDecisions = pgTable("word_decisions", {
-    word: varchar("word", { length: 32 }).primaryKey(),
-    decision: varchar("decision", { length: 10 }).$type<WordDecision>().notNull(),
-    note: varchar("note", { length: 200 }),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-    check("word_decisions_word_lowercase", sql`${table.word} ~ '^[a-z]+$'`),
-    check("word_decisions_decision_known", sql`${table.decision} IN ('target', 'bonus', 'dirty', 'remove')`),
-])
