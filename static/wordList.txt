@@ -34674,7 +34674,6 @@ girlishly
 girlishness
 girls
 girly
-giro
 giros
 girt
 girth
@@ -37029,6 +37028,7 @@ handcuffed
 handcuffing
 handcuffs
 handed
+handedly
 handedness
 handful
 handfuls
@@ -39181,7 +39181,6 @@ hopsacking
 hopsacks
 hopscotch
 hoptoad
-horas
 horde
 horded
 hordes

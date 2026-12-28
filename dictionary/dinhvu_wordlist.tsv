@@ -34675,7 +34675,6 @@ girlishly	bonus	all		45	1.22			form of girlish
 girlishness	bonus	all		46	1.12			form of girlish
 girls	target	all		100	5.17	50	245	12dicts
 girly	target	all		99	3.23			12dicts
-giro	bonus	all		65	3.03	103	6172	12dicts
 giros	bonus	all		14	1.19	19	1179	12dicts
 girt	bonus	all		53	1.95	131	2667	12dicts
 girth	target	all		91	2.92	237	1635	12dicts
@@ -37030,6 +37029,7 @@ handcuffed	target	all		97	3.07			12dicts
 handcuffing	target	all		85	2.05			12dicts
 handcuffs	target	all		98	3.21			12dicts
 handed	target	all		100	4.42			12dicts
+handedly	bonus	all		92	3.20			added
 handedness	target	all		83	2.55			form of handed
 handful	target	all		99	4.11			12dicts
 handfuls	target	all		88	2.60			12dicts
@@ -39182,7 +39182,6 @@ hopsacking	bonus	all		30	0.00			compound of hop + sacking
 hopsacks	bonus	all		20	0.00			compound of hop + sacks
 hopscotch	target	all		86	2.38			12dicts
 hoptoad	bonus	all		31	0.00			compound of hop + toad
-horas	bonus	all		38	2.06	7	3033	added
 horde	target	all		89	3.23	230	2369	12dicts
 horded	bonus	all		19	0.00			form of horde
 hordes	target	all		92	3.16			12dicts
