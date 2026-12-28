@@ -6,11 +6,6 @@ import {
     wordLengthToPoints,
 } from "../game/scoring"
 
-export type Rank = {
-    readonly name: string
-    readonly points: number
-}
-
 export type Puzzle = {
     readonly id: string
     readonly grid: Grid
@@ -18,7 +13,6 @@ export type Puzzle = {
     readonly targets: ReadonlyArray<string>
     readonly bonusWords: ReadonlyArray<string>
     readonly dirtyWords: ReadonlyArray<string>
-    readonly ranks: ReadonlyArray<Rank>
     readonly clues?: Readonly<Record<string, string | undefined>>
 }
 
@@ -30,18 +24,8 @@ export type WordHint = {
 }
 
 export const EMPTY_WORD_HINT: WordHint = { letters: 0, hasClue: false }
-export const CLUE_HINT_COST = 1
-export const LETTER_HINT_COST = 2
 
-export type PuzzleScoreItem = {
-    readonly points: number
-    readonly reason: "length" | "bonus" | "dirty" | "key word" | "rare letter" | "hint"
-}
-
-export type PuzzleWordScore = {
-    readonly points: number
-    readonly breakdown: ReadonlyArray<PuzzleScoreItem>
-}
+export type WordReason = "length" | "bonus" | "dirty" | "key word" | "rare letter"
 
 export type FoundWords = {
     readonly foundTargets: ReadonlyArray<string>
@@ -63,22 +47,9 @@ export type LengthGroup = WordGroup & {
 }
 
 export const MINIMUM_WORD_LENGTH = 4
-export const PERFECTIONIST_RANK_NAME = "Perfectionist"
-
-export const isPerfectionist = (puzzle: Puzzle, found: FoundWords) =>
-    puzzle.bonusWords.length + puzzle.dirtyWords.length > 0 &&
-    found.foundTargets.length === puzzle.targets.length &&
-    found.foundBonus.length === puzzle.bonusWords.length &&
-    found.foundDirty.length === puzzle.dirtyWords.length
-
-export const getRankName = (puzzle: Puzzle, found: FoundWords) => {
-    if (isPerfectionist(puzzle, found)) {
-        return PERFECTIONIST_RANK_NAME
-    }
-
-    const index = getRankIndex(puzzle, getScore(puzzle, found))
-    return puzzle.ranks[index]?.name ?? null
-}
+export const COMPLETE_PERCENT = 100
+export const HINTED_MAXIMUM_PERCENT = 149
+export const PERCENT_LEVELS = [0, 15, 40, 70, 100, 125, 150, 175] as const
 
 export const getWordKind = (puzzle: Puzzle, word: string): WordKind | null => {
     if (puzzle.targets.includes(word)) {
@@ -99,83 +70,83 @@ export const getWordHint = (
     word: string
 ): WordHint => hints?.[word] ?? EMPTY_WORD_HINT
 
-const getTargetWordBreakdown = (puzzle: Puzzle, word: string): Array<PuzzleScoreItem> => {
-    const items: Array<PuzzleScoreItem> = [
-        { points: wordLengthToPoints(word), reason: "length" },
-    ]
+export const getTargetPoints = (puzzle: Puzzle, word: string) =>
+    wordLengthToPoints(word) +
+    (word === puzzle.keyWord ? HIDDEN_WORD_POINTS : 0) +
+    (RARE_LETTERS.test(word) ? RARE_LETTER_POINTS : 0)
 
+export const getWordReasons = (puzzle: Puzzle, word: string, kind: WordKind): Array<WordReason> => {
+    if (kind !== "target") {
+        return [kind]
+    }
+
+    const reasons: Array<WordReason> = ["length"]
     if (word === puzzle.keyWord) {
-        items.push({ points: HIDDEN_WORD_POINTS, reason: "key word" })
+        reasons.push("key word")
     }
     if (RARE_LETTERS.test(word)) {
-        items.push({ points: RARE_LETTER_POINTS, reason: "rare letter" })
+        reasons.push("rare letter")
     }
-
-    return items
+    return reasons
 }
 
-export const getHintCost = (puzzle: Puzzle, word: string, hint: WordHint = EMPTY_WORD_HINT) => {
-    const raw = hint.letters * LETTER_HINT_COST + (hint.hasClue ? CLUE_HINT_COST : 0)
-    if (raw <= 0) {
-        return 0
-    }
+const getTotalPoints = (puzzle: Puzzle, words: ReadonlyArray<string>) =>
+    words.reduce((total, word) => total + getTargetPoints(puzzle, word), 0)
 
-    const fullPoints = getTargetWordBreakdown(puzzle, word).reduce(
-        (total, item) => total + item.points,
-        0
-    )
-    return Math.min(fullPoints, raw)
+export const getMaximumScore = (puzzle: Puzzle) => getTotalPoints(puzzle, puzzle.targets)
+
+export const isPuzzleComplete = (puzzle: Puzzle, found: FoundWords) =>
+    found.foundTargets.length === puzzle.targets.length
+
+export const hasUsedHints = (found: FoundWords) =>
+    Object.values(found.hints ?? {}).some((hint) => hint.hasClue || hint.letters > 0)
+
+export const getBonusCount = (found: FoundWords) =>
+    found.foundBonus.length + found.foundDirty.length
+
+const getBonusPercent = (puzzle: Puzzle, found: FoundWords) =>
+    puzzle.bonusWords.length === 0
+        ? 0
+        : Math.min(100, Math.floor((getBonusCount(found) * 100) / puzzle.bonusWords.length))
+
+const getMaximumPercent = (puzzle: Puzzle, found: FoundWords) => {
+    if (puzzle.bonusWords.length === 0) {
+        return COMPLETE_PERCENT
+    }
+    return hasUsedHints(found) ? HINTED_MAXIMUM_PERCENT : COMPLETE_PERCENT * 2
 }
 
-export const getWordScore = (
-    puzzle: Puzzle,
-    word: string,
-    kind: WordKind | null = getWordKind(puzzle, word),
-    hint: WordHint = EMPTY_WORD_HINT
-): PuzzleWordScore => {
-    if (kind === null) {
-        return { points: 0, breakdown: [] }
-    }
-
-    const targetBreakdown = getTargetWordBreakdown(puzzle, word)
-    const fullPoints = targetBreakdown.reduce((total, item) => total + item.points, 0)
-
-    if (kind === "target") {
-        const hintCost = Math.min(
-            fullPoints,
-            hint.letters * LETTER_HINT_COST + (hint.hasClue ? CLUE_HINT_COST : 0)
+export const getPercent = (puzzle: Puzzle, found: FoundWords) => {
+    if (!isPuzzleComplete(puzzle, found)) {
+        return Math.floor(
+            (getTotalPoints(puzzle, found.foundTargets) * 100) / getMaximumScore(puzzle)
         )
-        const breakdown =
-            hintCost > 0
-                ? [...targetBreakdown, { points: -hintCost, reason: "hint" as const }]
-                : targetBreakdown
-        return { points: fullPoints - hintCost, breakdown }
     }
 
-    const points = Math.floor(fullPoints / 2)
-    return { points, breakdown: [{ points, reason: kind }] }
+    return Math.min(
+        COMPLETE_PERCENT + getBonusPercent(puzzle, found),
+        getMaximumPercent(puzzle, found)
+    )
 }
 
-export const getWordPoints = (
-    puzzle: Puzzle,
-    word: string,
-    kind: WordKind | null = getWordKind(puzzle, word),
-    hint: WordHint = EMPTY_WORD_HINT
-) => getWordScore(puzzle, word, kind, hint).points
+export const getLevelIndex = (percent: number) =>
+    PERCENT_LEVELS.findLastIndex((level) => percent >= level)
 
-export const getScore = (puzzle: Puzzle, found: FoundWords) =>
-    found.foundTargets.reduce(
-        (total, word) => total + getWordPoints(puzzle, word, "target", getWordHint(found.hints, word)),
-        0
-    ) +
-    found.foundBonus.reduce((total, word) => total + getWordPoints(puzzle, word, "bonus"), 0) +
-    found.foundDirty.reduce((total, word) => total + getWordPoints(puzzle, word, "dirty"), 0)
+export type BonusGoal = { readonly percent: number, readonly wordsNeeded: number }
 
-export const getMaximumScore = (puzzle: Puzzle) =>
-    puzzle.targets.reduce((total, word) => total + getWordPoints(puzzle, word, "target"), 0)
+export const getNextBonusGoal = (puzzle: Puzzle, found: FoundWords): BonusGoal | null => {
+    const percent = getPercent(puzzle, found)
+    const maximum = getMaximumPercent(puzzle, found)
+    const next = [...PERCENT_LEVELS, COMPLETE_PERCENT * 2].find(
+        (level) => level > COMPLETE_PERCENT && level > percent && level <= maximum
+    )
+    if (next === undefined) {
+        return null
+    }
 
-export const getRankIndex = (puzzle: Puzzle, score: number) =>
-    puzzle.ranks.findLastIndex((rank) => score >= rank.points)
+    const wordsForLevel = Math.ceil(((next - COMPLETE_PERCENT) * puzzle.bonusWords.length) / 100)
+    return { percent: next, wordsNeeded: wordsForLevel - getBonusCount(found) }
+}
 
 const getTargetLengths = (puzzle: Puzzle) =>
     [...new Set(puzzle.targets.map((word) => word.length))].sort((a, b) => a - b)
