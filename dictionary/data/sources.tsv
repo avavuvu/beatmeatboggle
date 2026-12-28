@@ -1,0 +1,6 @@
+name	file	url	member	sha256	licence	used_for	credit
+12dicts 3of6game	3of6game.txt	https://downloads.sourceforge.net/wordlist/12dicts-6.0.2.zip	International/3of6game.txt	ad7b041b98e09a30ae9f4938ac24ca919a434b021a6b8582a69ad5d4863dabf0	Public domain	words, score	Alan Beale, 12dicts
+ENABLE	enable1.txt	https://raw.githubusercontent.com/dolph/dictionary/233d25a56b9ac8bef906916ccf091a976995cce0/enable1.txt		3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89	Public domain	words	Alan Beale and M. Cooper, ENABLE
+Collaborative Word List	xwordlist.dict	https://raw.githubusercontent.com/Crossword-Nexus/collaborative-word-list/b51b2ad6876c1dc3f9df212e1ed8535fc9e4770a/xwordlist.dict		a945a839a5f1e6f48caf9c8de446e5cd85f3567d7f62afcf54c6b738e8906ff4	MIT	words	Crossword Nexus, Collaborative Word List
+SUBTLEX-US	subtlex_us.txt	https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/subtlexus2.zip	SUBTLEXus74286wordstextversion.txt	c5f86f065fc5d057fbf366433b8c5ca550aa7c24e128362dea4394f2b29c86e4	Terms unclear: only derived scores are published	words, score	Brysbaert and New (2009), SUBTLEX-US
+wordfreq 3.1.1		https://pypi.org/project/wordfreq/3.1.1/			CC BY-SA 4.0 (data)	words, tier, score	Robyn Speer, wordfreq
