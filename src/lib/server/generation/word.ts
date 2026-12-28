@@ -3,10 +3,7 @@ import { splitIntoTiles } from "../../board/grid"
 import { solve } from "../../dictionary/solver"
 import { pick, shuffle, type Rng } from "./rng"
 import { CONSONANT_POOL, VOWEL_POOL, isVowel } from "./letters"
-
-
-const usedLetters = (board: string[], size: number) =>
-    new Set([...solve(board, size)].join(""))
+import { findDeadTiles } from "./deadTiles"
 
 export const constructWord = (
     rng: Rng,
@@ -107,10 +104,7 @@ export const constructWord = (
 
     const repairPool = [...VOWEL_POOL, ...CONSONANT_POOL]
     for (let attempt = 0; attempt < 20; attempt++) {
-        const used = usedLetters(board, size)
-        const dead = board.flatMap((letter, index) =>
-            used.has(letter) ? [] : [index]
-        )
+        const dead = findDeadTiles(board, size, solve(board, size), chosen)
         if (dead.length === 0) break
         for (const index of dead) board[index] = pick(rng, repairPool)
     }

@@ -1,10 +1,37 @@
 word	decision	note
+abigail	remove	proper noun
+acropolis	remove	proper noun
 admiralty	target	
+afghani	remove	proper noun
+afghanis	remove	proper noun
+aggie	remove	proper noun
+aggies	remove	proper noun
+alameda	remove	proper noun
+alamedas	remove	proper noun
+alamo	remove	proper noun
+alamos	remove	proper noun
+alaska	remove	proper noun
+aldrin	remove	proper noun
+alexander	remove	proper noun
+althea	remove	proper noun
+amazonian	remove	proper noun
 anal	dirty	
+andromeda	remove	proper noun
+angelus	remove	proper noun
 ankh	bonus	
 ankhs	bonus	
 anus	dirty	
 anuses	dirty	
+apache	remove	proper noun
+apaches	remove	proper noun
+aphrodite	remove	proper noun
+apollo	remove	proper noun
+apollos	remove	proper noun
+arabic	remove	proper noun
+argentine	remove	proper noun
+argonauts	remove	proper noun
+argus	remove	proper noun
+ariel	remove	proper noun
 arse	dirty	
 arsehole	dirty	
 arseholes	dirty	
@@ -14,12 +41,41 @@ asses	dirty
 asshole	dirty	
 assholes	dirty	
 avant	target	
+avast	remove	proper noun
+babbitt	remove	proper noun
+bailey	remove	proper noun
+baileys	remove	proper noun
+balboa	remove	proper noun
 balls	dirty	
 ballsy	dirty	
+bangkok	remove	proper noun
 bao	bonus	
 baos	bonus	
+baptist	remove	proper noun
+baptists	remove	proper noun
+barlow	remove	proper noun
 bastard	dirty	
 bastards	dirty	
+bates	remove	proper noun
+becket	remove	proper noun
+bedouin	remove	proper noun
+bedouins	remove	proper noun
+belvedere	remove	proper noun
+benadryl	remove	proper noun
+benedict	remove	proper noun
+benjamin	remove	proper noun
+benjamins	remove	proper noun
+benny	remove	proper noun
+beretta	remove	proper noun
+berettas	remove	proper noun
+berlin	remove	proper noun
+bertha	remove	proper noun
+berthas	remove	proper noun
+bethesda	remove	proper noun
+bigfoot	remove	proper noun
+bilbo	remove	proper noun
+billie	remove	proper noun
+billies	remove	proper noun
 bitch	dirty	
 bitched	dirty	
 bitches	dirty	
@@ -27,39 +83,115 @@ bitchier	dirty
 bitchiest	dirty	
 bitching	dirty	
 bitchy	dirty	
+bluebeard	remove	proper noun
+blume	remove	proper noun
+bodhisattva	remove	proper noun
+bohemia	remove	proper noun
+bolivar	remove	proper noun
+bolivia	remove	proper noun
 bollocks	dirty	
 boner	dirty	
 boners	dirty	
+bonnie	remove	proper noun
 boob	dirty	
 boobies	dirty	
 boobs	dirty	
 booby	dirty	
+bordeaux	remove	proper noun
+boston	remove	proper noun
+bouvier	remove	proper noun
+bowery	remove	proper noun
+bowman	remove	proper noun
+brahma	remove	proper noun
+brahmas	remove	proper noun
+brava	remove	proper noun
+brazil	remove	proper noun
+brent	remove	proper noun
+bristol	remove	proper noun
+britannia	remove	proper noun
+brits	remove	proper noun
+britt	remove	proper noun
+brock	remove	proper noun
+bruins	remove	proper noun
+buddha	remove	proper noun
+buffy	remove	proper noun
 bugger	dirty	
 buggered	dirty	
 buggering	dirty	
 buggers	dirty	
+burgess	remove	proper noun
+burton	remove	proper noun
 butt	dirty	
 butts	dirty	
+caesar	remove	proper noun
+caesars	remove	proper noun
+capote	remove	proper noun
 cark	bonus	
 carked	bonus	
 carking	bonus	
 carks	bonus	
+carmen	remove	proper noun
+carney	remove	proper noun
+carter	remove	proper noun
+carters	remove	proper noun
+catholics	remove	proper noun
+cavaliers	remove	proper noun
+cayman	remove	proper noun
+celeste	remove	proper noun
+celts	remove	proper noun
 centric	target	
+chablis	remove	proper noun
+chang	remove	proper noun
+changs	remove	proper noun
+chapman	remove	proper noun
+charley	remove	proper noun
+charlotte	remove	proper noun
+cheerios	remove	proper noun
+cheshire	remove	proper noun
+chevy	remove	proper noun
+chianti	remove	proper noun
+chiantis	remove	proper noun
+chicano	remove	proper noun
+chicanos	remove	proper noun
+chinook	remove	proper noun
+chopin	remove	proper noun
+christie	remove	proper noun
+christy	remove	proper noun
+chucky	remove	proper noun
+cicero	remove	proper noun
+cisco	remove	proper noun
+clarence	remove	proper noun
+clift	remove	proper noun
+cline	remove	proper noun
 cock	dirty	
 cocked	dirty	
 cocking	dirty	
 cocks	dirty	
+coles	remove	proper noun
+colin	remove	proper noun
+collins	remove	proper noun
+colorado	remove	proper noun
+colosseum	remove	proper noun
 condom	dirty	
 condoms	dirty	
+coney	remove	proper noun
+congo	remove	proper noun
 contra	target	
 cooee	bonus	
 cooeed	bonus	
 cooeeing	bonus	
 cooees	bonus	
+coolie	remove	offensive
+coolies	remove	offensive
 coon	remove	offensive
 coons	remove	offensive
 coonskin	remove	offensive
 coonskins	remove	offensive
+cordoba	remove	proper noun
+corky	remove	proper noun
+cossack	remove	proper noun
+cossacks	remove	proper noun
+costa	remove	proper noun
 crap	dirty	
 crapped	dirty	
 crappier	dirty	
@@ -73,23 +205,64 @@ crypto	target
 cum	dirty	
 cunt	dirty	
 cunts	dirty	
+curie	remove	proper noun
+curies	remove	proper noun
 cyber	target	
+cyprus	remove	proper noun
+dago	remove	offensive
+dagoes	remove	offensive
+dagos	remove	offensive
+dalton	remove	proper noun
+daltons	remove	proper noun
+daphne	remove	proper noun
 darkie	remove	offensive
 darkies	remove	offensive
+dateline	remove	proper noun
+datelines	remove	proper noun
+davenport	remove	proper noun
+davies	remove	proper noun
+degas	remove	proper noun
 devon	bonus	
+dewar	remove	proper noun
+dewars	remove	proper noun
+dexter	remove	proper noun
+dharma	remove	proper noun
 dick	dirty	
 dickhead	dirty	
 dickheads	dirty	
+dickie	remove	proper noun
+dickies	remove	proper noun
 dicks	dirty	
 dildo	dirty	
 dildos	dirty	
+dolce	remove	proper noun
+dominique	remove	proper noun
+donna	remove	proper noun
+donne	remove	proper noun
+dorado	remove	proper noun
 dumpster	target	
+dutch	remove	proper noun
+dutchman	remove	proper noun
+easter	remove	proper noun
+easters	remove	proper noun
 ebooks	target	
 egyptian	remove	offensive
 egyptians	remove	offensive
+einstein	remove	proper noun
+einsteins	remove	proper noun
 electro	target	
+elysian	remove	proper noun
+embarcadero	remove	proper noun
+energizer	remove	proper noun
+english	remove	proper noun
+epsilon	remove	proper noun
+epsilons	remove	proper noun
+erica	remove	proper noun
 erotic	dirty	
 erotica	dirty	
+escalade	remove	proper noun
+evite	remove	proper noun
+evites	remove	proper noun
 excellency	target	
 fagged	remove	offensive
 fagging	remove	offensive
@@ -100,32 +273,91 @@ fap	dirty
 fapped	dirty	
 fapping	dirty	
 faps	dirty	
+faraday	remove	proper noun
+faradays	remove	proper noun
+farrow	remove	proper noun
+firebird	remove	proper noun
+firestone	remove	proper noun
+fitch	remove	proper noun
+flemish	remove	proper noun
+fletcher	remove	proper noun
+florence	remove	proper noun
+flossie	remove	proper noun
+formica	remove	proper noun
+fowler	remove	proper noun
+frankfurt	remove	proper noun
+franklin	remove	proper noun
+freemason	remove	proper noun
+freemasons	remove	proper noun
+french	remove	proper noun
 fuck	dirty	
 fucked	dirty	
 fucker	dirty	
 fuckers	dirty	
 fucking	dirty	
 fucks	dirty	
+fulham	remove	proper noun
+galilee	remove	proper noun
+garibaldi	remove	proper noun
+garth	remove	proper noun
+geneva	remove	proper noun
+genoa	remove	proper noun
+german	remove	proper noun
+germanic	remove	proper noun
+germans	remove	proper noun
+gestapo	remove	proper noun
+gibson	remove	proper noun
+gibsons	remove	proper noun
+gilbert	remove	proper noun
+gladstone	remove	proper noun
+gloria	remove	proper noun
 glover	target	
 gollies	remove	offensive
 golliwog	remove	offensive
 golliwogs	remove	offensive
+gomer	remove	proper noun
 gonad	dirty	
 gonads	dirty	
+goodman	remove	proper noun
 gook	remove	offensive
+goonies	remove	proper noun
+graham	remove	proper noun
+grahams	remove	proper noun
+gramps	remove	proper noun
+granger	remove	proper noun
+greek	remove	proper noun
 groin	dirty	
 groins	dirty	
+guernsey	remove	proper noun
 gyp	remove	offensive
 gypped	remove	offensive
 gypping	remove	offensive
 gyps	remove	offensive
 gypsies	remove	offensive
 gypsy	remove	offensive
+hamburg	remove	proper noun
+hansel	remove	proper noun
+harper	remove	proper noun
+harpers	remove	proper noun
+hayward	remove	proper noun
+helios	remove	proper noun
+henries	remove	proper noun
+henry	remove	proper noun
+hercules	remove	proper noun
+hidalgo	remove	proper noun
 highness	target	
 hobbit	target	
 hoe	dirty	
 hoes	dirty	
+hogan	remove	proper noun
+hogans	remove	proper noun
+holden	remove	proper noun
+holland	remove	proper noun
 hon	remove	offensive
+honda	remove	proper noun
+hondas	remove	proper noun
+honkies	remove	offensive
+honky	remove	offensive
 hoon	bonus	
 hooned	bonus	
 hooning	bonus	
@@ -134,26 +366,143 @@ hooper	target
 hornier	dirty	
 horniest	dirty	
 horny	dirty	
+hoyle	remove	proper noun
 hydro	target	
 ilea	remove	
 ileum	remove	
 ism	remove	
 isms	remove	
+janes	remove	proper noun
+japan	remove	proper noun
+jasper	remove	proper noun
 jenny	bonus	
+jerry	remove	proper noun
+jesse	remove	proper noun
+jesuit	remove	proper noun
+jesuits	remove	proper noun
+jiminy	remove	proper noun
+johannes	remove	proper noun
+johnnie	remove	proper noun
+johnnies	remove	proper noun
+johnson	remove	proper noun
+johnsons	remove	proper noun
+jones	remove	proper noun
+jordan	remove	proper noun
+jordans	remove	proper noun
+joseph	remove	proper noun
+josephs	remove	proper noun
+judas	remove	proper noun
+jurassic	remove	proper noun
+kabbalah	remove	proper noun
+kashmir	remove	proper noun
+kelly	remove	proper noun
+kerry	remove	proper noun
 kike	remove	offensive
 kikes	remove	offensive
+kleenex	remove	proper noun
+knickerbocker	remove	proper noun
+knickerbockers	remove	proper noun
+kraft	remove	proper noun
+kremlin	remove	proper noun
+lacey	remove	proper noun
+laguna	remove	proper noun
+laker	remove	proper noun
+lakers	remove	proper noun
+lambert	remove	proper noun
+landers	remove	proper noun
+langley	remove	proper noun
+laura	remove	proper noun
+leary	remove	proper noun
+leone	remove	proper noun
+leones	remove	proper noun
+levin	remove	proper noun
+lewis	remove	proper noun
+libra	remove	proper noun
+libras	remove	proper noun
+lister	remove	proper noun
+logan	remove	proper noun
 lol	bonus	
+louie	remove	proper noun
+louis	remove	proper noun
+lucifer	remove	proper noun
+luger	remove	proper noun
+lugers	remove	proper noun
+mackinaw	remove	proper noun
+madeira	remove	proper noun
+madeiras	remove	proper noun
+madeleine	remove	proper noun
+madeleines	remove	proper noun
+mamie	remove	proper noun
+manhattan	remove	proper noun
+manhattans	remove	proper noun
+marcel	remove	proper noun
+maria	remove	proper noun
+marseille	remove	proper noun
+marseilles	remove	proper noun
+marshall	remove	proper noun
 martian	target	
+martians	remove	proper noun
+masonic	remove	proper noun
+matilda	remove	proper noun
+mavis	remove	proper noun
+maxwell	remove	proper noun
+mayan	remove	proper noun
+mayflower	remove	proper noun
+medicaid	remove	proper noun
+medicare	remove	proper noun
+medina	remove	proper noun
+mediterranean	remove	proper noun
+mercer	remove	proper noun
+merle	remove	proper noun
+merlin	remove	proper noun
+merlins	remove	proper noun
+mesozoic	remove	proper noun
+methodist	remove	proper noun
+methodists	remove	proper noun
 metrics	target	
+midget	remove	offensive
+midgets	remove	offensive
+midland	remove	proper noun
+midlands	remove	proper noun
+mikado	remove	proper noun
+mikados	remove	proper noun
 mog	bonus	
 mogged	bonus	
 mogging	bonus	
 mogs	bonus	
+moira	remove	proper noun
+molly	remove	proper noun
+mongol	remove	proper noun
+mongolian	remove	proper noun
+mongoloid	remove	offensive
+mongoloids	remove	offensive
+mongols	remove	proper noun
 monsieur	target	
+monte	remove	proper noun
+moorish	remove	proper noun
+morales	remove	proper noun
+morello	remove	proper noun
+morgan	remove	proper noun
+morocco	remove	proper noun
+morris	remove	proper noun
+morse	remove	proper noun
+moulin	remove	proper noun
 mulatto	remove	offensive
 mulattoes	remove	offensive
 mulattos	remove	offensive
+muller	remove	proper noun
+munster	remove	proper noun
+munsters	remove	proper noun
+murphy	remove	proper noun
+muskie	remove	proper noun
+nancy	remove	proper noun
+napoleon	remove	proper noun
 natal	target	
+negress	remove	offensive
+negresses	remove	offensive
+nelson	remove	proper noun
+nelsons	remove	proper noun
+nickelodeon	remove	proper noun
 nigga	remove	offensive
 niggas	remove	offensive
 niggaz	remove	offensive
@@ -162,31 +511,71 @@ niggers	remove	offensive
 nipple	dirty	
 nipples	dirty	
 noel	bonus	
+nordic	remove	proper noun
 nudist	dirty	
 nudists	dirty	
+odeon	remove	proper noun
 oilers	target	
 optimization	target	
 orgasm	dirty	
 orgasms	dirty	
+paleozoic	remove	proper noun
+palmer	remove	proper noun
+pandora	remove	proper noun
+papist	remove	offensive
+papists	remove	offensive
+paris	remove	proper noun
+parker	remove	proper noun
+pascal	remove	proper noun
+pascals	remove	proper noun
+passover	remove	proper noun
+passovers	remove	proper noun
+pawnee	remove	proper noun
+pawnees	remove	proper noun
+pedro	remove	proper noun
 penis	dirty	
 penises	dirty	
 pervert	dirty	
 perverted	dirty	
 perverts	dirty	
 pho	bonus	
+phoebe	remove	proper noun
+phoebes	remove	proper noun
+piedmont	remove	proper noun
+pilar	remove	proper noun
+pinta	remove	proper noun
 piss	dirty	
 pissed	dirty	
 pisses	dirty	
 pissing	dirty	
+pollack	remove	proper noun
+pollock	remove	proper noun
+ponderosa	remove	proper noun
 poofter	remove	offensive
 poofters	remove	offensive
+porgies	remove	proper noun
+porgy	remove	proper noun
 porn	dirty	
 porno	dirty	
 positivity	target	
+presbyterian	remove	proper noun
+presidio	remove	proper noun
+presidios	remove	proper noun
+protestant	remove	proper noun
+protestants	remove	proper noun
+pullman	remove	proper noun
 pussies	dirty	
 pussy	dirty	
+quaker	remove	proper noun
+quakers	remove	proper noun
 quasi	target	
+quixote	remove	proper noun
+ralph	remove	proper noun
+ramada	remove	proper noun
+ramadas	remove	proper noun
 ramen	target	
+rancho	remove	proper noun
+ranchos	remove	proper noun
 rape	remove	offensive
 raped	remove	offensive
 rapes	remove	offensive
@@ -195,8 +584,11 @@ rapist	remove	offensive
 rapists	remove	offensive
 rectum	dirty	
 rectums	dirty	
+redding	remove	proper noun
 redskin	remove	offensive
 redskins	remove	offensive
+reeves	remove	proper noun
+regina	remove	proper noun
 rego	bonus	
 relatable	target	
 retard	remove	offensive
@@ -206,19 +598,55 @@ retarding	remove	offensive
 retards	remove	offensive
 rhea	bonus	
 rheas	bonus	
+rialto	remove	proper noun
+rialtos	remove	proper noun
 riced	bonus	
 ricer	bonus	
 ricing	bonus	
+riley	remove	proper noun
+rishi	remove	proper noun
+riviera	remove	proper noun
+rivieras	remove	proper noun
+robbins	remove	proper noun
+roebuck	remove	proper noun
+romano	remove	proper noun
+romans	remove	proper noun
+roscoe	remove	proper noun
+rouen	remove	proper noun
+rousseau	remove	proper noun
+sabbath	remove	proper noun
+sabbaths	remove	proper noun
+salinas	remove	proper noun
+samaritan	remove	proper noun
+santos	remove	proper noun
+sawyer	remove	proper noun
+sawyers	remove	proper noun
+scotia	remove	proper noun
+scots	remove	proper noun
+scottie	remove	proper noun
+scotties	remove	proper noun
 scrotum	dirty	
 scrotums	dirty	
+seine	remove	proper noun
 semen	dirty	
+seneca	remove	proper noun
+senecas	remove	proper noun
+seton	remove	proper noun
 sex	dirty	
 sexed	dirty	
 sexes	dirty	
 sexier	dirty	
 sexiest	dirty	
 sexy	dirty	
+sharif	remove	proper noun
+sharifs	remove	proper noun
 shat	dirty	
+shawn	remove	proper noun
+shazam	remove	proper noun
+sheepshead	remove	proper noun
+sherlock	remove	proper noun
+shetland	remove	proper noun
+shetlands	remove	proper noun
 shit	dirty	
 shite	dirty	
 shites	dirty	
@@ -228,47 +656,137 @@ shittier	dirty
 shittiest	dirty	
 shitting	dirty	
 shitty	dirty	
+shiva	remove	proper noun
+shriver	remove	proper noun
+siamese	remove	proper noun
+siameses	remove	proper noun
 sigma	target	
+silesia	remove	proper noun
+silva	remove	proper noun
+skinner	remove	proper noun
+slater	remove	proper noun
+slaters	remove	proper noun
 slut	dirty	
 sluts	dirty	
 slutty	dirty	
+smithers	remove	proper noun
+snider	remove	proper noun
+sodom	remove	proper noun
+somerset	remove	proper noun
+sonics	remove	proper noun
 sorta	target	
+spastic	remove	offensive
+spastics	remove	offensive
+spencer	remove	proper noun
 sperm	dirty	
+spic	remove	offensive
+spics	remove	offensive
+spitz	remove	proper noun
+sputnik	remove	proper noun
+squaw	remove	offensive
+squaws	remove	offensive
+stella	remove	proper noun
+stellas	remove	proper noun
+stetson	remove	proper noun
+stetsons	remove	proper noun
+stygian	remove	proper noun
+sucre	remove	proper noun
+swiss	remove	proper noun
+sykes	remove	proper noun
+tarzan	remove	proper noun
+teflon	remove	proper noun
+telluride	remove	proper noun
+templar	remove	proper noun
 terra	target	
 tesla	target	
 testicle	dirty	
 testicles	dirty	
+texas	remove	proper noun
+thunderbird	remove	proper noun
+thunderbirds	remove	proper noun
+tiffany	remove	proper noun
+timothy	remove	proper noun
 tit	dirty	
 tits	dirty	
 titties	dirty	
 titty	dirty	
+toledo	remove	proper noun
+toledos	remove	proper noun
 tommy	target	
+tonga	remove	proper noun
 toon	bonus	
 toons	bonus	
 trannies	remove	offensive
 tranny	remove	offensive
 trending	target	
+tripoli	remove	proper noun
+triton	remove	proper noun
+tritons	remove	proper noun
+tupelo	remove	proper noun
+tupelos	remove	proper noun
 turd	dirty	
 turds	dirty	
+turks	remove	proper noun
 twat	dirty	
 twats	dirty	
+twiggy	remove	proper noun
 udon	bonus	
+underwood	remove	proper noun
+unitarian	remove	proper noun
+unitarians	remove	proper noun
 vagina	dirty	
 vaginal	dirty	
 vaginas	dirty	
+valencia	remove	proper noun
+valkyries	remove	proper noun
+venetian	remove	proper noun
+venetians	remove	proper noun
+venus	remove	proper noun
+veronica	remove	proper noun
 vibrator	dirty	
 vibrators	dirty	
+vichy	remove	proper noun
+victoria	remove	proper noun
+viking	remove	proper noun
+wahoo	remove	proper noun
+wainwright	remove	proper noun
+wales	remove	proper noun
 wank	dirty	
 wanked	dirty	
 wanker	dirty	
 wankers	dirty	
 wanking	dirty	
 wanks	dirty	
+warner	remove	proper noun
+warners	remove	proper noun
+warsaw	remove	proper noun
+waterloo	remove	proper noun
+waterloos	remove	proper noun
+weber	remove	proper noun
+webers	remove	proper noun
 webpage	target	
+webster	remove	proper noun
+websters	remove	proper noun
+wetback	remove	offensive
+wetbacks	remove	offensive
+wheeler	remove	proper noun
+whistler	remove	proper noun
+whitehead	remove	proper noun
+whitey	remove	offensive
+whiteys	remove	offensive
 whore	dirty	
 whores	dirty	
 whoring	dirty	
+wicca	remove	proper noun
+wilco	remove	proper noun
 wog	remove	offensive
 wogs	remove	offensive
+wolfram	remove	proper noun
 wop	remove	offensive
+wright	remove	proper noun
+wrights	remove	proper noun
+wuthering	remove	proper noun
+yid	remove	offensive
+yids	remove	offensive
+yonkers	remove	proper noun
 yule	bonus	
