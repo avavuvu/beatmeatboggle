@@ -4,25 +4,26 @@
     import PageShell from "@/ui/PageShell.svelte"
     import SiteLinks from "@/SiteLinks.svelte"
     import PuzzleLogo from "@/puzzle/PuzzleLogo.svelte"
-    import { getRankName, isPerfectionist } from "$lib/puzzle/puzzle"
-    import { isPuzzleComplete, type Progress } from "$lib/puzzle/puzzleGame"
+    import { getPercent, isPuzzleComplete } from "$lib/puzzle/puzzle"
+    import { reconcileProgress, type Progress } from "$lib/puzzle/puzzleGame"
     import { getIndexedPuzzles } from "$lib/puzzle/puzzles"
     import { loadProgress } from "$lib/puzzle/storage"
 
     const items = getIndexedPuzzles()
 
-    const getSummary = (progress: Progress | null, index: number) => {
+    const getSummary = (saved: Progress | null, index: number) => {
         const { puzzle } = items[index]
-        if (!progress) {
+        if (!saved) {
             return {
                 found: 0,
                 total: puzzle.targets.length,
                 started: false,
                 complete: false,
-                rankName: null as string | null,
+                percent: 0,
             }
         }
 
+        const progress = reconcileProgress(puzzle, saved)
         const started =
             progress.foundTargets.length > 0 ||
             progress.foundBonus.length > 0 ||
@@ -33,8 +34,7 @@
             total: puzzle.targets.length,
             started,
             complete: isPuzzleComplete(puzzle, progress),
-            perfectionist: isPerfectionist(puzzle, progress),
-            rankName: started ? getRankName(puzzle, progress) : null,
+            percent: getPercent(puzzle, progress),
         }
     }
 
@@ -83,12 +83,8 @@
                         <span class="number">#{item.number}</span>
                         <span class="progress">{summary.found}/{summary.total}</span>
                         <span class="status">
-                            {#if summary.perfectionist}
-                                {summary.rankName}
-                            {:else if summary.complete}
-                                complete
-                            {:else if summary.rankName}
-                                {summary.rankName}
+                            {#if summary.started}
+                                {summary.percent}%
                             {:else}
                                 not started
                             {/if}

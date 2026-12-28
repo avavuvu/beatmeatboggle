@@ -1,5 +1,6 @@
 import dictionaryManager from "../../dictionary/DictionaryManager"
 import { solve } from "../../dictionary/solver"
+import { findDeadTiles } from "./deadTiles"
 
 export type BoardRequirements = {
     minWords: number
@@ -49,6 +50,7 @@ export type BoardStats = {
     wordsAtLeast6Letters: number
     wordsAtLeast7Letters: number
     plurals: number
+    deadTiles: number
     seedWordFound: boolean | null
 }
 
@@ -85,6 +87,7 @@ export const measureBoard = (
         wordsAtLeast6Letters: list.filter((w) => w.length >= 6).length,
         wordsAtLeast7Letters: list.filter((w) => w.length >= 7).length,
         plurals: list.filter(isPluralOnly).length,
+        deadTiles: findDeadTiles(letters, size, list, seedWord).length,
         seedWordFound: seedWord ? found.has(seedWord) : null,
     }
 }
@@ -104,6 +107,7 @@ export const unmetRequirements = (
         unmet.push("maxShareOf3LetterWords")
     if (total && stats.plurals / total > requirements.maxShareOfPlurals)
         unmet.push("maxShareOfPlurals")
+    if (stats.deadTiles > 0) unmet.push("deadTiles")
     if (stats.seedWordFound === false) unmet.push("seedWordFound")
     return unmet
 }
@@ -128,6 +132,7 @@ export const shortfall = (
         under(stats.wordsAtLeast7Letters, requirements.minWordsAtLeast7Letters) +
         over(total ? stats.threeLetterWords / total : 0, requirements.maxShareOf3LetterWords) +
         over(total ? stats.plurals / total : 0, requirements.maxShareOfPlurals) +
+        stats.deadTiles +
         (stats.seedWordFound === false ? 5 : 0)
     )
 }

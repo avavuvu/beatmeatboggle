@@ -1,3 +1,4 @@
+import { targetWords } from "../../src/lib/dictionary/targetWords"
 import { cumulative } from "../../src/lib/server/generation/rng"
 import { allWords, isPlaceable, isPluralOnly, zipfOf } from "./words"
 import { ladderWeight } from "./ladders"
@@ -23,6 +24,6 @@ export const curatedPool = (size: BoardSize): Pool => ({
 })
 
 export const ladderPool = (size: BoardSize): Pool => {
-    const words = curatedPool(size).words.filter((w) => zipfOf(w) >= 1)
+    const words = curatedPool(size).words.filter((word) => zipfOf(word) >= 1 && targetWords.has(word))
     return { name: `ladder${size}`, words, weights: cumulative(words.map(ladderWeight)) }
 }

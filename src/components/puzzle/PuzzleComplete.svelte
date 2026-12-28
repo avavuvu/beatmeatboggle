@@ -3,15 +3,16 @@
     import { fade } from "svelte/transition"
     import JSConfetti from "js-confetti"
     import { contactEmail } from "$lib/constants"
+    import type { BonusGoal } from "$lib/puzzle/puzzle"
 
     const {
-        score,
-        rankName,
+        percent,
+        bonusGoal,
         shouldCelebrate = false,
         onreview,
     }: {
-        score: number
-        rankName: string | null
+        percent: number
+        bonusGoal: BonusGoal | null
         shouldCelebrate?: boolean
         onreview: () => void
     } = $props()
@@ -34,11 +35,16 @@
     <div class="body flow">
         <h2>Congratulations!</h2>
         <p>
-            You finished with {score} points{#if rankName} ({rankName}){/if}.
+            You found every word and finished with {percent}%.
         </p>
+        {#if bonusGoal}
+            <p>
+                {bonusGoal.wordsNeeded} more bonus {bonusGoal.wordsNeeded === 1 ? "word" : "words"} for {bonusGoal.percent}%.
+            </p>
+        {/if}
         <p>
             <button type="button" class="link" onclick={onreview}>
-                View words
+                {bonusGoal ? "Find bonus words" : "View words"}
             </button>
         </p>
     </div>

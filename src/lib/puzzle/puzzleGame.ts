@@ -3,24 +3,24 @@ import type { InputAction } from "$lib/board/keyboard"
 import { EMPTY_TRACE, getTraceWord, reduceTrace, type Trace, type TraceAction } from "$lib/board/trace"
 import {
     getMaximumExtraLetters,
-    getRankIndex,
-    getScore,
+    getPercent,
     getWordHint,
     getWordKind,
-    getWordScore,
-    isPerfectionist,
+    getWordReasons,
     MINIMUM_WORD_LENGTH,
-    PERFECTIONIST_RANK_NAME,
     type Puzzle,
-    type PuzzleWordScore,
-    type Rank,
     type WordHint,
+    type WordKind,
+    type WordReason,
 } from "./puzzle"
 
 export type Feedback =
-    | { type: "target", word: string, score: PuzzleWordScore, rankedUpTo: Rank | null }
-    | { type: "bonus", word: string, score: PuzzleWordScore, rankedUpTo: Rank | null }
-    | { type: "dirty", word: string, score: PuzzleWordScore, rankedUpTo: Rank | null }
+    | {
+          type: "found"
+          word: string
+          reasons: ReadonlyArray<WordReason>
+          percentGained: number
+      }
     | { type: "repeat", word: string }
     | { type: "short", word: string }
     | { type: "unknown", word: string }
@@ -76,9 +76,6 @@ export const hasProgress = (progress: Progress) =>
         Object.keys(progress.hints).length >
     0
 
-export const isPuzzleComplete = (puzzle: Puzzle, progress: Progress) =>
-    progress.foundTargets.length === puzzle.targets.length
-
 const hasFound = (progress: Progress, word: string) =>
     progress.foundTargets.includes(word) ||
     progress.foundBonus.includes(word) ||
@@ -90,14 +87,15 @@ const applyTraceAction = (puzzle: Puzzle, state: PuzzleState, action: TraceActio
         { type: "hide-toast" }
     )
 
-const getRankUp = (puzzle: Puzzle, before: Progress, after: Progress): Rank | null => {
-    if (!isPerfectionist(puzzle, before) && isPerfectionist(puzzle, after)) {
-        return { name: PERFECTIONIST_RANK_NAME, points: getScore(puzzle, after) }
+const addFoundWord = (state: PuzzleState, word: string, kind: WordKind): PuzzleState => {
+    switch (kind) {
+        case "target":
+            return { ...state, foundTargets: [...state.foundTargets, word] }
+        case "bonus":
+            return { ...state, foundBonus: [...state.foundBonus, word] }
+        case "dirty":
+            return { ...state, foundDirty: [...state.foundDirty, word] }
     }
-
-    const previousRank = getRankIndex(puzzle, getScore(puzzle, before))
-    const nextRank = getRankIndex(puzzle, getScore(puzzle, after))
-    return nextRank > previousRank ? (puzzle.ranks[nextRank] ?? null) : null
 }
 
 const submitWord = (puzzle: Puzzle, state: PuzzleState): PuzzleStep => {
@@ -121,67 +119,20 @@ const submitWord = (puzzle: Puzzle, state: PuzzleState): PuzzleStep => {
         return createStep(cleared, { type: "feedback", feedback: { type: "unknown", word } })
     }
 
-    const score = getWordScore(puzzle, word, kind, getWordHint(state.hints, word))
-
-    switch (kind) {
-        case "target": {
-            const nextState: PuzzleState = {
-                ...cleared,
-                foundTargets: [...state.foundTargets, word],
-            }
-            return createStep(
-                nextState,
-                {
-                    type: "feedback",
-                    feedback: {
-                        type: "target",
-                        word,
-                        score,
-                        rankedUpTo: getRankUp(puzzle, state, nextState),
-                    },
-                },
-                { type: "save" }
-            )
-        }
-        case "bonus": {
-            const nextState: PuzzleState = {
-                ...cleared,
-                foundBonus: [...state.foundBonus, word],
-            }
-            return createStep(
-                nextState,
-                {
-                    type: "feedback",
-                    feedback: {
-                        type: "bonus",
-                        word,
-                        score,
-                        rankedUpTo: getRankUp(puzzle, state, nextState),
-                    },
-                },
-                { type: "save" }
-            )
-        }
-        case "dirty": {
-            const nextState: PuzzleState = {
-                ...cleared,
-                foundDirty: [...state.foundDirty, word],
-            }
-            return createStep(
-                nextState,
-                {
-                    type: "feedback",
-                    feedback: {
-                        type: "dirty",
-                        word,
-                        score,
-                        rankedUpTo: getRankUp(puzzle, state, nextState),
-                    },
-                },
-                { type: "save" }
-            )
-        }
-    }
+    const nextState = addFoundWord(cleared, word, kind)
+    return createStep(
+        nextState,
+        {
+            type: "feedback",
+            feedback: {
+                type: "found",
+                word,
+                reasons: getWordReasons(puzzle, word, kind),
+                percentGained: getPercent(puzzle, nextState) - getPercent(puzzle, state),
+            },
+        },
+        { type: "save" }
+    )
 }
 
 const revealLetter = (puzzle: Puzzle, state: PuzzleState, word: string): PuzzleStep => {
@@ -265,15 +216,19 @@ const filterKnownHints = (
     return valid
 }
 
-const restoreProgress = (puzzle: Puzzle, state: PuzzleState, progress: Progress): PuzzleStep =>
-    createStep({
-        ...state,
-        trace: EMPTY_TRACE,
-        foundTargets: filterKnown(progress.foundTargets, puzzle.targets),
-        foundBonus: filterKnown(progress.foundBonus, puzzle.bonusWords),
-        foundDirty: filterKnown(progress.foundDirty, puzzle.dirtyWords),
+export const reconcileProgress = (puzzle: Puzzle, progress: Progress): Progress => {
+    const words = [...progress.foundTargets, ...progress.foundBonus, ...progress.foundDirty]
+
+    return {
+        foundTargets: filterKnown(words, puzzle.targets),
+        foundBonus: filterKnown(words, puzzle.bonusWords),
+        foundDirty: filterKnown(words, puzzle.dirtyWords),
         hints: filterKnownHints(puzzle, progress.hints),
-    })
+    }
+}
+
+const restoreProgress = (puzzle: Puzzle, state: PuzzleState, progress: Progress): PuzzleStep =>
+    createStep({ ...state, trace: EMPTY_TRACE, ...reconcileProgress(puzzle, progress) })
 
 export const reducePuzzle = (puzzle: Puzzle, state: PuzzleState, action: PuzzleAction): PuzzleStep => {
     switch (action.type) {

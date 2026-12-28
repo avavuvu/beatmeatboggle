@@ -1,7 +1,7 @@
 <script lang="ts">
     import { fade } from "svelte/transition"
     import { pickToastWord } from "$lib/game/toastWords"
-    import type { PuzzleScoreItem } from "$lib/puzzle/puzzle"
+    import type { WordReason } from "$lib/puzzle/puzzle"
     import type { Feedback } from "$lib/puzzle/puzzleGame"
 
     export type PuzzleToastItem = {
@@ -20,45 +20,36 @@
     type DisplayToast = {
         readonly title: string
         readonly detail: string | null
-        readonly variant: "word" | "rank-up" | "error"
+        readonly variant: "word" | "error"
     }
 
-    const formatBreakdownItem = (word: string, { points, reason }: PuzzleScoreItem) => {
+    const formatReason = (word: string, reason: WordReason) => {
         switch (reason) {
             case "length":
-                return `+${points} ${word.length} letter word`
+                return `${word.length} letter word`
             case "bonus":
-                return `+${points} ${word.length} letter bonus word`
+                return "Bonus word"
             case "dirty":
-                return `+${points} ${word.length} letter dirty word`
+                return "Dirty word bonus"
             case "key word":
-                return `+${points} key word`
+                return "key word"
             case "rare letter":
-                return `+${points} rare letter`
-            case "hint":
-                return `${points} ${points === -1 ? "hint" : "hints"}`
+                return "rare letter"
         }
     }
 
     const formatFeedback = (feedback: Feedback): DisplayToast => {
         switch (feedback.type) {
-            case "target":
-            case "bonus":
-            case "dirty":
-                if (feedback.rankedUpTo) {
-                    return {
-                        title: "Rank up!",
-                        detail: `You made it to ${feedback.rankedUpTo.name}`,
-                        variant: "rank-up",
-                    }
-                }
+            case "found": {
+                const gained = feedback.percentGained > 0 ? ` +${feedback.percentGained}%` : ""
                 return {
-                    title: `${pickToastWord(feedback.word)}! +${feedback.score.points}`,
-                    detail: feedback.score.breakdown
-                        .map((item) => formatBreakdownItem(feedback.word, item))
+                    title: `${pickToastWord(feedback.word)}!${gained}`,
+                    detail: feedback.reasons
+                        .map((reason) => formatReason(feedback.word, reason))
                         .join(", "),
                     variant: "word",
                 }
+            }
             case "repeat":
                 return { title: "Already found", detail: null, variant: "error" }
             case "short":
@@ -75,10 +66,9 @@
             return
         }
 
-        const duration = display?.variant === "rank-up" ? 3500 : 2500
         const timeout = setTimeout(() => {
             ondismiss()
-        }, duration)
+        }, 2500)
 
         return () => clearTimeout(timeout)
     })
@@ -94,7 +84,6 @@
     <div
         class="puzzle-toast"
         class:error={display.variant === "error"}
-        class:rank-up={display.variant === "rank-up"}
         onclick={ondismiss}
         transition:fade={{ duration: 100 }}
     >
@@ -132,10 +121,6 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         font-size: var(--text-sm);
-    }
-
-    .rank-up .title {
-        font-weight: bold;
     }
 
     .error {

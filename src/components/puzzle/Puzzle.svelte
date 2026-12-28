@@ -8,34 +8,37 @@
     import { submit } from "@/icons/submit.svelte"
     import { rotate } from "@/icons/rotate.svelte"
     import PuzzleLogo from "./PuzzleLogo.svelte"
-    import RankMeter from "./RankMeter.svelte"
+    import PercentMeter from "./PercentMeter.svelte"
     import PuzzleClues from "./PuzzleClues.svelte"
     import PuzzleComplete from "./PuzzleComplete.svelte"
+    import HintWarning from "./HintWarning.svelte"
     import PuzzleToast, { type PuzzleToastItem } from "./PuzzleToast.svelte"
     import { getUsedTiles } from "$lib/board/grid"
     import { getTraceWord } from "$lib/board/trace"
     import {
+        getBonusCount,
         getHintGrid,
-        getRankIndex,
-        getRankName,
-        getScore,
-        isPerfectionist as checkPerfectionist,
+        getNextBonusGoal,
+        getPercent,
+        hasUsedHints,
+        isPuzzleComplete,
         type Puzzle,
     } from "$lib/puzzle/puzzle"
     import {
         createInitialState,
-        isPuzzleComplete,
         reducePuzzle,
         type PuzzleAction,
         type PuzzleEffect,
     } from "$lib/puzzle/puzzleGame"
     import { loadProgress, saveProgress } from "$lib/puzzle/storage"
 
-    const { puzzle }: { puzzle: Puzzle } = $props()
+    type HintAction = Extract<PuzzleAction, { type: "reveal-clue" | "reveal-letter" }>
+
+    const { puzzle, isPlaytest = false }: { puzzle: Puzzle, isPlaytest?: boolean } = $props()
 
     const loadInitialState = (current: Puzzle) => {
         const initial = createInitialState()
-        if (!browser) {
+        if (!browser || isPlaytest) {
             return initial
         }
 
@@ -52,7 +55,8 @@
     // svelte-ignore state_referenced_locally
     const wasInitiallyComplete = isPuzzleComplete(puzzle, initialState)
     let isCompleteDismissed = $state(false)
-    let isBoardInView = $state(false)
+    // svelte-ignore state_referenced_locally
+    let isBoardInView = $state(isPlaytest)
     let gameElement: HTMLElement | undefined = $state()
     let boardElement: HTMLElement | undefined = $state()
 
@@ -69,7 +73,9 @@
                 toast = null
                 return
             case "save":
-                saveProgress(puzzle.id, game)
+                if (!isPlaytest) {
+                    saveProgress(puzzle.id, game)
+                }
                 return
         }
     }
@@ -83,19 +89,38 @@
         }
     }
 
+    let pendingHint = $state<HintAction | null>(null)
+
+    const requestHint = (action: HintAction) => {
+        if (hasUsedHints(game)) {
+            dispatch(action)
+            return
+        }
+
+        pendingHint = action
+    }
+
+    const confirmHint = () => {
+        if (pendingHint) {
+            dispatch(pendingHint)
+        }
+
+        pendingHint = null
+    }
+
     const currentWord = $derived(getTraceWord(puzzle.grid, game.trace))
-    const score = $derived(getScore(puzzle, game))
-    const rankIndex = $derived(getRankIndex(puzzle, score))
-    const isPerfectionist = $derived(checkPerfectionist(puzzle, game))
-    const rankName = $derived(getRankName(puzzle, game))
+    const percent = $derived(getPercent(puzzle, game))
+    const bonusGoal = $derived(getNextBonusGoal(puzzle, game))
     const isComplete = $derived(isPuzzleComplete(puzzle, game))
     const isShowingComplete = $derived(isComplete && !isCompleteDismissed)
     const foundTargets = $derived(game.foundTargets)
     const usedTiles = $derived(
-        getUsedTiles(
-            puzzle.grid,
-            puzzle.targets.filter((word) => !foundTargets.includes(word))
-        )
+        isComplete
+            ? null
+            : getUsedTiles(
+                  puzzle.grid,
+                  puzzle.targets.filter((word) => !foundTargets.includes(word))
+              )
     )
     const hintGrid = $derived(getHintGrid(puzzle, game))
 
@@ -105,6 +130,10 @@
     }
 
     $effect(() => {
+        if (isPlaytest) {
+            isBoardInView = true
+            return
+        }
         if (!boardElement) {
             return
         }
@@ -121,20 +150,22 @@
     })
 </script>
 
-<article class="puzzle">
-    <section class="above page">
-        <h1 class="logo">
-            <span class="sr-only">Puzzle</span>
-            <PuzzleLogo canAnimate />
-        </h1>
+<article class="puzzle" class:playtest={isPlaytest}>
+    {#if !isPlaytest}
+        <section class="above page">
+            <h1 class="logo">
+                <span class="sr-only">Puzzle</span>
+                <PuzzleLogo canAnimate />
+            </h1>
 
-        <div class="intro">
-            <div class="choice-bar">
-                <a href="#game" onclick={scrollToGame}>Play</a>
-                <a href="/puzzle">All Puzzles</a>
+            <div class="intro">
+                <div class="choice-bar">
+                    <a href="#game" onclick={scrollToGame}>Play</a>
+                    <a href="/puzzle">All Puzzles</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    {/if}
 
     <section id="game" class="game-container" bind:this={gameElement} aria-label="Puzzle">
         <div class="game-grid">
@@ -153,7 +184,11 @@
 
             <div class="rank edge">
                 <div class="meter">
-                    <RankMeter ranks={puzzle.ranks} {score} {rankIndex} {isPerfectionist} />
+                    <PercentMeter
+                        {percent}
+                        bonusFound={getBonusCount(game)}
+                        bonusTotal={puzzle.bonusWords.length}
+                    />
                 </div>
 
                 <div class="current-word">
@@ -183,8 +218,8 @@
                         hints={game.hints}
                         foundBonus={game.foundBonus}
                         foundDirty={game.foundDirty}
-                        onrevealclue={(word) => dispatch({ type: "reveal-clue", word })}
-                        onrevealletter={(word) => dispatch({ type: "reveal-letter", word })}
+                        onrevealclue={(word) => requestHint({ type: "reveal-clue", word })}
+                        onrevealletter={(word) => requestHint({ type: "reveal-letter", word })}
                     />
                 </div>
             </div>
@@ -219,8 +254,8 @@
             {#if isShowingComplete}
                 <div class="complete-overlay edge">
                     <PuzzleComplete
-                        {score}
-                        {rankName}
+                        {percent}
+                        {bonusGoal}
                         shouldCelebrate={!wasInitiallyComplete}
                         onreview={() => (isCompleteDismissed = true)}
                     />
@@ -230,15 +265,35 @@
     </section>
 </article>
 
-<footer class="below page">
-    <SiteLinks />
-</footer>
+{#if !isPlaytest}
+    <footer class="below page">
+        <SiteLinks />
+    </footer>
+{/if}
 
-<Input isEnabled={isBoardInView} ondispatch={dispatch} onrotate={rotateBoard} />
+{#if pendingHint}
+    <HintWarning onconfirm={confirmHint} oncancel={() => (pendingHint = null)} />
+{/if}
+
+<Input isEnabled={isBoardInView && pendingHint === null} ondispatch={dispatch} onrotate={rotateBoard} />
 
 <style>
-    :global(html:has(.puzzle)) {
+    :global(html:has(.puzzle:not(.playtest))) {
         scroll-snap-type: y mandatory;
+    }
+
+    .puzzle.playtest {
+        flex: 1;
+        min-block-size: 0;
+        display: flex;
+        flex-direction: column;
+
+        & .game-container {
+            flex: 1;
+            min-block-size: 0;
+            block-size: 100%;
+            scroll-snap-align: none;
+        }
     }
 
     .above {
