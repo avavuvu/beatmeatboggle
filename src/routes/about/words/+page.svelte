@@ -45,11 +45,6 @@
     </p>
 
     <p>
-        My solution has been to use the conservative 12dicts list for short
-        words, and a liberal list for longer words. The longer list consists of
-        words that are in the 12dicts list, or that are in both <a
-            href="https://www.spreadthewordlist.com/">Spread the Word List</a
-        > AND the Scrabble dictionary. Spread the Word List is designed for crossword
-        construction, so it contains brand names and entire phrases.
+        My solution has been combining the 12dicts list with four more word lists, <a href="https://github.com/dolph/dictionary">ENABLE</a>, the <a href="https://github.com/Crossword-Nexus/collaborative-word-list">Collaborative Word List</a>, <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, and <a href="https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus">SUBTLEX-US</a>. How this is done is quite complicated, but if you're curious, you can view the code on my <a href="https://github.com/avavuvu/beatmeatboggle">GitHub</a>. The final step was manually adding neologisms <i>(MEETUP, MOG)</i>, recently imported foreign words <i>(BAO, BENTO)</i>, regionalisms <i>(WALLAROO, COOEE)</i> and everything else that slipped through the cracks <i> (DUMPSTER, LONGSHOT)</i>.
     </p>
 </TextBlock>

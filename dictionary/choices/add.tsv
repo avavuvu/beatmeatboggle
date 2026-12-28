@@ -9,6 +9,7 @@ abalone	target
 abasers	bonus
 abash	bonus
 abashes	bonus
+abashing	bonus
 abate	target
 abdication	target
 abed	bonus
@@ -20,7 +21,9 @@ abscond	target
 absorptive	bonus
 accolade	target
 accrete	bonus
+accreted	bonus
 accretes	bonus
+accreting	bonus
 acetate	bonus
 acetone	target
 acolyte	target
@@ -49,6 +52,7 @@ adonises	bonus
 adulate	bonus
 adulated	bonus
 adulates	bonus
+adulating	bonus
 adulator	bonus
 adulators	bonus
 aerator	bonus
@@ -58,6 +62,7 @@ aerogels	bonus
 aeronaut	bonus
 aeronauts	bonus
 aerostat	bonus
+aerostats	bonus
 affaires	bonus
 affectation	target
 affectations	target
@@ -74,6 +79,7 @@ aglow	bonus
 agog	bonus
 agonistic	bonus
 agrarian	bonus
+aha	bonus
 ahh	bonus
 airman	target
 airplay	bonus
@@ -88,14 +94,17 @@ albedos	bonus
 aleph	bonus
 alephs	bonus
 alexandrite	bonus
+alexandrites	bonus
 alfredo	bonus
 alfresco	target
 alkaloid	bonus
 alkanes	bonus
 allegretto	bonus
+allegrettos	bonus
 allergen	target
 allosaur	bonus
 allosaurus	bonus
+allosauruses	bonus
 allot	target
 allots	target
 allotted	target
@@ -112,6 +121,7 @@ aloe	target
 alopecia	bonus
 alpaca	target
 alpenglow	bonus
+alpenglows	bonus
 alphorn	bonus
 alphorns	bonus
 altimetry	bonus
@@ -162,6 +172,7 @@ antacid	target
 anteater	target
 antecede	bonus
 antecedes	bonus
+anteceding	bonus
 anthill	target
 anticrime	bonus
 antiflu	bonus
@@ -172,6 +183,7 @@ antimacassars	bonus
 antipiracy	bonus
 antiracism	bonus
 antiracist	bonus
+antiracists	bonus
 antiriot	bonus
 antispam	bonus
 antitheft	bonus
@@ -182,6 +194,7 @@ anus	bonus	swear
 anuses	bonus	swear
 apace	target
 apatosaurus	bonus
+apatosauruses	bonus
 aperitif	target
 aperitifs	target
 aphasia	bonus
@@ -221,6 +234,7 @@ artefact	target
 artefacts	target
 arteriole	bonus
 arthroscope	bonus
+arthroscopes	bonus
 artisanal	bonus
 artless	target
 artsiness	bonus
@@ -269,6 +283,7 @@ attar	bonus
 attars	bonus
 aunty	target
 auteurist	bonus
+auteurists	bonus
 autobahns	bonus
 autoclaves	bonus
 autocorrect	target
@@ -290,6 +305,7 @@ averred	bonus
 averring	bonus
 avers	bonus
 avgolemono	bonus
+avgolemonos	bonus
 aviaries	bonus
 aviary	bonus
 aviated	bonus
@@ -301,6 +317,7 @@ avoirdupois	bonus
 awardees	bonus
 awl	target
 aww	bonus
+axial	bonus
 axillary	bonus
 axillas	bonus
 axonal	bonus
@@ -308,6 +325,7 @@ axons	bonus
 ayahuasca	bonus
 azimuth	bonus
 azurite	bonus
+azurites	bonus
 baa	bonus
 baaed	bonus
 baaing	bonus
@@ -407,6 +425,8 @@ beeper	target
 befouls	bonus
 begorrah	bonus
 begrime	bonus
+begrimes	bonus
+begriming	bonus
 beguile	target
 beguiled	target
 beguiles	target
@@ -431,10 +451,13 @@ berceuses	bonus
 berg	bonus
 bergs	bonus
 besmear	bonus
+besmearing	bonus
 besmears	bonus
 bestial	target
 bestiaries	bonus
 bestrew	bonus
+bestrewed	bonus
+bestrewing	bonus
 bestrews	bonus
 betas	target
 betcha	bonus
@@ -456,6 +479,8 @@ bigstick	bonus
 bigtime	bonus
 bigwig	target
 bildungsroman	bonus
+bildungsromans	bonus
+billies	bonus
 billow	target
 bindles	bonus
 biologic	bonus
@@ -492,10 +517,14 @@ blandly	target
 blatancy	bonus
 blather	target
 blatter	bonus
+blattered	bonus
+blattering	bonus
+blatters	bonus
 blaxploitation	bonus
 bleacher	target
 blear	bonus
 bleared	bonus
+blearing	bonus
 blears	bonus
 bleeder	target
 blitzer	bonus
@@ -505,12 +534,14 @@ bloc	target
 bloodcurdling	target
 bloop	bonus
 blooped	bonus
+blooping	bonus
 bloops	bonus
 blotch	target
 blotchy	target
 bloviate	bonus
 bloviated	bonus
 bloviates	bonus
+bloviating	bonus
 blowfish	target
 blowhard	target
 blowhole	target
@@ -543,7 +574,6 @@ bods	bonus
 bodysuit	target
 bodysurfs	bonus
 bog	target
-bogarts	bonus
 bogged	target
 bogging	target
 boggy	target
@@ -645,6 +675,7 @@ bullshitters	bonus	swear
 bullshitting	bonus	swear
 bulwark	bonus
 bumbershoot	bonus
+bumbershoots	bonus
 bumble	target
 bumpkin	target
 bunion	target
@@ -692,12 +723,15 @@ calamus	bonus
 calculi	bonus
 calderas	bonus
 callaloo	bonus
+callaloos	bonus
 callout	target
 callow	bonus
 calmest	target
 caloric	bonus
 calumniate	bonus
+calumniated	bonus
 calumniates	bonus
+calumniating	bonus
 calypso	target
 calyx	bonus
 calzone	target
@@ -717,6 +751,7 @@ candygram	bonus
 canfuls	bonus
 canker	bonus
 cannabinoid	bonus
+cannabinoids	bonus
 canoers	bonus
 canst	bonus
 canter	bonus
@@ -738,6 +773,7 @@ carer	target
 carers	target
 carets	bonus
 carjack	bonus
+carjacked	bonus
 cark	bonus	australian
 carked	bonus	australian
 carking	bonus	australian
@@ -823,6 +859,7 @@ chide	target
 chilies	target
 chimera	target
 chimichanga	bonus
+chimichangas	bonus
 chink	bonus	swear
 chinks	bonus	swear
 chino	target
@@ -853,6 +890,7 @@ churros	bonus
 cinephile	bonus
 cinephiles	bonus
 cioppino	bonus
+cioppinos	bonus
 circumnavigator	bonus
 circumnavigators	bonus
 clabbers	bonus
@@ -884,6 +922,8 @@ clobber	target
 clod	bonus
 cloisonne	bonus
 clonk	bonus
+clonked	bonus
+clonking	bonus
 clonks	bonus
 clopped	bonus
 cloy	bonus
@@ -912,6 +952,8 @@ coder	bonus
 codeword	target
 codex	target
 coedit	bonus
+coediting	bonus
+coedits	bonus
 cog	target
 cogs	target
 cohost	target
@@ -924,6 +966,9 @@ coliseums	bonus
 colitis	bonus
 collider	bonus
 colocate	bonus
+colocated	bonus
+colocates	bonus
+colocating	bonus
 colonist	target
 colophons	bonus
 colorizes	bonus
@@ -948,6 +993,9 @@ conjurer	target
 conman	bonus
 conscription	target
 consternate	bonus
+consternated	bonus
+consternates	bonus
+consternating	bonus
 consternation	target
 constructor	target
 contessa	bonus
@@ -1150,6 +1198,9 @@ dasher	bonus
 dataset	bonus
 datasets	bonus
 dateline	bonus
+datelined	bonus
+datelines	bonus
+datelining	bonus
 daub	bonus
 dawdlers	bonus
 daycares	target
@@ -1176,10 +1227,15 @@ deepfreeze	bonus
 deets	bonus
 defame	target
 defat	bonus
+defatted	bonus
+defatting	bonus
 defenestrates	bonus
 deflation	target
 defray	bonus
+degas	bonus
+degases	bonus
 degauss	bonus
+degausses	bonus
 deicides	bonus
 deign	target
 dejects	bonus
@@ -1195,6 +1251,7 @@ denizen	bonus
 denture	target
 deoxygenate	bonus
 deoxygenates	bonus
+deoxygenating	bonus
 derrick	bonus
 destruct	bonus
 detainee	target
@@ -1259,6 +1316,7 @@ dishwashing	bonus
 disjoint	bonus
 disjointed	target
 dislodgment	bonus
+dislodgments	bonus
 dismally	target
 disown	target
 disowned	target
@@ -1282,6 +1340,7 @@ dodderers	bonus
 dodders	bonus
 doff	bonus
 dogear	bonus
+dogearing	bonus
 doges	bonus
 dogfish	target
 doggo	bonus
@@ -1289,6 +1348,7 @@ doggone	bonus
 doggos	bonus
 dognap	bonus
 dogsledder	bonus
+dogsledders	bonus
 dogwood	bonus
 doily	target
 doldrums	target
@@ -1368,8 +1428,8 @@ duelling	target
 duels	target
 duff	bonus
 dullest	target
-dumbass	bonus
-dumbasses	bonus
+dumbass	bonus	swear
+dumbasses	bonus	swear
 dumper	target
 dumpster	target
 dumpsters	target
@@ -1415,6 +1475,7 @@ eclat	bonus
 eclats	bonus
 ecliptics	bonus
 ecocide	bonus
+ecocides	bonus
 ecofreak	bonus
 ecofreaks	bonus
 ecotour	bonus
@@ -1472,6 +1533,7 @@ enamours	bonus
 encage	bonus
 encaged	bonus
 encages	bonus
+encaging	bonus
 enceinte	bonus
 encipher	bonus
 enciphers	bonus
@@ -1487,12 +1549,16 @@ endpoint	target
 enemas	target
 engorges	bonus
 engraft	bonus
+engrafting	bonus
+engrafts	bonus
 enjoin	bonus
 enlaced	bonus
 enlaces	bonus
 enlacing	bonus
 ennui	bonus
 enounce	bonus
+enounces	bonus
+enouncing	bonus
 enplanes	bonus
 enquirer	bonus
 enrich	target
@@ -1501,8 +1567,11 @@ enriches	target
 enriching	target
 enrobe	bonus
 enrobes	bonus
+enrobing	bonus
 ensheathe	bonus
+ensheathed	bonus
 ensheathes	bonus
+ensheathing	bonus
 ensign	target
 ensigns	target
 entangle	target
@@ -1518,6 +1587,8 @@ entwines	target
 entwining	target
 envelop	target
 enwrap	bonus
+enwrapped	bonus
+enwrapping	bonus
 enwraps	bonus
 eocene	bonus
 eon	target
@@ -1531,6 +1602,7 @@ epitaph	target
 epithet	bonus
 epoxy	target
 epsilon	bonus
+epsilons	bonus
 equalise	bonus
 equine	target
 ere	bonus
@@ -1549,18 +1621,26 @@ eschewals	bonus
 escritoire	bonus
 escritoires	bonus
 espalier	bonus
+espaliered	bonus
+espaliering	bonus
 espaliers	bonus
 especial	target
 esquire	bonus
 esses	bonus
 estop	bonus
+estopping	bonus
+estops	bonus
 estragon	bonus
 estuary	target
 etcetera	bonus
 etceteras	bonus
 etch	target
 etherize	bonus
+etherizes	bonus
+etherizing	bonus
 etiolate	bonus
+etiolates	bonus
+etiolating	bonus
 etoiles	bonus
 eureka	target
 eurozone	bonus
@@ -1634,6 +1714,7 @@ farfalle	bonus
 farmhand	target
 farrier	target
 farrow	bonus
+farrowed	bonus
 farthing	bonus
 fatalism	target
 fathead	bonus
@@ -1679,8 +1760,10 @@ fiscally	bonus
 fishtail	target
 fixit	bonus
 flagstick	bonus
+flagsticks	bonus
 flail	target
 flaneur	bonus
+flaneurs	bonus
 flapjack	target
 flashmob	target
 flatbread	bonus
@@ -1720,7 +1803,9 @@ foleys	target
 foliate	bonus
 foliated	bonus
 foliates	bonus
+foliating	bonus
 foliation	bonus
+foliations	bonus
 folkies	bonus
 folktale	target
 followup	bonus
@@ -1814,6 +1899,7 @@ gamed	target
 gamester	bonus
 gamesters	bonus
 ganache	bonus
+ganaches	bonus
 gander	target
 ganders	target
 gangbang	bonus	swear
@@ -1846,8 +1932,10 @@ gelatins	target
 gelcap	bonus
 gelcaps	bonus
 gemma	bonus
+gen	bonus
 genera	bonus
 genomics	bonus
+gens	bonus
 gent	target
 gentlest	target
 gentrification	target
@@ -1891,6 +1979,8 @@ glossal	bonus
 glover	target
 glucosamine	bonus
 glug	bonus
+glugged	bonus
+glugging	bonus
 glugs	bonus
 glut	target
 glute	bonus
@@ -1931,7 +2021,6 @@ gossamer	target
 gossamers	target
 gossipy	target
 gotchas	target
-goto	bonus
 goulash	target
 grabby	target
 gramps	bonus
@@ -1978,6 +2067,7 @@ grungy	target
 guarddog	bonus
 guarddogs	bonus
 guayabera	bonus
+guayaberas	bonus
 guff	bonus
 gulch	target
 gumshoe	target
@@ -2022,6 +2112,8 @@ hardboiled	bonus
 hardcourt	bonus
 hardcourts	bonus
 hardwire	bonus
+hardwires	bonus
+hardwiring	bonus
 harissa	bonus
 hark	bonus
 harked	bonus
@@ -2049,6 +2141,7 @@ heckle	target
 heckler	target
 hector	bonus
 heder	bonus
+heders	bonus
 hedgerow	bonus
 hedonism	target
 heedless	target
@@ -2098,6 +2191,8 @@ hittable	bonus
 hmm	bonus
 hoarder	target
 hoarsen	bonus
+hoarsened	bonus
+hoarsening	bonus
 hoarsens	bonus
 hobbit	target
 hobbyist	target
@@ -2111,6 +2206,8 @@ hoes	bonus	swear
 holey	bonus
 holocene	bonus
 homebrew	bonus
+homebrewed	bonus
+homebrewing	bonus
 homeostasis	target
 homeric	bonus
 homeschool	target
@@ -2200,6 +2297,7 @@ ideates	bonus
 idempotent	bonus
 identikit	bonus
 idolatry	bonus
+ifs	bonus
 igneous	target
 ignoble	bonus
 iller	bonus
@@ -2464,6 +2562,7 @@ lancers	target
 lances	target
 lancing	target
 lander	bonus
+landers	bonus
 landlady	target
 landlocked	target
 landward	bonus
@@ -2632,6 +2731,7 @@ lunette	bonus
 lupus	bonus
 lurker	target
 lutefisk	bonus
+lutefisks	bonus
 luv	bonus
 luvs	bonus
 luxe	target
@@ -2644,6 +2744,7 @@ macaw	target
 maced	target
 machismo	target
 macintosh	bonus	name
+madden	target
 maddest	target
 madonna	bonus
 madwoman	target
@@ -2686,9 +2787,11 @@ marquise	bonus
 marsala	target
 marsalas	target
 martian	target	name
+martians	target
 martin	bonus
 maryjane	bonus
 maryjanes	bonus
+mas	bonus
 masala	bonus
 masalas	bonus
 masher	target
@@ -2958,6 +3061,7 @@ natter	target
 nautilus	target
 navigable	target
 naysay	bonus
+naysaying	bonus
 naysays	bonus
 nearness	target
 neatest	target
@@ -2975,6 +3079,7 @@ neogene	bonus
 neolith	bonus
 neoliths	bonus
 neonatologist	bonus
+neonatologists	bonus
 neonatology	bonus
 neons	target
 neophyte	bonus
@@ -2999,6 +3104,7 @@ newsdesks	bonus
 newsmen	target
 newswire	bonus
 newswires	bonus
+newton	bonus
 nib	target
 nickelodeon	bonus
 nicoise	bonus
@@ -3139,17 +3245,21 @@ originator	target
 orlon	bonus
 orreries	bonus
 osculate	bonus
+osculated	bonus
 osculates	bonus
+osculating	bonus
 ossuaries	bonus
 ostlers	bonus
 ouija	bonus
 outcrop	target
 outearned	bonus
 outeat	bonus
+outeating	bonus
 outflank	target
 outflow	target
 outlay	bonus
 outman	bonus
+outmanning	bonus
 outran	target
 outrank	target
 outro	bonus
@@ -3168,6 +3278,8 @@ overdid	target
 overhyped	bonus
 overopinionated	bonus
 overpack	bonus
+overpacked	bonus
+overpacking	bonus
 oversell	target
 oversold	target
 overstay	target
@@ -3189,6 +3301,7 @@ pacers	bonus
 pachisi	bonus
 pacifism	target
 paddleboard	bonus
+paddleboards	bonus
 paella	target
 paganism	target
 pagoda	target
@@ -3237,6 +3350,8 @@ parmigiana	bonus
 parquet	bonus
 parse	bonus
 partook	target
+pascal	bonus
+pascals	bonus
 pasodoble	bonus
 passe	bonus
 passels	bonus
@@ -3302,6 +3417,8 @@ petal	target
 petit	bonus
 petroglyphs	bonus
 pettifog	bonus
+pettifogged	bonus
+pettifogs	bonus
 petunia	bonus
 peyote	bonus
 phalanx	bonus
@@ -3380,6 +3497,7 @@ plotter	target
 plotz	bonus
 plotzed	bonus
 plotzes	bonus
+plotzing	bonus
 plugin	bonus
 plugins	bonus
 plumbago	bonus
@@ -3466,6 +3584,8 @@ prelate	bonus
 prelaw	bonus
 prelim	bonus
 preload	bonus
+preloaded	bonus
+preloading	bonus
 preloads	bonus
 premed	target
 preop	bonus
@@ -3509,6 +3629,7 @@ psyched	bonus
 psyches	bonus
 psyching	bonus
 pteranodon	bonus
+pteranodons	bonus
 pug	target
 pullback	target
 pumice	target
@@ -3546,6 +3667,8 @@ quail	target
 quanta	bonus
 quantization	bonus
 quantize	bonus
+quantizes	bonus
+quantizing	bonus
 quarto	bonus
 quasar	bonus
 quash	target
@@ -3644,6 +3767,7 @@ redox	bonus
 redrew	target
 redux	bonus
 redye	bonus
+redyeing	bonus
 reek	target
 reeked	target
 reeking	target
@@ -3652,6 +3776,7 @@ reels	target
 reenactor	bonus
 reenactors	bonus
 reengineer	bonus
+reengineered	bonus
 reformat	target
 refry	bonus
 refurbishment	target
@@ -3668,9 +3793,11 @@ regency	bonus
 rego	bonus	australian
 regrades	bonus
 regrow	target
-regs	bonus
 rehire	target
 reimagine	bonus
+reimagined	bonus
+reimagines	bonus
+reimagining	bonus
 reink	bonus
 rekey	bonus
 relatable	target
@@ -3680,6 +3807,7 @@ relegate	target
 relet	bonus
 relit	bonus
 remap	bonus
+remapping	bonus
 remoulade	bonus
 rend	bonus
 renege	target
@@ -3713,6 +3841,8 @@ resinlike	bonus
 resistor	target
 resize	target
 resod	bonus
+resodded	bonus
+resodding	bonus
 resolver	bonus
 resound	target
 retag	bonus
@@ -3795,6 +3925,7 @@ rota	bonus
 rotator	bonus
 rote	target
 rototill	bonus
+rototilling	bonus
 rototills	bonus
 rotter	bonus
 rotund	bonus
@@ -3826,8 +3957,10 @@ salinity	bonus
 salivary	target
 saltier	target
 saltimbocca	bonus
+saltimboccas	bonus
 salvo	bonus
 samizdat	bonus
+samizdats	bonus
 samoyed	bonus
 samoyeds	bonus
 sandbank	bonus
@@ -3840,6 +3973,7 @@ sanitizers	bonus
 santeria	bonus
 saponifies	bonus
 saponify	bonus
+saponifying	bonus
 sarapes	bonus
 sardonic	target
 sari	target
@@ -3873,6 +4007,7 @@ schizoid	bonus
 schmears	bonus
 schnapps	target
 schnozz	bonus
+schnozzes	bonus
 schusses	bonus
 sciatic	bonus
 sciatica	bonus
@@ -3954,6 +4089,7 @@ sestinas	bonus
 setlist	target
 setlists	target
 setout	bonus
+setouts	bonus
 sewerage	target
 sex	bonus	swear
 sexed	bonus	swear
@@ -4028,6 +4164,7 @@ shittiest	bonus	swear
 shitting	bonus	swear
 shitty	bonus	swear
 shlemiel	bonus
+shlemiels	bonus
 shmears	bonus
 shoal	target
 shod	bonus
@@ -4103,6 +4240,7 @@ skedaddling	target
 skeet	target
 skeeter	bonus
 skiddoo	bonus
+skiddoos	bonus
 skidoos	bonus
 skiff	bonus
 skinless	target
@@ -4117,6 +4255,7 @@ skullduggery	target
 skybridge	bonus
 skydiver	target
 skyjacking	bonus
+skyjackings	bonus
 slag	target
 slagged	target
 slagging	target
@@ -4245,6 +4384,7 @@ spake	bonus
 spambot	bonus
 spambots	bonus
 spanakopita	bonus
+spanakopitas	bonus
 spangled	target
 sparky	target
 sparsity	bonus
@@ -4260,6 +4400,7 @@ speedreads	bonus
 speller	target
 spelt	bonus
 spelunk	bonus
+spelunked	bonus
 spelunks	bonus
 spendy	bonus
 sperm	bonus	swear
@@ -4389,9 +4530,11 @@ sunspot	target
 suntan	target
 supercar	target
 supercontinent	bonus
+supercontinents	bonus
 supercute	bonus
 superego	target
 superfluid	bonus
+superfluids	bonus
 supermen	target
 supermoms	bonus
 superuser	bonus
@@ -4436,6 +4579,7 @@ taffetas	bonus
 tagger	target
 tahinis	bonus
 taiga	bonus
+taigas	bonus
 tailbone	target
 tailfin	bonus
 tailfins	bonus
@@ -4507,6 +4651,7 @@ teleologies	bonus
 teleology	bonus
 teleport	target
 teletype	bonus
+teletyped	bonus
 teletypes	bonus
 telex	bonus
 temerity	bonus
@@ -4523,6 +4668,8 @@ termite	target
 terra	target
 terracotta	target
 terraform	bonus
+terraformed	bonus
+terraforming	bonus
 terraforms	bonus
 terry	bonus
 terse	target
@@ -4678,6 +4825,7 @@ trireme	bonus
 triremes	bonus
 trisect	bonus
 trisected	bonus
+trisecting	bonus
 trisects	bonus
 triunes	bonus
 trodden	bonus
@@ -4689,11 +4837,14 @@ trowel	target
 trundle	target
 trunking	target
 tsardom	bonus
+tsardoms	bonus
 tsetses	bonus
 tshirt	bonus
 tshirts	bonus
 tsked	bonus
 tsktsk	bonus
+tsktsked	bonus
+tsktsking	bonus
 tsktsks	bonus
 tubby	target
 tubeless	bonus
@@ -4745,6 +4896,7 @@ ultracool	bonus
 ultrahip	bonus
 ultrahot	bonus
 ultralight	bonus
+ultralights	bonus
 ultrarich	bonus
 umami	bonus
 umber	bonus
@@ -4764,6 +4916,7 @@ unburied	target
 unbutton	target
 uncheck	bonus
 unchecked	target
+unchecking	bonus
 uncivil	target
 unclog	target
 uncopyrightable	bonus
@@ -4771,6 +4924,7 @@ undated	bonus
 underbaked	bonus
 underbite	bonus
 underdo	bonus
+underdoing	bonus
 underlie	bonus
 underpin	target
 underuse	bonus
@@ -4815,6 +4969,7 @@ unnailed	bonus
 unnavigable	bonus
 unpaved	target
 unpeg	bonus
+unpegging	bonus
 unpin	bonus
 unpopulated	bonus
 unquiet	bonus
@@ -4822,12 +4977,15 @@ unquote	target
 unreleased	target
 unreturned	bonus
 unrig	bonus
+unrigging	bonus
 unripe	target
 unroll	target
 unsaved	target
 unseal	target
 unsee	bonus
 unset	bonus
+unsets	bonus
+unsetting	bonus
 unsettle	target
 unshielded	bonus
 unsnags	bonus
@@ -4850,6 +5008,7 @@ uproarious	target
 upscales	target
 upsilons	bonus
 upsize	bonus
+upsized	bonus
 upsizes	bonus
 upsizing	bonus
 upslope	bonus
@@ -4912,6 +5071,7 @@ vibrators	bonus	swear
 viceroy	bonus
 videogame	target
 videogames	target
+videogaming	target
 videotape	target
 vies	target
 vignette	target
@@ -4919,6 +5079,7 @@ viking	target
 vikings	target	name
 vilest	target
 villanelle	bonus
+villanelles	bonus
 vino	target
 virility	bonus
 virology	bonus
@@ -4941,6 +5102,7 @@ vroom	target
 vulcanization	bonus
 vulgarize	bonus
 vulgarizes	bonus
+vulgarizing	bonus
 vulpine	bonus
 wacker	bonus
 wad	target
@@ -4955,6 +5117,7 @@ wakeup	bonus
 walkable	target
 walkies	bonus
 wallaroo	bonus
+wallaroos	bonus
 wallow	target
 wallowed	target
 wallowing	target
@@ -5046,6 +5209,7 @@ wiccan	bonus
 wiccans	bonus
 widener	bonus
 wideout	bonus
+wideouts	bonus
 wifey	bonus
 wigwam	target
 wiki	target
@@ -5104,6 +5268,7 @@ xenophobe	bonus
 xerox	bonus
 yak	target
 yakitori	bonus
+yakitoris	bonus
 yakuza	target
 yam	target
 yammer	bonus

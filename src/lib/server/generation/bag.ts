@@ -10,12 +10,14 @@ import {
     VOWEL_WEIGHTS,
     isVowel,
 } from "./letters"
+import { findDeadTiles } from "./deadTiles"
 
 export const bagFill = (
     rng: Rng,
     board: string[],
     size: number,
-    locked: Set<number> = new Set()
+    locked: Set<number> = new Set(),
+    seedWord: string | null = null
 ) => {
     const counts: Record<string, number> = {}
     for (const l of board) if (l) counts[l] = (counts[l] ?? 0) + 1
@@ -66,10 +68,12 @@ export const bagFill = (
     }
 
     for (let attempt = 0; attempt < 10; attempt++) {
-        const used = new Set([...solve(board, size)].join(""))
-        const dead = board.flatMap((letter, index) =>
-            used.has(letter) || locked.has(index) ? [] : [index]
-        )
+        const dead = findDeadTiles(
+            board,
+            size,
+            solve(board, size),
+            seedWord
+        ).filter((index) => !locked.has(index))
         if (dead.length === 0) break
         for (const index of dead) set(index, draw(index, isVowel(board[index])))
     }
@@ -131,5 +135,5 @@ export const constructSpread = (
     if (!path) return null
     path.forEach((p, i) => (board[p] = seedTiles[i]))
 
-    return bagFill(rng, board, size, new Set(path))
+    return bagFill(rng, board, size, new Set(path), chosen)
 }
