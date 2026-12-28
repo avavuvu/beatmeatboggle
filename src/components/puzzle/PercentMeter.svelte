@@ -1,64 +1,49 @@
 <script lang="ts">
-    import { PERFECTIONIST_RANK_NAME, type Rank } from "$lib/puzzle/puzzle"
+    import { getLevelIndex, PERCENT_LEVELS } from "$lib/puzzle/puzzle"
 
     const {
-        ranks,
-        score,
-        rankIndex,
-        isPerfectionist = false,
+        percent,
+        bonusFound,
+        bonusTotal,
     }: {
-        ranks: ReadonlyArray<Rank>
-        score: number
-        rankIndex: number
-        isPerfectionist?: boolean
+        percent: number
+        bonusFound: number
+        bonusTotal: number
     } = $props()
 
-    const currentName = $derived(
-        isPerfectionist ? PERFECTIONIST_RANK_NAME : (ranks[rankIndex]?.name ?? "")
-    )
+    const levelIndex = $derived(getLevelIndex(percent))
 </script>
 
-<div class="rank-meter">
-    <p class="rank-line">
-        <span>{currentName}</span>
-        <span class="score">{score}</span>
+<div class="meter">
+    <p class="line">
+        <span>{percent}%</span>
+        <span>bonus {bonusFound}/{bonusTotal}</span>
     </p>
     <ol class="track">
-        {#each ranks as rank, index (rank.name)}
+        {#each PERCENT_LEVELS as level, index (level)}
             <li
                 class="step"
-                class:reached={isPerfectionist || index <= rankIndex}
-                class:current={!isPerfectionist && index === rankIndex}
-                title="{rank.name}: {rank.points}"
+                class:reached={index <= levelIndex}
+                class:current={index === levelIndex}
+                title="{level}%"
             >
-                <span class="sr-only">{rank.name}</span>
+                <span class="sr-only">{level}%</span>
             </li>
         {/each}
-        {#if isPerfectionist}
-            <li
-                class="step reached current"
-                title={PERFECTIONIST_RANK_NAME}
-            >
-                <span class="sr-only">{PERFECTIONIST_RANK_NAME}</span>
-            </li>
-        {/if}
     </ol>
 </div>
 
 <style>
-    .rank-meter {
+    .meter {
         display: flex;
         flex-direction: column;
         gap: var(--space-2);
     }
 
-    .rank-line {
+    .line {
         display: flex;
         justify-content: space-between;
         gap: var(--space-4);
-    }
-
-    .score {
         font-variant-numeric: tabular-nums;
     }
 
